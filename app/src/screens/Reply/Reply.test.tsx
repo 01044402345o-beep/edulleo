@@ -12,7 +12,8 @@ function Probe() {
   const loc = useLocation();
   return (
     <div data-testid="probe">
-      {loc.pathname}|{JSON.stringify(loc.state ?? null)}
+      {loc.pathname}
+      {loc.search}|{JSON.stringify(loc.state ?? null)}
     </div>
   );
 }
@@ -100,8 +101,27 @@ describe('S09 이동', () => {
     );
   });
 
-  it('완료 → 코스', () => {
+  it('완료 → 그 장소의 코스 (원도심 가게 → 기본 코스)', () => {
     renderReply(replyInput('yes', { src: 'order' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByTestId('probe')).toHaveTextContent(`${PATHS.course}|`);
+  });
+
+  it('완료 → 시장 가게에서 주문했으면 시장 코스로', () => {
+    renderReply(replyInput('pay', { src: 'order' }), 'en', 'sy');
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByTestId('probe')).toHaveTextContent(`${PATHS.course}?c=jungang-market|`);
+  });
+
+  it('완료 → 시장 가게의 문장이면 시장 코스로 (현재 주문 장소와 무관)', () => {
+    const phraseId = 'sy-1';
+    renderReply(replyInput('yes', { src: 'phrase', phraseId }), 'en', 'ssd');
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByTestId('probe')).toHaveTextContent(`${PATHS.course}?c=jungang-market|`);
+  });
+
+  it('완료 → 장소를 모르면 기본 코스', () => {
+    renderReply(replyInput('yes', { src: 'order' }), 'en', null);
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(screen.getByTestId('probe')).toHaveTextContent(`${PATHS.course}|`);
   });

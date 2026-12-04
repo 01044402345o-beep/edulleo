@@ -9,10 +9,11 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { bundleOfPlace } from '../../data';
 import { pickL10n, useLang, useT } from '../../i18n';
 import { STAFF_KO, STAFF_REPLY_KEYS, type StaffReply } from '../../i18n/staffKo';
 import { phraseInput, parsePhraseInput, type PhraseInputState } from '../../router/navState';
-import { PATHS } from '../../router/routes';
+import { PATHS, coursePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import { Button, Icon, ListenButton, cx } from '../../ui';
 import { formatKrw, orderTotal } from '../Order/orderMath';
@@ -180,7 +181,14 @@ export default function StaffScreen() {
         <div className="staff__sheet staff__empty">
           <p className="staff__empty-title">{t('order.empty')}</p>
           <p className="staff__empty-hint">{t('order.emptyHint')}</p>
-          <Button variant="ink" onClick={() => navigate(PATHS.course)}>
+          <Button
+            variant="ink"
+            onClick={() =>
+              navigate(
+                coursePath(currentPlaceId ? bundleOfPlace(currentPlaceId)?.course.id : undefined),
+              )
+            }
+          >
             {t('nav.course')}
           </Button>
         </div>

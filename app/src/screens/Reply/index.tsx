@@ -3,17 +3,17 @@
  * 직원이 누른 응답을 손님 언어로 크게 보여줍니다. 한국어 응답은 i18n/staffKo.ts(한국어 고정).
  * - 품절: "주문 수정" → 주문한 장소 상세(S03)의 메뉴 탭
  * - "직원에게 보여주기": 같은 문장으로 직원 화면 다시 열기
- * - 완료: 코스로 (다음 정류장)
+ * - 완료: 그 장소가 속한 코스로 (다음 정류장). 시장 가게면 시장 코스, 장소를 모르면 기본 코스
  * 입력: router state `ReplyInputState` (parseReplyInput). 틀리면 직원 화면으로 돌려보냅니다.
  * T6.5(DESIGN.md 7장 '응답'): 같은 밝은 바탕·파랑 체계, 이모지 없음. 응답마다 다음 행동 한 줄과
  * 그 행동을 주 버튼(파랑)으로: 네 → 완료(코스) · 품절 → 주문 수정 · 잠시만 → 다시 보여주기 · 계산대 → 완료.
  */
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { getPlace } from '../../data';
+import { bundleOfPlace, getPlace } from '../../data';
 import { useLang, useT } from '../../i18n';
 import { STAFF_KO, STAFF_REPLY_KEYS, type StaffReply } from '../../i18n/staffKo';
 import type { PhraseInputState } from '../../router/navState';
-import { PATHS, placePath } from '../../router/routes';
+import { PATHS, coursePath, placePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import { Button, Icon, cx, type ButtonVariant, type IconName } from '../../ui';
 import { findPhrase } from '../Staff/staffContent';
@@ -50,12 +50,22 @@ function actionOrder(reply: StaffReply, canEdit: boolean): ActionId[] {
   }
 }
 
+/** 이 응답이 나온 장소: 주문이면 현재 주문 장소, 문장이면 그 문장의 장소 */
+function sourcePlaceId(input: PhraseInputState, currentPlaceId: string | null): string | null {
+  return input.src === 'order' ? currentPlaceId : (findPhrase(input.phraseId)?.place.id ?? null);
+}
+
 /** 메뉴 탭이 있는(주문 가능한) 장소만 "주문 수정" 대상 */
 function editTarget(input: PhraseInputState, currentPlaceId: string | null): string | null {
-  const id =
-    input.src === 'order' ? currentPlaceId : (findPhrase(input.phraseId)?.place.id ?? null);
+  const id = sourcePlaceId(input, currentPlaceId);
   const place = id ? getPlace(id) : undefined;
   return place?.orderable ? place.id : null;
+}
+
+/** 완료 → 그 장소가 속한 코스 (시장 가게면 시장 코스). 장소를 모르면 기본 코스 */
+function doneTarget(input: PhraseInputState, currentPlaceId: string | null): string {
+  const id = sourcePlaceId(input, currentPlaceId);
+  return coursePath(id ? bundleOfPlace(id)?.course.id : undefined);
 }
 
 export default function ReplyScreen() {
@@ -86,7 +96,7 @@ export default function ReplyScreen() {
       icon: 'text',
       onClick: () => navigate(PATHS.staff, { state: input }),
     },
-    done: { label: t('common.done'), onClick: () => navigate(PATHS.course) },
+    done: { label: t('common.done'), onClick: () => navigate(doneTarget(input, currentPlaceId)) },
   };
 
   return (

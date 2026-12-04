@@ -40,7 +40,8 @@ function Probe() {
   const loc = useLocation();
   return (
     <div data-testid="probe">
-      {loc.pathname}|{JSON.stringify(loc.state ?? null)}
+      {loc.pathname}
+      {loc.search}|{JSON.stringify(loc.state ?? null)}
     </div>
   );
 }
@@ -189,6 +190,12 @@ describe('S08 입력 상태 검증', () => {
     expect(ofType('staff_shown')).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Course' }));
     expect(screen.getByTestId('probe')).toHaveTextContent(PATHS.course);
+  });
+
+  it('빈 주문에서 코스로 → 최근 장소가 시장 가게면 시장 코스', () => {
+    renderStaff({ state: { src: 'order' }, cart: {}, currentPlaceId: 'sy' });
+    fireEvent.click(screen.getByRole('button', { name: 'Course' }));
+    expect(screen.getByTestId('probe')).toHaveTextContent(`${PATHS.course}?c=jungang-market|`);
   });
 
   it('resolveStaffContent: 메뉴 없는 장소의 주문은 null', () => {

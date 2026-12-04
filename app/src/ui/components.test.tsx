@@ -158,6 +158,31 @@ describe('TabBar', () => {
   });
 });
 
+describe('TabBar 코스 탭: 지금 보던 코스 유지', () => {
+  afterEach(() => useAppStore.setState({ currentPlaceId: null }));
+  const courseHref = (url: string) => {
+    render(
+      <MemoryRouter initialEntries={[url]}>
+        <TabBar />
+      </MemoryRouter>,
+    );
+    return screen.getByRole('link', { name: 'Course' }).getAttribute('href');
+  };
+
+  it('시장 코스 화면에서는 시장 코스 그대로', () => {
+    expect(courseHref('/course?c=jungang-market')).toBe('/course?c=jungang-market');
+  });
+
+  it('다른 화면이면 최근 장소의 코스 (시장 가게 → 시장 코스)', () => {
+    useAppStore.setState({ currentPlaceId: 'sy' });
+    expect(courseHref('/phrases')).toBe('/course?c=jungang-market');
+  });
+
+  it('최근 장소가 없으면 기본 코스', () => {
+    expect(courseHref('/phrases')).toBe('/course');
+  });
+});
+
 describe('Sheet', () => {
   it('닫혀 있으면 아무것도 그리지 않음', () => {
     render(<Sheet open={false} onClose={() => {}} title="s" />);
