@@ -10,9 +10,13 @@
  * - 팝업을 닫거나 화면을 떠나거나 앱이 숨겨지면 멈춥니다. 언어를 바꾸면 멈추고 새 언어 글을 처음부터.
  * - 누를 때마다 음성 상태를 다시 확인하고(R1 M-03), 재생이 오류로 끝나면 '다시 눌러 보세요·글로 읽기' 안내(R1 M-02).
  * - 이모지 없이 앱 아이콘(speaker·stop·slow)과 앱 버튼 모양을 씁니다(사용자 요청).
+ * - T6.21 핀냥: 조작 줄 왼쪽에 핀냥 얼굴. 문장을 읽는 동안(문장 시작~끝) 입이 움직이고(useTalkingMouth, 단어 신호가 오면 박자 맞춤),
+ *   문장 사이·멈춤·끝·오류·닫기에서는 닫힘. 움직임 줄이기면 입은 고정, '말하는 중' 표시만.
+ * - T6.21 핀냥의 한마디(tip): 원고 뒤에 한 문단으로 붙여 같은 문장 배열로 읽습니다(마지막 묶음, n / N에 포함).
+ *   그 묶음(전체 글 보기에서는 그 문단)에 라벨을 달고, 팁 묶음을 보고 있거나 팁을 읽는 동안 핀냥은 윙크.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { GuideText } from '../data/guides';
+import type { GuideText, GuideTip } from '../data/guides';
 import { useLang, useT } from '../i18n';
 import {
   getGuideTts,
@@ -22,6 +26,8 @@ import {
 } from '../speech/guideTts';
 import { GUIDE_CHUNK_MAX, chunkGuide } from './guideChunks';
 import { Icon } from './Icon';
+import { Pinyang } from './Pinyang';
+import { usePrefersReducedMotion, useTalkingMouth } from './useTalkingMouth';
 import { Sheet } from './Sheet';
 import { cx } from './cx';
 import './GuidePlayer.css';
@@ -34,6 +40,8 @@ export type GuidePlayerProps = {
   buttonLabel: string;
   testId: string;
   className?: string;
+  /** 핀냥의 한마디 (T6.21). 없으면 원고만 */
+  tip?: GuideTip;
   /** 테스트용 */
   tts?: GuideTts;
 };
@@ -44,6 +52,7 @@ export function GuidePlayer({
   buttonLabel,
   testId,
   className,
+  tip,
   tts,
 }: GuidePlayerProps) {
   const t = useT();
@@ -54,7 +63,12 @@ export function GuidePlayer({
   useEffect(() => {
     langRef.current = lang;
   }, [lang]);
-  const paragraphs = guide[lang];
+  const tipText = tip?.[lang];
+  // 핀냥의 한마디는 원고 뒤 한 문단 (T6.21)
+  const paragraphs = useMemo(
+    () => (tipText ? [...guide[lang], [tipText]] : guide[lang]),
+    [guide, lang, tipText],
+  );
   // 문단마다 시작 문장 번호
   const { sentences, starts } = useMemo(() => {
     const flat: string[] = [];
@@ -69,6 +83,9 @@ export function GuidePlayer({
     () => chunkGuide(paragraphs, GUIDE_CHUNK_MAX[lang]),
     [paragraphs, lang],
   );
+  /** 팁 문장 번호·문단 번호 (없으면 -1) */
+  const tipIndex = tipText ? sentences.length - 1 : -1;
+  const tipPara = tipText ? paragraphs.length - 1 : -1;
 
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -83,12 +100,21 @@ export function GuidePlayer({
   const [ended, setEnded] = useState(false);
   /** 원고 전체 펼치기 */
   const [showAll, setShowAll] = useState(false);
+  /** 지금 문장을 소리 내 읽는 중 (문장 시작~끝, T6.21 입모양) */
+  const [speaking, setSpeaking] = useState(false);
+  /** 단어 신호 횟수 (바뀔 때마다 입을 크게) */
+  const [wordTick, setWordTick] = useState(0);
+  const reduce = usePrefersReducedMotion();
+  /** 재생 세대: 교체된(이전) 재생의 늦은 콜백이 입모양·상태를 바꾸지 않게 (T6.21 R1 M-02) */
+  const genRef = useRef(0);
+  const mouth = useTalkingMouth(speaking, wordTick, reduce);
   // 언어가 바뀌면 멈춘 위치를 버리고 처음부터 (R1 L-02). 렌더 중 이전 값과 비교해 초기화
   const [shownLang, setShownLang] = useState(lang);
   if (shownLang !== lang) {
     setShownLang(lang);
     setCur(-1);
     setPlaying(false);
+    setSpeaking(false);
     setFailed(false);
     setPage(0);
     setEnded(false);
@@ -129,13 +155,28 @@ export function GuidePlayer({
     refreshVoice();
     setFailed(false);
     setEnded(false);
+    genRef.current += 1;
+    const gen = genRef.current;
+    // 새 재생은 실제 문장이 시작될 때(onSentence)부터 입을 움직임: 넘기기·천천히로 바꾼 순간 입을 닫음
+    setSpeaking(false);
+    const live = () => genRef.current === gen;
     const res = engine.play(sentences, lang, r, from, {
       onSentence: (i) => {
+        if (!live()) return;
         setCur(i);
         setPage(chunkOf[i] ?? 0);
+        setSpeaking(true);
+      },
+      onSentenceEnd: () => {
+        if (live()) setSpeaking(false);
+      },
+      onWord: () => {
+        if (live()) setWordTick((n) => n + 1);
       },
       onEnd: (reason) => {
+        if (!live()) return;
         setPlaying(false);
+        setSpeaking(false);
         if (reason !== 'stopped') setCur(-1);
         if (reason === 'error') setFailed(true);
         if (reason === 'done') setEnded(true);
@@ -161,6 +202,7 @@ export function GuidePlayer({
     engine.stop();
     setOpen(false);
     setPlaying(false);
+    setSpeaking(false);
     setCur(-1);
   }
 
@@ -188,6 +230,14 @@ export function GuidePlayer({
   }
 
   const textLang = lang === 'zh' ? 'zh-Hans' : lang;
+  /** 팁을 보고 있거나 읽는 중이면 윙크 */
+  const onTip =
+    tipIndex >= 0 && ((playing && cur === tipIndex) || (!showAll && page === chunkOf[tipIndex]));
+  const tipLabel = (
+    <span className="ui-guide__tiplabel" data-testid="guide-tip-label">
+      {t('guide.tip')}
+    </span>
+  );
 
   const notice =
     voice === 'unsupported'
@@ -214,6 +264,14 @@ export function GuidePlayer({
       <Sheet open={open} onClose={close} title={title}>
         <div className="ui-guide" data-testid={`${testId}-sheet`}>
           <div className="ui-guide__ctrl">
+            <span className={cx('ui-guide__pinyang', speaking && 'is-talking')}>
+              <Pinyang
+                mouth={mouth}
+                eyes={onTip ? 'wink' : 'open'}
+                size={50}
+                testId="guide-pinyang"
+              />
+            </span>
             <button
               type="button"
               className="ui-btn ui-btn--ink ui-guide__play"
@@ -250,7 +308,12 @@ export function GuidePlayer({
           {showAll ? (
             <div className="ui-guide__text" lang={textLang} data-testid="guide-full">
               {paragraphs.map((p, pi) => (
-                <p key={pi}>
+                <p
+                  key={pi}
+                  className={cx(pi === tipPara && 'ui-guide__tip')}
+                  data-testid={pi === tipPara ? 'guide-tip' : undefined}
+                >
+                  {pi === tipPara && tipLabel}
                   {p.map((s, si) => {
                     const i = starts[pi] + si;
                     return (
@@ -274,9 +337,14 @@ export function GuidePlayer({
                 {chunks.map((c, k) => (
                   <p
                     key={k}
-                    className={cx('ui-guide__chunk', k === page && 'is-on')}
+                    className={cx(
+                      'ui-guide__chunk',
+                      k === page && 'is-on',
+                      c.includes(tipIndex) && 'ui-guide__tip',
+                    )}
                     data-testid={`guide-chunk-${k}`}
                   >
+                    {c.includes(tipIndex) && tipLabel}
                     {c.map((i) => (
                       <span
                         key={i}

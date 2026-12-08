@@ -1,0 +1,17 @@
+{
+  "en": {
+    "guide": {
+      "tip": "Pinyang’s tip"
+    }
+  },
+  "ja": {
+    "guide": {
+      "tip": "ピンニャンのひとこと"
+    }
+  },
+  "zh": {
+    "guide": {
+      "tip": "Pinyang的小贴士"
+    }
+  }
+}

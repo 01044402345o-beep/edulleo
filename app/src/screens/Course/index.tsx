@@ -21,7 +21,7 @@ import { pickL10n, useLang, useT } from '../../i18n';
 import { PATHS, placePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import { GuidePlayer, Icon, IconButton, TopBar } from '../../ui';
-import { COURSE_GUIDES } from '../../data/guides';
+import { COURSE_GUIDES, COURSE_TIPS } from '../../data/guides';
 import { CourseMap, type MapLeg, type MapStop } from '../../ui/map';
 import { googlePlaceUrl, naverWalkUrl } from '../../ui/map/externalMap';
 import { SeasonCard } from './SeasonCard';
@@ -185,6 +185,7 @@ function CourseView({ bundle }: { bundle: CourseBundle }) {
           <GuidePlayer
             guide={COURSE_GUIDES[course.id]}
             title={title}
+            tip={COURSE_TIPS[course.id]}
             buttonLabel={t('guide.courseButton')}
             testId="course-guide"
             className="course-head__guide"

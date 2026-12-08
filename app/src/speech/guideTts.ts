@@ -81,9 +81,62 @@ export function pickGuideVoice<V extends VoiceLike>(
   return best;
 }
 
+/**
+ * 원고 문자열 하나를 실제 문장으로 나눔 (T6.21 R1 M-01). 원고의 '문장'(화면 강조 단위)에 마침표가 둘 이상 든 경우가 있어,
+ * 발화는 실제 문장마다 하나씩 만들고 문장 사이에서 onSentenceEnd가 오게 합니다(핀냥 입 닫힘).
+ * - 영어: . ! ?(+닫는 따옴표·괄호) 뒤에 공백이 오면 나눔, 약어(Dr. 등) 뒤는 나누지 않음, 소수점은 공백이 없어 그대로
+ * - 일본어·중국어: 。！？(+닫는 괄호·따옴표) 뒤에서 나눔. 빈 조각은 버림, 나눌 곳이 없으면 그대로.
+ * - 이어 듣기 위치는 원고 문장 단위(실제 문장 단위가 아님): 원고 문장 중간에서 멈추면 그 원고 문장 처음부터 다시 읽음.
+ */
+export function splitSpoken(text: string): string[] {
+  // 정규식 뒤보기(lookbehind) 없이 한 글자씩 훑음: 오래된 사파리에서도 문법 오류로 앱 전체가 멈추지 않게 (R3 사전 조치)
+  const raw: string[] = [];
+  let buf = '';
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    buf += ch;
+    i += 1;
+    let cjk = CJK_END.includes(ch);
+    if (!EN_END.includes(ch) && !cjk) continue;
+    // 문장부호 바로 뒤의 연속 문장부호(！？ 등)·닫는 따옴표·괄호는 앞 문장에 붙임 (R3 L-02)
+    while (
+      i < text.length &&
+      (CLOSERS.includes(text[i]) || EN_END.includes(text[i]) || CJK_END.includes(text[i]))
+    ) {
+      if (CJK_END.includes(text[i])) cjk = true;
+      buf += text[i];
+      i += 1;
+    }
+    // 소비한 부호에 일·중 종결부호가 있으면 바로 끝(R4 L-01), 영어 부호만이면 뒤에 공백이 와야 끝(소수점 1.5 등 제외)
+    if (!cjk && i < text.length && !/\s/.test(text[i])) continue;
+    raw.push(buf);
+    buf = '';
+  }
+  if (buf) raw.push(buf);
+  const parts = raw.map((p) => p.trim()).filter((p) => p.length > 0);
+  // 약어 뒤에서 나뉜 조각은 다음 조각과 다시 붙임 (Dr. Kim 등)
+  const out: string[] = [];
+  for (const p of parts) {
+    const prev = out[out.length - 1];
+    if (prev !== undefined && ABBREV.test(prev)) out[out.length - 1] = `${prev} ${p}`;
+    else out.push(p);
+  }
+  return out.length > 0 ? out : [text];
+}
+
+const EN_END = '.!?';
+const CJK_END = '。！？';
+const CLOSERS = `"'”’)]」』）】`;
+const ABBREV = /(?:^|\s)(?:Dr|Mr|Mrs|Ms|St|Jr|Sr|No|vs|etc|e\.g|i\.e)\.$/i;
+
 export type GuidePlayHandlers = {
-  /** 문장 i(전체 문장 순번)를 읽기 시작할 때 */
+  /** 문장 i(전체 문장 순번)를 읽기 시작할 때. 원고 문장 하나에 실제 문장이 여럿이면 실제 문장마다 다시 옴(같은 i) */
   onSentence?: (index: number) => void;
+  /** 문장 i의 실제 문장 하나를 다 읽었을 때 (T6.21 핀냥 입 닫기, 같은 i로 여러 번 올 수 있음). 마지막은 onSentenceEnd 다음에 onEnd('done') */
+  onSentenceEnd?: (index: number) => void;
+  /** 문장 i에서 단어를 읽기 시작할 때 (T6.21). boundary 이벤트를 내는 기기·음성에서만 옵니다 */
+  onWord?: (index: number) => void;
   onEnd?: (reason: GuideEndReason) => void;
 };
 
@@ -132,16 +185,26 @@ export function createGuideTts(env: TtsEnv = defaultEnv()): GuideTts {
   const isOffline = () =>
     typeof navigator !== 'undefined' && 'onLine' in navigator && navigator.onLine === false;
 
-  function finish(run: Run, reason: GuideEndReason) {
-    if (run.done) return;
+  /**
+   * 재생을 닫음: 더 이상 콜백이 오지 않게 발화 핸들러를 모두 뗌. 처음 닫을 때만 true.
+   * T6.21 R1 M-02: cancel() 전에 먼저 닫아야, 취소 중 동기로 오는 onend·onboundary가 끝난 재생의 콜백
+   * (문장 끝·단어·'done')으로 새지 않습니다.
+   */
+  function seal(run: Run): boolean {
+    if (run.done) return false;
     run.done = true;
     for (const u of run.utterances) {
       u.onstart = null;
       u.onend = null;
       u.onerror = null;
+      u.onboundary = null;
     }
     if (current === run) current = null;
-    run.handlers.onEnd?.(reason);
+    return true;
+  }
+
+  function finish(run: Run, reason: GuideEndReason) {
+    if (seal(run)) run.handlers.onEnd?.(reason);
   }
 
   function voiceState(lang: Lang): GuideVoiceState | null {
@@ -175,8 +238,9 @@ export function createGuideTts(env: TtsEnv = defaultEnv()): GuideTts {
   function stop() {
     const prev = current;
     current = null;
+    const notify = prev ? seal(prev) : false;
     if (synth) synth.cancel();
-    if (prev) finish(prev, 'stopped');
+    if (prev && notify) prev.handlers.onEnd?.('stopped');
   }
 
   function play(
@@ -190,6 +254,7 @@ export function createGuideTts(env: TtsEnv = defaultEnv()): GuideTts {
     if (userActivation && !userActivation.isActive) return 'not-user-gesture';
     const prev = current;
     current = null;
+    const notifyPrev = prev ? seal(prev) : false;
     synth.cancel();
     const voices = synth.getVoices();
     const voice =
@@ -200,41 +265,54 @@ export function createGuideTts(env: TtsEnv = defaultEnv()): GuideTts {
     const run: Run = { handlers, done: false, utterances: [], voiceName: voice?.name ?? null };
     const last = sentences.length - 1;
     for (let i = start; i <= last; i += 1) {
-      const u = new Utterance(sentences[i]);
-      u.lang = voice?.lang ?? GUIDE_LOCALE[lang];
-      if (voice) u.voice = voice;
-      u.rate = rate;
-      const index = i;
-      u.onstart = () => {
-        if (!run.done) handlers.onSentence?.(index);
-      };
-      u.onerror = (e) => {
-        const err = (e as SpeechSynthesisErrorEvent).error;
-        if (err === 'interrupted' || err === 'canceled') {
-          // 우리 stop()·play()가 끊은 것은 이미 처리됨(current가 비어 있음).
-          // 다른 재생(한국어 문장 듣기 등)이 speechSynthesis를 끊었으면 여기서 'stopped'로 마무리
-          if (current === run) finish(run, 'stopped');
-          return;
-        }
-        // 진짜 실패: 이 재생의 남은 문장을 큐에서 지우고(뒤 문장이 몰래 계속 나오지 않게, R1 M-01),
-        // 그 음성은 다음 재생에서 피합니다(R1 M-02). 콜백은 finish가 먼저 떼므로 취소 이벤트는 무시됨
-        if (run.done) return;
-        if (run.voiceName) failedVoices.add(run.voiceName);
-        // 취소를 먼저 하고 나서 알립니다: onEnd 안에서 새 재생을 시작해도 그 재생을 지우지 않게 (R2 L-01)
-        if (current === run) {
-          current = null;
-          synth?.cancel();
-        }
-        finish(run, 'error');
-      };
-      if (i === last) u.onend = () => finish(run, 'done');
-      run.utterances.push(u);
+      const pieces = splitSpoken(sentences[i]);
+      for (let k = 0; k < pieces.length; k += 1) {
+        const isLast = i === last && k === pieces.length - 1;
+        const u = new Utterance(pieces[k]);
+        u.lang = voice?.lang ?? GUIDE_LOCALE[lang];
+        if (voice) u.voice = voice;
+        u.rate = rate;
+        const index = i;
+        u.onstart = () => {
+          if (!run.done) handlers.onSentence?.(index);
+        };
+        u.onerror = (e) => {
+          const err = (e as SpeechSynthesisErrorEvent).error;
+          if (err === 'interrupted' || err === 'canceled') {
+            // 우리 stop()·play()가 끊은 것은 이미 처리됨(current가 비어 있음).
+            // 다른 재생(한국어 문장 듣기 등)이 speechSynthesis를 끊었으면 여기서 'stopped'로 마무리
+            if (current === run) finish(run, 'stopped');
+            return;
+          }
+          // 진짜 실패: 이 재생의 남은 문장을 큐에서 지우고(뒤 문장이 몰래 계속 나오지 않게, R1 M-01),
+          // 그 음성은 다음 재생에서 피합니다(R1 M-02). 콜백은 finish가 먼저 떼므로 취소 이벤트는 무시됨
+          if (run.done) return;
+          if (run.voiceName) failedVoices.add(run.voiceName);
+          // 먼저 닫고(T6.21 R1 M-02) 취소한 뒤 알립니다: onEnd 안에서 새 재생을 시작해도 그 재생을 지우지 않게 (R2 L-01)
+          const wasCurrent = current === run;
+          seal(run);
+          if (wasCurrent) synth?.cancel();
+          run.handlers.onEnd?.('error');
+        };
+        u.onend = () => {
+          if (run.done) return;
+          handlers.onSentenceEnd?.(index);
+          if (isLast) finish(run, 'done');
+        };
+        // 단어 신호 (T6.21): name === 'word'만 인정(R1 M-03). 이름 없는 신호는 무시하고 기본 간격 움직임에 맡김
+        u.onboundary = (e) => {
+          if (run.done) return;
+          if ((e as SpeechSynthesisEvent).name !== 'word') return;
+          handlers.onWord?.(index);
+        };
+        run.utterances.push(u);
+      }
     }
     current = run;
     // 일부 브라우저(Chrome)는 일시정지 상태로 남아 있으면 큐를 읽지 않음
     synth.resume?.();
     for (const u of run.utterances) synth.speak(u);
-    if (prev) finish(prev, 'stopped');
+    if (prev && notifyPrev) prev.handlers.onEnd?.('stopped');
     return 'started';
   }
 

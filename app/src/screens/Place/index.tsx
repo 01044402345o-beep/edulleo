@@ -19,7 +19,7 @@ import {
   photoUrl,
 } from '../../data/photos';
 import { Button, GuidePlayer, Icon, IconButton, cx, useToast } from '../../ui';
-import { PLACE_GUIDES } from '../../data/guides';
+import { PLACE_GUIDES, PLACE_TIPS } from '../../data/guides';
 import { ReportSheet } from '../../ui/ReportSheet';
 import { formatKrw } from '../Order/orderMath';
 import { useOrderView } from '../Order/useOrder';
@@ -213,6 +213,7 @@ function PlaceView({ place }: { place: ContentPlace }) {
         <div className="place-guide">
           <GuidePlayer
             guide={PLACE_GUIDES[place.id]}
+            tip={PLACE_TIPS[place.id]}
             title={pickL10n(lang, place.name)}
             buttonLabel={t('guide.placeButton')}
             testId="place-guide"

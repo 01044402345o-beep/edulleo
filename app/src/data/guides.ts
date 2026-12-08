@@ -359,7 +359,11 @@ export const PLACE_GUIDES: Readonly<Record<string, GuideText>> = {
         '招牌是填了馅料的酥脆炸辣椒，是市场人气小吃。',
         '也推荐甜辣酱炒年糕，口感软糯。',
       ],
-      ['点餐方法如下。', '指出想要的炸物，说出数量，然后付款。', '可以在摊位旁吃，也可以打包带走。'],
+      [
+        '点餐方法如下。',
+        '指出想要的炸物，说出数量，然后付款。',
+        '可以在摊位旁吃，也可以打包带走。',
+      ],
       [PHRASE_TIP.zh, FOOD_NOTE.zh],
     ],
   },
@@ -479,5 +483,68 @@ export const PLACE_GUIDES: Readonly<Record<string, GuideText>> = {
       ],
       [PHRASE_TIP.zh, FOOD_NOTE.zh],
     ],
+  },
+};
+
+/**
+ * 핀냥의 한마디 (T6.21, 사용자 요청 2026-12-08: "가이드 끝에 짧은 팁을 하나"). 원고 마지막 묶음 뒤에 따로 보여 주고 이어서 읽습니다.
+ * 작성 원칙은 원고와 같음: 근거는 앱 데이터(downtown.json·market.json의 steps·takeout·closedOn)와 위 원고 내용만,
+ * 숫자·가격·시간을 말하지 않음, 한글 없음, 세 언어 모두 한 문장(문장 끝 부호가 끝에 하나 — 한 발화 = 한 문장이라 입이 문장 끝에서 닫힘).
+ */
+export type GuideTip = Readonly<Record<Lang, string>>;
+
+export const COURSE_TIPS: Readonly<Record<string, GuideTip>> = {
+  'downtown-halfday': {
+    en: 'Wear comfortable shoes and save room for bread, because the bakery is your very first stop.',
+    ja: '最初の行き先はパン屋さんなので、歩きやすい靴で、パンを楽しめるようにおなかに余裕を残しておいてね。',
+    zh: '第一站就是面包店，所以穿双好走的鞋，也给面包留点肚子吧。',
+  },
+  'jungang-market': {
+    en: 'The stops are close together, so take your time and share dishes to taste a little of everything.',
+    ja: '立ち寄る場所が近くにまとまっているので、ゆっくり歩いて、料理をシェアしながら少しずつ味わってね。',
+    zh: '几站离得很近，慢慢逛，和同伴分着吃，每样都尝一点吧。',
+  },
+};
+
+export const PLACE_TIPS: Readonly<Record<string, GuideTip>> = {
+  ssd: {
+    en: 'If you are not sure what to pick, start with the fried soboro, the bakery’s signature bread.',
+    ja: '迷ったら、まずは名物の揚げソボロパンからどうぞ。',
+    zh: '不知道选什么的话，就先从招牌炸酥粒面包开始吧。',
+  },
+  eun: {
+    en: 'Look up as you walk under the Sky Road LED canopy, and check the light show times on site.',
+    ja: 'スカイロードのLEDアーケードを見上げながら歩いて、ライトショーの時間は現地で確認してね。',
+    zh: '走在天空之路LED长廊下时抬头看看，灯光秀的时间请在现场确认。',
+  },
+  mus: {
+    en: 'Check the opening days before you go, and consider taking a photo at the central staircase.',
+    ja: '行く前に開館日を確認して、写真は中央階段で撮ってみてね。',
+    zh: '出发前先确认开放日，也可以在中央楼梯拍张照。',
+  },
+  gwc: {
+    en: 'Leave some sauce in the pan, because the noodles go into it at the end.',
+    ja: '最後に麺を入れるので、ソースは少し残しておいてね。',
+    zh: '最后要把面条放进去，所以酱汁留一点吧。',
+  },
+  sy: {
+    en: 'Point at the fried snacks you want and tell the staff how many.',
+    ja: '欲しい揚げ物を指さして、お店の人に数を伝えてね。',
+    zh: '指一指想要的炸物，再告诉店员要几个吧。',
+  },
+  gc: {
+    en: 'If you do not eat pork, ask the staff before you order.',
+    ja: '豚肉を食べない人は、注文の前にお店の人に聞いてね。',
+    zh: '如果不吃猪肉，点餐前先问问店员吧。',
+  },
+  sj: {
+    en: 'Taste the soup first, then season it with perilla powder and salt the way you like.',
+    ja: 'まずスープを味見してから、エゴマ粉と塩で好みの味にしてね。',
+    zh: '先尝尝汤，再用紫苏粉和盐调成自己喜欢的味道。',
+  },
+  hg: {
+    en: 'They taste best warm, so enjoy them as you walk.',
+    ja: '温かいうちが一番おいしいから、歩きながら食べてね。',
+    zh: '趁热最好吃，边走边吃吧。',
   },
 };

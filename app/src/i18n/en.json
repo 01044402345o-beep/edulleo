@@ -334,6 +334,7 @@
     "next": "Next",
     "part": "Part {n} of {total}",
     "full": "See full text",
-    "paged": "Two sentences at a time"
+    "paged": "Two sentences at a time",
+    "tip": "Pinyang’s tip"
   }
 }

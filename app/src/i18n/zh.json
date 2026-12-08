@@ -334,6 +334,7 @@
     "next": "下一段",
     "part": "第{n}段，共{total}段",
     "full": "查看全文",
-    "paged": "每次显示两句"
+    "paged": "每次显示两句",
+    "tip": "Pinyang的小贴士"
   }
 }

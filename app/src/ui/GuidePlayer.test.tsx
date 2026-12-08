@@ -46,13 +46,17 @@ function fakeTts(initial: GuideVoiceState = 'ready') {
     bindAutoCancel: () => () => {},
   };
   const sentence = (i: number) => act(() => handlers.onSentence?.(i));
+  const sentenceEnd = (i: number) => act(() => handlers.onSentenceEnd?.(i));
+  const word = (i: number) => act(() => handlers.onWord?.(i));
+  /** 지금 재생의 핸들러 (교체된 재생의 콜백 흉내용) */
+  const current = () => handlers;
   const end = (r: GuideEndReason) =>
     act(() => {
       const h = handlers;
       handlers = {};
       h.onEnd?.(r);
     });
-  return { tts, calls, sentence, end };
+  return { tts, calls, sentence, sentenceEnd, word, current, end };
 }
 
 function setup(lang: Lang = 'en', state: GuideVoiceState = 'ready') {
@@ -335,5 +339,264 @@ describe('GuidePlayer 2문장씩 보기 (T6.17)', () => {
     expect(css).toMatch(/\.ui-guide__chunk\.is-on\s*\{[^}]*visibility:\s*visible/);
     const reduce = css.slice(css.indexOf('prefers-reduced-motion'));
     expect(reduce).toMatch(/\.ui-guide__chunk[\s\S]*transition:\s*none/);
+  });
+});
+
+const TIP = {
+  en: 'Try the fried soboro first.',
+  ja: 'まずは揚げソボロパンからどうぞ。',
+  zh: '先尝尝炸酥粒面包吧。',
+} as const;
+
+function setupTip(lang: Lang = 'en') {
+  useAppStore.setState({ lang });
+  const f = fakeTts('ready');
+  render(
+    <GuidePlayer
+      guide={GUIDE}
+      tip={TIP}
+      title="Old Downtown"
+      buttonLabel="Listen"
+      testId="g"
+      tts={f.tts}
+    />,
+  );
+  fireEvent.click(screen.getByTestId('g'));
+  return f;
+}
+
+const mouthOf = () => screen.getByTestId('guide-pinyang').getAttribute('data-mouth');
+const eyesOf = () => screen.getByTestId('guide-pinyang').getAttribute('data-eyes');
+
+function mockReducedMotion(reduce: boolean) {
+  const listeners = new Set<() => void>();
+  const mq = {
+    matches: reduce,
+    addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+    removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+  };
+  vi.stubGlobal('matchMedia', () => mq);
+  return {
+    set(v: boolean) {
+      mq.matches = v;
+      act(() => listeners.forEach((fn) => fn()));
+    },
+  };
+}
+
+describe('GuidePlayer 핀냥 입모양 (T6.21)', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('핀냥은 꾸밈 그림(aria-hidden·포커스 없음), 재생 대기 중에는 입을 닫고 있음', () => {
+    mockReducedMotion(false);
+    setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    const svg = screen.getByTestId('guide-pinyang');
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    expect(svg).toHaveAttribute('focusable', 'false');
+    expect(mouthOf()).toBe('closed');
+    act(() => vi.advanceTimersByTime(600));
+    expect(mouthOf()).toBe('closed');
+  });
+
+  it('문장을 읽는 동안 입이 바뀌고, 문장 끝·멈춤·끝·오류·닫기에서 닫힘', () => {
+    mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(0);
+    const seen = new Set<string>();
+    for (let k = 0; k < 8; k++) {
+      act(() => vi.advanceTimersByTime(150));
+      seen.add(mouthOf()!);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    expect([...seen].some((m) => m !== 'closed')).toBe(true);
+    // 문장 사이: 닫힘, 시간이 가도 닫힘
+    f.sentenceEnd(0);
+    expect(mouthOf()).toBe('closed');
+    act(() => vi.advanceTimersByTime(600));
+    expect(mouthOf()).toBe('closed');
+    // 멈춤
+    f.sentence(1);
+    act(() => vi.advanceTimersByTime(150));
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    expect(mouthOf()).toBe('closed');
+    // 오류
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    f.sentence(1);
+    f.end('error');
+    expect(mouthOf()).toBe('closed');
+    // 끝
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    f.sentence(2);
+    f.sentenceEnd(2);
+    f.end('done');
+    expect(mouthOf()).toBe('closed');
+    // 닫기(읽는 중)
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    f.sentence(0);
+    fireEvent.click(screen.getByRole('button', { name: t('en', 'common.close') }));
+    act(() => vi.advanceTimersByTime(600));
+    fireEvent.click(screen.getByTestId('g'));
+    expect(mouthOf()).toBe('closed');
+  });
+
+  it('단어 신호가 오면 그 순간 크게 벌림 (신호가 없어도 위 테스트처럼 움직임)', () => {
+    mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(0);
+    f.word(0);
+    expect(mouthOf()).toBe('wide');
+    act(() => vi.advanceTimersByTime(89));
+    expect(mouthOf()).toBe('wide');
+    // 강조가 끝나면 기본 순서로 돌아가 계속 바뀜 (굳지 않음)
+    const after = new Set<string>();
+    for (let k = 0; k < 6; k++) {
+      act(() => vi.advanceTimersByTime(150));
+      after.add(mouthOf()!);
+    }
+    expect(after.size).toBeGreaterThan(1);
+  });
+
+  it('교체된(이전) 재생의 늦은 콜백은 입·상태에 영향 없음 (R1 M-02): 다음 묶음으로 넘긴 뒤 이전 핸들러 호출', () => {
+    mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(0);
+    const old = f.current();
+    fireEvent.click(screen.getByTestId('guide-next'));
+    expect(f.current()).not.toBe(old);
+    act(() => {
+      old.onSentence?.(0);
+      old.onWord?.(0);
+    });
+    expect(mouthOf()).toBe('closed');
+    act(() => vi.advanceTimersByTime(600));
+    expect(mouthOf()).toBe('closed');
+    act(() => old.onEnd?.('error'));
+    expect(screen.queryByTestId('guide-notice')).toBeNull();
+    expect(screen.getByTestId('guide-toggle')).toHaveTextContent(t('en', 'guide.stop'));
+    // 새 재생의 콜백은 그대로 동작
+    f.sentence(2);
+    act(() => vi.advanceTimersByTime(300));
+    expect(screen.getByTestId('guide-pinyang').parentElement).toHaveClass('is-talking');
+  });
+
+  it('R2: 같은 원고 문장의 실제 문장이 여러 번 시작돼도(onSentence 같은 순번) 묶음·강조 그대로, 이어 듣기는 원고 문장 처음부터', () => {
+    mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(1);
+    f.sentenceEnd(1);
+    f.sentence(1);
+    expect(screen.getByTestId('guide-s-1')).toHaveClass('is-cur');
+    expect(screen.getByTestId('guide-count')).toHaveTextContent('1 / 2');
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    expect(f.calls.at(-1)?.from).toBe(1);
+  });
+
+  it('움직임 줄이기: 읽는 중에도 입 고정(닫힘) + 말하는 중 표시, 재생 중 설정이 바뀌어도 즉시 고정', () => {
+    const rm = mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(0);
+    act(() => vi.advanceTimersByTime(300));
+    rm.set(true);
+    expect(mouthOf()).toBe('closed');
+    act(() => vi.advanceTimersByTime(600));
+    expect(mouthOf()).toBe('closed');
+    expect(screen.getByTestId('guide-pinyang').parentElement).toHaveClass('is-talking');
+  });
+
+  it('입모양이 바뀌어도 상태 알림(role=status)은 그대로 (live region 알림 없음)', () => {
+    mockReducedMotion(false);
+    const f = setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    f.sentence(0);
+    const before = screen.getByRole('status').textContent;
+    act(() => vi.advanceTimersByTime(450));
+    expect(screen.getByRole('status').textContent).toBe(before);
+    expect(screen.getByTestId('guide-pinyang').closest('[aria-live]')).toBeNull();
+  });
+});
+
+describe('GuidePlayer 핀냥의 한마디 (T6.21)', () => {
+  it('팁은 원고 뒤에 이어 읽고(같은 문장 배열), 마지막 묶음(n / N 포함)에 라벨과 함께', () => {
+    const f = setupTip('en');
+    expect(f.calls[0].sentences).toEqual(['Hello there.', 'This is stop one.', 'Enjoy!', TIP.en]);
+    expect(screen.getByTestId('guide-count')).toHaveTextContent('1 / 3');
+    f.sentence(3);
+    const last = screen.getByTestId('guide-chunk-2');
+    expect(last).toHaveClass('is-on');
+    expect(within(last).getByTestId('guide-tip-label')).toHaveTextContent(t('en', 'guide.tip'));
+    expect(last).toHaveTextContent(TIP.en);
+    expect(screen.getAllByTestId('guide-tip-label')).toHaveLength(1);
+    expect(screen.getByTestId('guide-count')).toHaveTextContent('3 / 3');
+  });
+
+  it('팁 묶음을 보거나 팁을 읽는 동안 윙크, 다른 묶음은 기본 눈', () => {
+    const f = setupTip('en');
+    expect(eyesOf()).toBe('open');
+    f.sentence(2);
+    expect(eyesOf()).toBe('open');
+    f.sentence(3);
+    expect(eyesOf()).toBe('wink');
+    fireEvent.click(screen.getByTestId('guide-prev'));
+    expect(eyesOf()).toBe('open');
+  });
+
+  it('팁에서 멈춘 뒤 이어 듣기는 팁부터, 팁까지 다 읽으면 다시 처음부터', () => {
+    const f = setupTip('en');
+    f.sentence(3);
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    expect(f.calls.at(-1)?.from).toBe(3);
+    f.sentence(3);
+    f.end('done');
+    fireEvent.click(screen.getByTestId('guide-toggle'));
+    expect(f.calls.at(-1)?.from).toBe(0);
+  });
+
+  it('전체 글 보기: 팁 문단과 라벨이 한 번만, 읽는 중이면 팁 강조', () => {
+    const f = setupTip('en');
+    f.sentence(3);
+    fireEvent.click(screen.getByTestId('guide-all'));
+    const tip = screen.getByTestId('guide-tip');
+    expect(tip).toHaveTextContent(t('en', 'guide.tip'));
+    expect(screen.getAllByTestId('guide-tip-label')).toHaveLength(1);
+    expect(screen.getByTestId('guide-s-3')).toHaveClass('is-cur');
+    expect(eyesOf()).toBe('wink');
+  });
+
+  it('팁을 읽는 중 언어가 바뀌면 멈추고 입 닫힘, 새 언어 첫 묶음 · 새 언어 팁', () => {
+    const f = setupTip('en');
+    f.sentence(3);
+    act(() => useAppStore.setState({ lang: 'ja' }));
+    expect(mouthOf()).toBe('closed');
+    expect(screen.getByTestId('guide-count')).toHaveTextContent('1 / 3');
+    expect(screen.getByTestId('guide-chunk-2')).toHaveTextContent(TIP.ja);
+    expect(screen.getByTestId('guide-tip-label')).toHaveTextContent(t('ja', 'guide.tip'));
+    expect(f.tts.stops).toBeGreaterThan(0);
+  });
+
+  it('팁이 없으면 라벨·윙크 없음 (기존 원고만)', () => {
+    setup('en');
+    fireEvent.click(screen.getByTestId('g'));
+    expect(screen.queryByTestId('guide-tip-label')).toBeNull();
+    expect(eyesOf()).toBe('open');
+  });
+
+  it('CSS: 핀냥 칸은 재생 버튼과 같은 높이, 움직임 줄이기면 눈 깜빡임 없음·말하는 중 점 표시', () => {
+    const css = readFileSync(resolve(__dirname, 'GuidePlayer.css'), 'utf8');
+    expect(css).toMatch(/\.ui-guide__pinyang\s*\{[^}]*height:\s*50px/);
+    const rm = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+    expect(rm).toMatch(/\.pinyang__eye\s*\{\s*animation:\s*none/);
+    expect(rm).toMatch(/\.ui-guide__pinyang\.is-talking::after/);
   });
 });

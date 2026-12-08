@@ -247,6 +247,62 @@
   cursor: pointer;
 }
 
+/* T6.21 핀냥: 조작 줄 왼쪽 얼굴 (꾸밈, 높이 50 = 재생 버튼과 같음 → 팝업 높이 그대로) */
+.ui-guide__pinyang {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 50px;
+}
+
+.ui-guide__pinyang .pinyang {
+  display: block;
+  overflow: visible;
+}
+
+/* 눈 깜빡임: 4.2초에 한 번 */
+.pinyang__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinyang-blink 4.2s infinite;
+}
+
+@keyframes pinyang-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+
+/* 말하는 중 표시: 움직임 줄이기일 때만 (입이 움직이지 않으므로 대신 정지 표시) */
+.ui-guide__pinyang::after {
+  content: none;
+}
+
+/* 핀냥의 한마디 묶음·문단: 흰 칸(1px 테두리) + 라벨 */
+.ui-guide__tip {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ui-guide__tiplabel {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--blue-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-guide-btn,
   .ui-guide__s,
@@ -254,5 +310,21 @@
   .ui-guide__chunk.is-on {
     transition: none;
     transform: none;
+  }
+
+  .pinyang__eye {
+    animation: none;
+  }
+
+  .ui-guide__pinyang.is-talking::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--blue-deep);
+    border-radius: 50%;
+    background: var(--signal);
   }
 }

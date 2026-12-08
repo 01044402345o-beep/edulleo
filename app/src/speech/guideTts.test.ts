@@ -1,5 +1,5 @@
 import type { TtsEnv } from './tts';
-import { GUIDE_LOCALE, createGuideTts, pickGuideVoice } from './guideTts';
+import { GUIDE_LOCALE, createGuideTts, pickGuideVoice, splitSpoken } from './guideTts';
 
 type Voice = Pick<SpeechSynthesisVoice, 'lang' | 'name' | 'localService'>;
 
@@ -10,6 +10,7 @@ class MockUtterance {
   onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
   onerror: ((e: { error: string }) => void) | null = null;
+  onboundary: ((e: { name?: string }) => void) | null = null;
   constructor(public text: string) {}
 }
 
@@ -49,7 +50,11 @@ class MockSynth extends EventTarget {
   }
 }
 
-const V = (lang: string, name: string, localService = true): Voice => ({ lang, name, localService });
+const V = (lang: string, name: string, localService = true): Voice => ({
+  lang,
+  name,
+  localService,
+});
 
 function env(synth: MockSynth, extra: Partial<TtsEnv> = {}): TtsEnv {
   return {
@@ -72,7 +77,12 @@ describe('pickGuideVoice: 언어별 음성 고르기', () => {
   });
 
   it('영어: en-US 자연스러운 음성 > en-US > en-GB > 그 밖 영어', () => {
-    const v = [V('en-IN', 'Ravi'), V('en-GB', 'Hazel'), V('en-US', 'David'), V('en-US', 'Aria Online (Natural)', false)];
+    const v = [
+      V('en-IN', 'Ravi'),
+      V('en-GB', 'Hazel'),
+      V('en-US', 'David'),
+      V('en-US', 'Aria Online (Natural)', false),
+    ];
     expect(pickGuideVoice(v, 'en')?.name).toBe('Aria Online (Natural)');
     expect(pickGuideVoice(v.slice(0, 3), 'en')?.name).toBe('David');
     expect(pickGuideVoice(v.slice(0, 2), 'en')?.name).toBe('Hazel');
@@ -163,6 +173,141 @@ describe('guideTts 상태·재생', () => {
     synth.runFront();
     expect(onSentence.mock.calls).toEqual([[0], [1], [2]]);
     expect(onEnd.mock.calls).toEqual([['done']]);
+  });
+
+  it('T6.21: 문장마다 onSentenceEnd, 마지막은 onSentenceEnd 다음 onEnd("done")', () => {
+    const synth = new MockSynth();
+    synth.voices = [V('en-US', 'Sam')];
+    const g = createGuideTts(env(synth));
+    const calls: string[] = [];
+    g.play(['A.', 'B.'], 'en', 1, 0, {
+      onSentence: (i) => calls.push(`start ${i}`),
+      onSentenceEnd: (i) => calls.push(`end ${i}`),
+      onEnd: (r) => calls.push(r),
+    });
+    synth.runFront();
+    synth.runFront();
+    expect(calls).toEqual(['start 0', 'end 0', 'start 1', 'end 1', 'done']);
+  });
+
+  it('T6.21: 단어 신호는 name "word"만 onWord(이름 없음·sentence 무시, R1 M-03), 멈춘 뒤에는 오지 않음', () => {
+    const synth = new MockSynth();
+    synth.voices = [V('en-US', 'Sam')];
+    const g = createGuideTts(env(synth));
+    const onWord = vi.fn();
+    const onSentenceEnd = vi.fn();
+    g.play(['One two.', 'Three.'], 'en', 1, 0, { onWord, onSentenceEnd });
+    const [u0, u1] = synth.spoken;
+    u0.onstart?.();
+    u0.onboundary?.({ name: 'word' });
+    u0.onboundary?.({});
+    u0.onboundary?.({ name: 'sentence' });
+    u0.onboundary?.({ name: 'word' });
+    expect(onWord.mock.calls).toEqual([[0], [0]]);
+    g.stop();
+    // stop 뒤 늦게 오는 이벤트: 콜백이 떼어져 있음
+    expect(u1.onboundary).toBeNull();
+    expect(u1.onend).toBeNull();
+    expect(onWord).toHaveBeenCalledTimes(2);
+    expect(onSentenceEnd).not.toHaveBeenCalled();
+  });
+
+  it('T6.21 R1 M-02: 저장해 둔 이전 발화 핸들러를 멈춘·교체한 뒤 불러도 이전 재생 콜백이 오지 않음', () => {
+    const synth = new MockSynth();
+    synth.voices = [V('en-US', 'Sam')];
+    const g = createGuideTts(env(synth));
+    const ev: string[] = [];
+    g.play(['A.', 'B.'], 'en', 1, 0, {
+      onSentence: (i) => ev.push(`start ${i}`),
+      onSentenceEnd: (i) => ev.push(`end ${i}`),
+      onWord: (i) => ev.push(`word ${i}`),
+      onEnd: (r) => ev.push(r),
+    });
+    const [u0, u1] = synth.spoken;
+    const s0 = { start: u0.onstart, end: u0.onend, word: u0.onboundary };
+    const s1 = { start: u1.onstart, end: u1.onend, err: u1.onerror };
+    u0.onstart?.();
+    g.play(['C.'], 'en', 1, 0);
+    expect(ev).toEqual(['start 0', 'stopped']);
+    s0.start?.();
+    s0.end?.();
+    s0.word?.({ name: 'word' });
+    s1.start?.();
+    s1.end?.();
+    s1.err?.({ error: 'synthesis-failed' });
+    expect(ev).toEqual(['start 0', 'stopped']);
+  });
+
+  it('T6.21 R1 M-01: 원고 문장 하나에 실제 문장이 여럿이면 실제 문장마다 발화(같은 순번), 그 사이 onSentenceEnd', () => {
+    expect(splitSpoken('Grab a tray. Pick your bread! Pay?')).toEqual([
+      'Grab a tray.',
+      'Pick your bread!',
+      'Pay?',
+    ]);
+    expect(splitSpoken('迷ったら。まずはこれ！')).toEqual(['迷ったら。', 'まずはこれ！']);
+    expect(splitSpoken('先尝尝。再调味。')).toEqual(['先尝尝。', '再调味。']);
+    expect(splitSpoken('No end mark')).toEqual(['No end mark']);
+    // R2 L-01: 약어·닫는 따옴표·괄호·소수점
+    expect(splitSpoken('Visit Dr. Kim. Then go.')).toEqual(['Visit Dr. Kim.', 'Then go.']);
+    expect(splitSpoken('He said “Go.” Then wait.')).toEqual(['He said “Go.”', 'Then wait.']);
+    expect(splitSpoken('「ABC。」DEF。')).toEqual(['「ABC。」', 'DEF。']);
+    expect(splitSpoken('他说“好。”然后走。')).toEqual(['他说“好。”', '然后走。']);
+    expect(splitSpoken('Walk 1.5 km. Stop.')).toEqual(['Walk 1.5 km.', 'Stop.']);
+    expect(splitSpoken('」')).toEqual(['」']);
+    // R3 L-02: 작은따옴표·연속 문장부호 (문장부호만인 조각 없음)
+    expect(splitSpoken("He said 'Go.' Then wait.")).toEqual(["He said 'Go.'", 'Then wait.']);
+    expect(splitSpoken('本当！？次へ。')).toEqual(['本当！？', '次へ。']);
+    expect(splitSpoken('Really?! Yes.')).toEqual(['Really?!', 'Yes.']);
+    // R4 L-01: ASCII로 시작해 전각 종결부호로 끝나는 연속 부호
+    expect(splitSpoken('本当!？次へ。')).toEqual(['本当!？', '次へ。']);
+    expect(splitSpoken('えっ...。次へ。')).toEqual(['えっ...。', '次へ。']);
+    expect(splitSpoken('Wait... Go.')).toEqual(['Wait...', 'Go.']);
+    expect(splitSpoken('The bakery’s bread. Next.')).toEqual(['The bakery’s bread.', 'Next.']);
+    const synth = new MockSynth();
+    synth.voices = [V('en-US', 'Sam')];
+    const g = createGuideTts(env(synth));
+    const ev: string[] = [];
+    g.play(['One. Two.', 'Three.'], 'en', 1, 0, {
+      onSentence: (i) => ev.push(`start ${i}`),
+      onSentenceEnd: (i) => ev.push(`end ${i}`),
+      onEnd: (r) => ev.push(r),
+    });
+    expect(synth.spoken.map((u) => u.text)).toEqual(['One.', 'Two.', 'Three.']);
+    synth.runFront();
+    synth.runFront();
+    expect(ev).toEqual(['start 0', 'end 0', 'start 0', 'end 0']);
+    synth.runFront();
+    expect(ev.slice(-3)).toEqual(['start 1', 'end 1', 'done']);
+  });
+
+  it('T6.21 R1 M-02: 취소 중 동기로 오는 onend·boundary(사파리형)는 끝난 재생 콜백으로 새지 않고 "stopped" 1회', () => {
+    const synth = new MockSynth();
+    synth.voices = [V('en-US', 'Sam')];
+    // 취소하면 큐의 발화에 onend를 바로(동기) 보내는 엔진
+    synth.cancel = function (this: MockSynth) {
+      this.cancels++;
+      const dropped = this.queue;
+      this.queue = [];
+      for (const u of dropped) {
+        u.onboundary?.({ name: 'word' });
+        u.onend?.();
+      }
+    };
+    const g = createGuideTts(env(synth));
+    const ev: string[] = [];
+    g.play(['A.', 'B.'], 'en', 1, 0, {
+      onSentenceEnd: (i) => ev.push(`end ${i}`),
+      onWord: (i) => ev.push(`word ${i}`),
+      onEnd: (r) => ev.push(r),
+    });
+    synth.queue[0].onstart?.();
+    g.stop();
+    expect(ev).toEqual(['stopped']);
+    // 새 play가 이전 재생을 바꿀 때도 같음
+    const ev2: string[] = [];
+    g.play(['C.'], 'en', 1, 0, { onEnd: (r) => ev2.push(r), onSentenceEnd: () => ev2.push('end') });
+    g.play(['D.'], 'en', 1, 0);
+    expect(ev2).toEqual(['stopped']);
   });
 
   it('stop(): 즉시 onEnd("stopped") 1회, 늦게 오는 interrupted는 무시', async () => {
