@@ -18,9 +18,10 @@ const MODULES: Record<ScreenKey, () => Promise<{ default: unknown }>> = {
   saved: () => import('../screens/Saved'),
   settings: () => import('../screens/Settings'),
   report: () => import('../screens/Report'),
+  complete: () => import('../screens/Complete'),
 };
 
-describe('SCREENS: 13개 화면 lazy 연결', () => {
+describe('SCREENS: 14개 화면 lazy 연결', () => {
   it('키가 SCREEN_KEYS와 같음', () => {
     expect(Object.keys(SCREENS).sort()).toEqual([...SCREEN_KEYS].sort());
   });

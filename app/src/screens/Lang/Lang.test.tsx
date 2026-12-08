@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../../router/AppRoutes';
 import { STORAGE_KEY, useAppStore } from '../../store/useAppStore';
 import type { Lang } from '../../types';
+import { t } from '../../i18n';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseRules } from '../../ui/a11y';
@@ -565,5 +566,24 @@ describe('S00 인트로 — 색 규칙', () => {
     for (const [sel, decls] of rules) {
       expect(`${sel} color: ${decls.get('color') ?? ''}`).not.toMatch(/color: var\(--signal\)/);
     }
+  });
+});
+
+describe('S00 핀냥 인사 (T6.24d)', () => {
+  it.each([
+    ['en', 'Hi! I’m Pinyang.'],
+    ['ja', 'こんにちは！ピンニャンです。'],
+    ['zh', '你好！我是Pinyang。'],
+  ] as const)('%s: 로고 옆 핀냥(꾸밈) + 화면 언어 인사', (lang, text) => {
+    renderAt('/lang', lang);
+    const greet = screen.getByTestId('lang-greet');
+    expect(greet).toHaveTextContent(text);
+    const cat = screen.getByTestId('lang-pinyang');
+    expect(cat).toHaveAttribute('aria-hidden', 'true');
+    expect(cat).toHaveAttribute('data-eyes', 'happy');
+    expect(cat).toHaveAttribute('data-mouth', 'yay');
+    // 로고 다음, 안내판 앞
+    const board = screen.getByRole('region', { name: t(lang, 'lang.boardLabel') });
+    expect(greet.compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

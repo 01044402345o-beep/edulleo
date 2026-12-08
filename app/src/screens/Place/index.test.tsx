@@ -692,3 +692,65 @@ describe('음성 가이드 (T6.14)', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('聖心堂は大田で一番有名なパン屋');
   });
 });
+
+describe('도착 → 스탬프 (T6.24a)', () => {
+  afterEach(() => useAppStore.setState({ stamps: {} }));
+
+  it('가이드 옆 "I’m here!" → 스탬프 1회 + 축하 시트(n / N) → 가이드 듣기 = 시트 닫고 가이드 팝업', () => {
+    useAppStore.setState({ stamps: {} });
+    renderAt('/place/eun');
+    const btn = screen.getByTestId('place-arrive');
+    expect(btn).toHaveTextContent('I’m here!');
+    expect(btn.compareDocumentPosition(screen.getByRole('tablist')) & 4).toBeTruthy();
+    fireEvent.click(btn);
+    expect(Object.keys(useAppStore.getState().stamps)).toEqual(['eun']);
+    const sheet = screen.getByRole('dialog', { name: 'Stamp collected!' });
+    expect(within(sheet).getByTestId('arrive-count')).toHaveTextContent(
+      'Stamps on this course: 1 / 4',
+    );
+    expect(within(sheet).getByTestId('arrive-stamp')).toHaveAttribute('data-place', 'eun');
+    expect(within(sheet).queryByTestId('arrive-see-card')).toBeNull();
+    fireEvent.click(within(sheet).getByTestId('arrive-listen'));
+    expect(screen.queryByRole('dialog', { name: 'Stamp collected!' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: getPlace('eun')!.name.en })).toBeInTheDocument();
+    expect(screen.getByTestId('place-arrive')).toHaveTextContent('Stamp collected');
+  });
+
+  it('다시 눌러도 시각은 그대로, 시트는 다시 열림', () => {
+    useAppStore.setState({ stamps: { ssd: 777 } });
+    renderAt('/place/ssd');
+    expect(screen.getByTestId('place-arrive')).toHaveTextContent('Stamp collected');
+    fireEvent.click(screen.getByTestId('place-arrive'));
+    expect(useAppStore.getState().stamps).toEqual({ ssd: 777 });
+    expect(screen.getByRole('dialog', { name: 'Stamp collected!' })).toBeInTheDocument();
+  });
+
+  it('코스를 다 모으면 주 버튼 = 완주 카드 보기 → /complete?c=', () => {
+    useAppStore.setState({ stamps: { ssd: 1, eun: 2, mus: 3 } });
+    renderAt('/place/gwc');
+    fireEvent.click(screen.getByTestId('place-arrive'));
+    const sheet = screen.getByRole('dialog', { name: 'Stamp collected!' });
+    expect(within(sheet).getByTestId('arrive-count')).toHaveTextContent('4 / 4');
+    const card = within(sheet).getByTestId('arrive-see-card');
+    const buttons = within(sheet).getAllByRole('button');
+    // 닫기 아이콘 다음 첫 버튼이 완주 카드
+    expect(buttons.indexOf(card)).toBeLessThan(
+      buttons.indexOf(within(sheet).getByTestId('arrive-listen')),
+    );
+    fireEvent.click(card);
+    expect(screen.getByTestId('probe')).toHaveAttribute('data-path', '/complete');
+  });
+
+  it('닫기 → 초점이 도착 버튼으로', () => {
+    useAppStore.setState({ stamps: {} });
+    renderAt('/place/mus');
+    const btn = screen.getByTestId('place-arrive');
+    btn.focus();
+    fireEvent.click(btn);
+    // 아이콘 닫기·글자 닫기 둘 다 같은 동작 — 글자 버튼(마지막)으로
+    const closes = within(screen.getByRole('dialog')).getAllByRole('button', { name: 'Close' });
+    expect(closes).toHaveLength(2);
+    fireEvent.click(closes[1]);
+    expect(document.activeElement).toBe(btn);
+  });
+});

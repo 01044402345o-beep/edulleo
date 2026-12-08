@@ -33,7 +33,8 @@
         "tab": "Staff",
         "cap": "*Show your screen* to the staff. They answer with one tap, and you read the reply in your language."
       }
-    }
+    },
+    "greet": "Hi! I’m Pinyang."
   },
   "nav": {
     "explore": "Explore",
@@ -278,7 +279,7 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
-    "privacy": "Your voice is never saved. Your usage history stays only on this device.",
+    "privacy": "Your voice is never saved. Your usage history and stamps stay only on this device.",
     "operatorReport": "Operator report",
     "reset": "Reset demo data",
     "resetConfirm": "Delete all demo data on this device and start over?",
@@ -336,5 +337,34 @@
     "full": "See full text",
     "paged": "Two sentences at a time",
     "tip": "Pinyang’s tip"
+  },
+  "stamp": {
+    "arrive": "I’m here!",
+    "arrived": "Stamp collected",
+    "sheetTitle": "Stamp collected!",
+    "sheetBody": "You got the {place} stamp.",
+    "progress": "Stamps on this course: {n} / {total}",
+    "seeCard": "See your completion card",
+    "toast": "Stamp collected · {n} / {total}",
+    "bookTitle": "My stamps",
+    "bookCount": "{n} / {total}",
+    "notYet": "Not yet",
+    "stopLabel": "{n}. {place} · {state}",
+    "storageNote": "Stamps are kept only in this browser. Clearing browser data or a demo reset removes them. Images you saved stay on your device.",
+    "storageMemory": "This browser can’t keep stamps after you close the app."
+  },
+  "complete": {
+    "title": "Course complete!",
+    "body": "You collected all {total} stamps.",
+    "date": "Completed on {date}",
+    "make": "Make an image",
+    "download": "Download image",
+    "saveHint": "On a phone, press and hold the image to save it.",
+    "fail": "Couldn’t make the image. Please try again.",
+    "back": "Back to course",
+    "imageAlt": "Completion card for {course}",
+    "cardTitle": "Course complete",
+    "making": "Making the image…",
+    "ready": "Image ready. You can download it now."
   }
 }

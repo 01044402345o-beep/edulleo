@@ -382,3 +382,65 @@ describe('R2-L01: logEvent 반환값·화면 키', () => {
     expect(extraVisitRate(s().events, 'ssd')).toEqual({ numerator: 1, denominator: 1, rate: 1 });
   });
 });
+
+describe('핀냥 스탬프 (T6.24a)', () => {
+  const T = Date.UTC(2026, 11, 8, 3);
+
+  it('정류장이면 처음 한 번만 찍고 시각을 유지, 출발지·모르는 장소는 안 찍음', () => {
+    let t = T;
+    const { s } = setup(() => t);
+    expect(s().stamps).toEqual({});
+    expect(s().collectStamp('ssd')).toBe(true);
+    t += 60_000;
+    expect(s().collectStamp('ssd')).toBe(false);
+    expect(s().stamps).toEqual({ ssd: T });
+    expect(s().collectStamp('djs')).toBe(false);
+    expect(s().collectStamp('nope')).toBe(false);
+    expect(s().collectStamp('sy')).toBe(true);
+    expect(s().stamps).toEqual({ ssd: T, sy: T + 60_000 });
+  });
+
+  it('저장되고 다시 열면 복원, 데모 초기화로 비움(언어는 유지)', () => {
+    const storage = createMemoryStorage();
+    const a = createAppStore({ storage, now: () => T });
+    a.getState().setLang('ja');
+    a.getState().collectStamp('eun');
+    const b = createAppStore({ storage, now: () => T });
+    expect(b.getState().stamps).toEqual({ eun: T });
+    b.getState().resetData();
+    expect(b.getState().stamps).toEqual({});
+    expect(b.getState().lang).toBe('ja');
+    const c = createAppStore({ storage, now: () => T });
+    expect(c.getState().stamps).toEqual({});
+  });
+
+  it('손상된 값 걸러냄: 모르는 장소·출발지·음수·문자열·소수·범위 밖 시각·배열', () => {
+    const now = Date.UTC(2026, 11, 8);
+    const day = 24 * 60 * 60 * 1000;
+    const out = sanitizePersisted(
+      {
+        stamps: {
+          ssd: T - day * 400,
+          eun: -5,
+          mus: '123',
+          gwc: 1.5,
+          sy: Date.UTC(2019, 11, 31),
+          gc: now + 2 * day,
+          sj: now + day - 1,
+          djs: T,
+          xx: T,
+        },
+      },
+      now,
+    );
+    expect(out.stamps).toEqual({ ssd: T - day * 400, sj: now + day - 1 });
+    expect(sanitizePersisted({ stamps: [T] }, now).stamps).toEqual({});
+    expect(sanitizePersisted({ stamps: null }, now).stamps).toEqual({});
+    // 필드가 없으면(이전 저장값) 건드리지 않음 → 기본값 {}
+    expect(sanitizePersisted({ lang: 'en' }, now)).not.toHaveProperty('stamps');
+  });
+
+  it('저장 버전은 1 그대로', () => {
+    expect(STORAGE_VERSION).toBe(1);
+  });
+});

@@ -264,6 +264,16 @@ export function LeafletMap({
       if (el) {
         el.setAttribute('aria-label', `${s.no}. ${s.name}`);
         el.setAttribute('data-testid', `map-pin-${s.id}`);
+        // T6.23: Leaflet 1.9.4 마커는 keyboard 옵션으로 초점·role=button만 주고 Enter를 누름으로 바꾸지 않음
+        // (팝업이 없으면 Enter 무반응). 약도 핀과 같게 Enter·Space → 선택(최신 콜백, selectRef).
+        // 기본 동작(Space 스크롤)·전파는 늘 막고, 길게 눌러 반복되는 키는 선택만 생략.
+        // 리스너는 마커 요소에 붙어 map.remove()로 요소와 함께 폐기됩니다.
+        el.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (!e.repeat) selectRef.current(s.id);
+        });
       }
     }
 

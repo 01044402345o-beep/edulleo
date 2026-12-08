@@ -20,6 +20,42 @@
   align-self: flex-start;
 }
 
+/* 핀냥 인사 (T6.24d): 로고 줄 오른쪽, 좁으면 아래 줄로 */
+.lang-hello {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.lang-hello .lang-logo {
+  align-self: center;
+}
+
+.lang-greet {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.lang-greet svg {
+  flex: none;
+}
+
+.lang-greet__bubble {
+  position: relative;
+  padding: 8px 12px;
+  border: 1.5px solid var(--blue);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 /* ───────── 기능 안내판 ───────── */
 .lang-board {
   display: grid;

@@ -11,6 +11,7 @@ import {
   type AppEventInput,
   type ReportKind,
 } from '../domain/events';
+import { isStampPlace, sanitizeStamps, type Stamps } from '../domain/stamps';
 import { createSafeStorage } from './safeStorage';
 
 /** 수량 범위 (PRD F-05·F-06: 1~9, 0이면 항목 삭제) */
@@ -94,12 +95,25 @@ export type RecordSlice = {
   setWalkPick: (courseId: string, placeId: string) => void;
 };
 
-export type AppState = LangSlice & OrderSlice & SavedSlice & RecordSlice;
+export type StampSlice = {
+  /** 핀냥 스탬프 (T6.24): 장소 id → 처음 찍은 시각(ms). 기기 안에만, 데모 초기화로 비움 */
+  stamps: Stamps;
+  /** 코스 정류장이고 아직 안 찍었으면 찍고 true. 이미 찍었거나 정류장이 아니면 false(시각 유지) */
+  collectStamp: (placeId: string) => boolean;
+  /**
+   * 응답 화면에 한 번 보일 '새 스탬프' 안내 (저장하지 않음, R2 M-1). 직원 화면이 넣고 응답 화면이 처음 그릴 때
+   * 가져가며 비웁니다 → 새로고침·뒤로/앞으로 다시 와도 안내 없음, 히스토리·screen_view에 영향 없음.
+   */
+  stampNote: string | null;
+  setStampNote: (placeId: string | null) => void;
+};
+
+export type AppState = LangSlice & OrderSlice & SavedSlice & RecordSlice & StampSlice;
 
 /** 저장소에 남기는 값 */
 export type PersistedState = Pick<
   AppState,
-  'lang' | 'cart' | 'currentPlaceId' | 'takeout' | 'saved' | 'reports' | 'events'
+  'lang' | 'cart' | 'currentPlaceId' | 'takeout' | 'saved' | 'reports' | 'events' | 'stamps'
 >;
 
 // ───────── 순수 헬퍼 ─────────
@@ -128,6 +142,7 @@ function emptyData(): Omit<PersistedState, 'lang'> {
     saved: { places: [], phrases: [] },
     reports: [],
     events: [],
+    stamps: {},
   };
 }
 
@@ -140,7 +155,7 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** 저장소 값이 손상돼도 앱이 깨지지 않도록 모양을 검사해 걸러냅니다. */
-export function sanitizePersisted(raw: unknown): Partial<PersistedState> {
+export function sanitizePersisted(raw: unknown, now = Date.now()): Partial<PersistedState> {
   if (!isObj(raw)) return {};
   const out: Partial<PersistedState> = {};
   if (LANGS.includes(raw.lang as Lang)) out.lang = raw.lang as Lang;
@@ -185,6 +200,8 @@ export function sanitizePersisted(raw: unknown): Partial<PersistedState> {
       .filter((e): e is AppEvent => e !== null)
       .slice(-MAX_EVENTS);
   }
+  // 스탬프는 버전 1에 추가된 필드: 없으면 기본값 {} 그대로 (계획 R1 M-01)
+  if (raw.stamps !== undefined) out.stamps = sanitizeStamps(raw.stamps, now);
   return restoreSingleOrder(out);
 }
 
@@ -264,6 +281,8 @@ export function createAppStore({
 
           ...emptyData(),
           pendingPlace: null,
+          stampNote: null,
+          setStampNote: (stampNote) => set({ stampNote }),
           walkPicks: {},
           setWalkPick: (courseId, placeId) =>
             set((s) => ({ walkPicks: { ...s.walkPicks, [courseId]: placeId } })),
@@ -326,8 +345,14 @@ export function createAppStore({
               events: ev ? appendEvent(s.events, ev) : s.events,
             }));
           },
+          collectStamp: (placeId) => {
+            if (!isStampPlace(placeId) || get().stamps[placeId] !== undefined) return false;
+            set((s) => ({ stamps: { ...s.stamps, [placeId]: now() } }));
+            return true;
+          },
           clearEvents: () => set({ events: [] }),
-          resetData: () => set({ ...emptyData(), pendingPlace: null, walkPicks: {} }),
+          resetData: () =>
+            set({ ...emptyData(), pendingPlace: null, walkPicks: {}, stampNote: null }),
         };
       },
       {
@@ -342,6 +367,7 @@ export function createAppStore({
           saved: s.saved,
           reports: s.reports,
           events: s.events,
+          stamps: s.stamps,
         }),
         merge: (persisted, current) => ({ ...current, ...sanitizePersisted(persisted) }),
       },
@@ -351,4 +377,7 @@ export function createAppStore({
 
 export type AppStore = ReturnType<typeof createAppStore>;
 
-export const useAppStore: AppStore = createAppStore();
+/** 앱 저장소 (mode: 'local' | 'memory' — 메모리면 닫으면 사라질 수 있음 안내, T6.24 계획 R1 M-06) */
+export const appStorage = createSafeStorage();
+
+export const useAppStore: AppStore = createAppStore({ storage: appStorage });

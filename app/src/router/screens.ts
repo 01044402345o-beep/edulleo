@@ -16,4 +16,5 @@ export const SCREENS: Readonly<Record<ScreenKey, LazyExoticComponent<ComponentTy
   saved: lazy(() => import('../screens/Saved')),
   settings: lazy(() => import('../screens/Settings')),
   report: lazy(() => import('../screens/Report')),
+  complete: lazy(() => import('../screens/Complete')),
 };

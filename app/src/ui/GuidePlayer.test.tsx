@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { StrictMode } from 'react';
 import type { GuideText } from '../data/guides';
 import { t } from '../i18n';
 import type {
@@ -598,5 +599,55 @@ describe('GuidePlayer 핀냥의 한마디 (T6.21)', () => {
     const rm = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
     expect(rm).toMatch(/\.pinyang__eye\s*\{\s*animation:\s*none/);
     expect(rm).toMatch(/\.ui-guide__pinyang\.is-talking::after/);
+  });
+});
+
+describe('바깥 열기 요청 openRequest (T6.24a, 계획 R1 M-02)', () => {
+  function Host({ req, tts }: { req: number; tts: GuideTts }) {
+    return (
+      <GuidePlayer
+        guide={GUIDE}
+        title="Old Downtown"
+        buttonLabel="Listen"
+        testId="g"
+        tts={tts}
+        openRequest={req}
+      />
+    );
+  }
+
+  it('처음 값은 열지 않고, 값이 바뀔 때마다 한 번 열어 처음부터 읽음, 같은 값 다시 그리기는 무시', () => {
+    useAppStore.setState({ lang: 'en' });
+    const f = fakeTts();
+    const { rerender } = render(
+      <StrictMode>
+        <Host req={0} tts={f.tts} />
+      </StrictMode>,
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(f.calls).toHaveLength(0);
+    rerender(
+      <StrictMode>
+        <Host req={1} tts={f.tts} />
+      </StrictMode>,
+    );
+    expect(screen.getByRole('dialog', { name: 'Old Downtown' })).toBeInTheDocument();
+    expect(f.calls).toHaveLength(1);
+    expect(f.calls[0].from).toBe(0);
+    rerender(
+      <StrictMode>
+        <Host req={1} tts={f.tts} />
+      </StrictMode>,
+    );
+    expect(f.calls).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: t('en', 'common.close') }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    rerender(
+      <StrictMode>
+        <Host req={2} tts={f.tts} />
+      </StrictMode>,
+    );
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(f.calls).toHaveLength(2);
   });
 });

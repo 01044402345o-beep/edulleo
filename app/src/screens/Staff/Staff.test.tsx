@@ -534,3 +534,46 @@ describe('S08 핀냥 (T6.22)', () => {
     expect(face).toHaveAttribute('data-extra', 'zzz');
   });
 });
+
+describe('주문 스탬프 (T6.24a, 계획 R1 H-01)', () => {
+  const press = (r: 'yes' | 'pay' | 'sold' | 'wait') =>
+    fireEvent.click(document.querySelector(`[data-reply="${r}"]`)!);
+  const probeState = () => JSON.parse(screen.getByTestId('probe').textContent!.split('|')[1]);
+  afterEach(() => useAppStore.setState({ stamps: {}, stampNote: null }));
+
+  it.each(['yes', 'pay'] as const)(
+    '주문 + %s → 그 가게 스탬프, 응답 화면에 새 스탬프 표시',
+    (r) => {
+      useAppStore.setState({ stamps: {} });
+      renderStaff({ state: { src: 'order' } });
+      press(r);
+      expect(Object.keys(useAppStore.getState().stamps)).toEqual(['ssd']);
+      expect(useAppStore.getState().stampNote).toBe('ssd');
+      // 히스토리 state에는 넣지 않음 (R2 M-1)
+      expect(probeState()).not.toHaveProperty('stamp');
+    },
+  );
+
+  it.each(['sold', 'wait'] as const)('주문 + %s → 스탬프 없음', (r) => {
+    useAppStore.setState({ stamps: {} });
+    renderStaff({ state: { src: 'order' } });
+    press(r);
+    expect(useAppStore.getState().stamps).toEqual({});
+    expect(useAppStore.getState().stampNote).toBeNull();
+  });
+
+  it('이미 찍었으면 시각 유지·응답 화면에 새 스탬프 표시 안 함(남은 안내도 지움)', () => {
+    useAppStore.setState({ stamps: { ssd: 12345678 }, stampNote: 'eun' });
+    renderStaff({ state: { src: 'order' } });
+    press('yes');
+    expect(useAppStore.getState().stamps).toEqual({ ssd: 12345678 });
+    expect(useAppStore.getState().stampNote).toBeNull();
+  });
+
+  it('일반 문장 + 네 → 스탬프 없음', () => {
+    useAppStore.setState({ stamps: {} });
+    renderStaff({ state: { src: 'phrase', phraseId: 'ssd-3' } });
+    press('yes');
+    expect(useAppStore.getState().stamps).toEqual({});
+  });
+});

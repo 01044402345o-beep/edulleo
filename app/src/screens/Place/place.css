@@ -677,6 +677,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .place-arrive,
   .place-tab,
   .prow__main {
     transition: none;
@@ -690,6 +691,82 @@
 
 /* 음성 가이드 버튼 줄 (T6.14): 진행 막대와 탭 사이 */
 .place-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   padding: 12px 16px 4px;
   background: var(--surface);
+}
+
+/* 도착 버튼 (T6.24a): 가이드 버튼과 같은 알약 크기, 앰버 점 대신 핀 아이콘. 찍은 뒤 = 연파랑 바탕 + 체크 */
+.place-arrive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 9px 16px 9px 13px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.place-arrive svg {
+  flex: none;
+}
+
+.place-arrive.is-stamped {
+  background: var(--tint);
+  color: var(--blue-deep);
+}
+
+.place-arrive:active {
+  transform: scale(0.97);
+}
+
+.place-arrive:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+
+/* 도착 축하 시트 */
+.arrive-sheet__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.arrive-sheet__art svg {
+  flex: none;
+}
+
+.arrive-sheet__body {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.arrive-sheet__count {
+  margin-top: 4px;
+  color: var(--mute);
+  font-size: 14px;
+  text-align: center;
+}
+
+.arrive-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
 }

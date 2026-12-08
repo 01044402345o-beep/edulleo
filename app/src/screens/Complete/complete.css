@@ -1,0 +1,67 @@
+/* S14 코스 완주 (T6.24c). DESIGN.md 토큰만, 새 자동 애니메이션 없음 */
+.complete__body {
+  padding: 4px 16px 32px;
+}
+
+.complete__title {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.complete__lead {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.complete__date {
+  margin-top: 2px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.complete__frame {
+  margin-top: 14px;
+}
+
+.complete-card,
+.complete__png {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(var(--scrim-rgb), 0.12);
+  /* 길게 눌러 저장: 이미지 메뉴는 그대로 */
+  -webkit-touch-callout: default;
+}
+
+.complete__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.complete__actions a.ui-btn {
+  text-decoration: none;
+}
+
+.complete__hint {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.complete__fail {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.complete__storage {
+  margin-top: 14px;
+}

@@ -1,0 +1,13 @@
+/* 스탬프 저장 안내 (T6.24): 스탬프북·완주 화면 공통 */
+.stamp-storage__note,
+.stamp-storage__warn {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stamp-storage__warn {
+  color: var(--ink);
+  font-weight: 600;
+}

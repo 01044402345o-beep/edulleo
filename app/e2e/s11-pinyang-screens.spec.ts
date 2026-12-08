@@ -363,14 +363,17 @@ for (const mode of ['tiles', 'sketch'] as const) {
         });
         expect(d).toEqual([blueDeep, '5px']);
       }
-      if (mode === 'sketch') {
-        // 약도 핀은 Enter로 선택. 타일 핀의 Enter 선택은 T6.22 이전부터 동작하지 않아(HEAD f45e455에서도 같음)
-        // 이 작업 범위 밖 — 사용자에게 따로 보고
-        await page.keyboard.press('Enter');
-        await expect(page).toHaveURL(new RegExp(`/place/${c.first}$`));
-        await page.goBack();
-        await expect(pin).toBeVisible();
-      }
+      // Enter로 그 장소 (타일 핀은 T6.23에서 고침), 돌아와 Space도 같게
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`/place/${c.first}$`));
+      await page.goBack();
+      await expect(pin).toBeVisible();
+      await settle();
+      await pin.focus();
+      await page.keyboard.press(' ');
+      await expect(page).toHaveURL(new RegExp(`/place/${c.first}$`));
+      await page.goBack();
+      await expect(pin).toBeVisible();
       // 초점을 빼면 귀가 다시 보임
       await page.mouse.click(5, 5);
       await expect.poll(async () => (await earsVisible()).every(Boolean)).toBe(true);

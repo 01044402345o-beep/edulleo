@@ -4,12 +4,15 @@
  * - 같은 라우트에서 :id만 바뀌면 콘텐츠 루트에 key={id}를 줘 듣기 버튼 등을 다시 마운트합니다.
  * - 음성 가이드(T6.14): 진행 막대 아래 '가이드 듣기' → 팝업에서 대표 메뉴·주문 방법을 화면 언어로 읽고 글도 보여 줌.
  * - screen_view는 라우터가 기록하고, 이 화면은 place_view·phrase_play만 기록합니다.
+ * - 도착(T6.24a): 가이드 옆 "I'm here!" → 스탬프(처음 한 번) + 축하 시트. '가이드 듣기'는 시트를 닫은 뒤
+ *   GuidePlayer openRequest로 가이드를 열어 바로 읽음(시트는 한 번에 하나, 초점은 도착 버튼으로 복귀).
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { bundleOfPlace, getPlace, type ContentPlace } from '../../data';
 import { pickL10n, useLang, useT } from '../../i18n';
-import { PATHS, coursePath } from '../../router/routes';
+import { PATHS, completePath, coursePath } from '../../router/routes';
+import { courseStamps } from '../../domain/stamps';
 import { useAppStore } from '../../store/useAppStore';
 import {
   isDishExample,
@@ -27,6 +30,7 @@ import { dayLabel, nextOpening, openStatus } from './hours';
 import { HowTab, PhrasesTab } from './InfoTabs';
 import { MenuTab } from './MenuTab';
 import { SwitchPlaceSheet } from './SwitchPlaceSheet';
+import { ArriveSheet } from './ArriveSheet';
 import { warnIfDropped } from './log';
 import { NumIn } from './numText';
 import './place.css';
@@ -79,7 +83,12 @@ function PlaceView({ place }: { place: ContentPlace }) {
   // 직원 응답(S09) '주문 수정' 등이 { tab: 'menu' }로 특정 탭을 열 수 있음 (없거나 이 장소에 없는 탭이면 기본 탭)
   const [tab, setTab] = useState<PlaceTab>(() => initialTab(tabs, location.state));
   /** 열린 시트 (시트 겹침 미지원 — 한 번에 하나만) */
-  const [sheet, setSheet] = useState<'report' | 'switch' | null>(null);
+  const [sheet, setSheet] = useState<'report' | 'switch' | 'arrive' | null>(null);
+  /** 도착 시트의 '가이드 듣기' → 가이드 팝업 열기 요청(값이 바뀔 때마다 한 번) */
+  const [guideReq, setGuideReq] = useState(0);
+  const stamped = useAppStore((s) => s.stamps[place.id] !== undefined);
+  const stamps = useAppStore((s) => s.stamps);
+  const collectStamp = useAppStore((s) => s.collectStamp);
   /** 장소 전환 확인 뒤 담을 메뉴 */
   const [pendingMenuId, setPendingMenuId] = useState<string | null>(null);
 
@@ -112,6 +121,12 @@ function PlaceView({ place }: { place: ContentPlace }) {
         ? t('place.opensTomorrow', { time: opening.time })
         : t('place.opensOn', { day: dayLabel(opening.day, lang), time: opening.time }));
   const progress = { '--p': total > 1 ? (place.order - 1) / (total - 1) : 0 } as CSSProperties;
+  const stampState = bundle ? courseStamps(bundle.course.id, stamps) : null;
+  const guide = PLACE_GUIDES[place.id];
+  const onArrive = () => {
+    collectStamp(place.id);
+    setSheet('arrive');
+  };
 
   return (
     <section className="screen place" data-testid="screen-place">
@@ -208,18 +223,28 @@ function PlaceView({ place }: { place: ContentPlace }) {
         </span>
       </div>
 
-      {/* T6.14 장소 음성 가이드: 대표 메뉴·주문 방법·이용 팁 */}
-      {PLACE_GUIDES[place.id] && (
-        <div className="place-guide">
+      {/* T6.14 장소 음성 가이드: 대표 메뉴·주문 방법·이용 팁 + T6.24a 도착 버튼 */}
+      <div className="place-guide">
+        {guide && (
           <GuidePlayer
-            guide={PLACE_GUIDES[place.id]}
+            guide={guide}
             tip={PLACE_TIPS[place.id]}
             title={pickL10n(lang, place.name)}
             buttonLabel={t('guide.placeButton')}
             testId="place-guide"
+            openRequest={guideReq}
           />
-        </div>
-      )}
+        )}
+        <button
+          type="button"
+          className={cx('place-arrive', stamped && 'is-stamped')}
+          data-testid="place-arrive"
+          onClick={onArrive}
+        >
+          <Icon name={stamped ? 'check' : 'pin'} size={18} />
+          {t(stamped ? 'stamp.arrived' : 'stamp.arrive')}
+        </button>
+      </div>
 
       <div className="place-tabs" role="tablist">
         {tabs.map((k) => (
@@ -321,6 +346,22 @@ function PlaceView({ place }: { place: ContentPlace }) {
         </div>
       )}
 
+      <ArriveSheet
+        open={sheet === 'arrive'}
+        place={place}
+        progress={stampState}
+        onListen={
+          guide
+            ? () => {
+                // 시트를 먼저 닫고(초점 → 도착 버튼) 같은 커밋 뒤 효과에서 가이드를 엶
+                setSheet(null);
+                setGuideReq((n) => n + 1);
+              }
+            : undefined
+        }
+        onSeeCard={() => bundle && navigate(completePath(bundle.course.id))}
+        onClose={() => setSheet(null)}
+      />
       <ReportSheet open={sheet === 'report'} onClose={() => setSheet(null)} placeId={place.id} />
       <SwitchPlaceSheet
         open={sheet === 'switch'}

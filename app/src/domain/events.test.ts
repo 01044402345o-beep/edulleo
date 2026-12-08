@@ -242,8 +242,8 @@ describe('R2-L01: 화면 키·콘텐츠 ID 계약', () => {
     }
   });
 
-  it('SCREEN_KEYS 13개(S00~S13) 전부 screen_view로 통과', () => {
-    expect(SCREEN_KEYS).toHaveLength(13);
+  it('SCREEN_KEYS 14개(S00~S14) 전부 screen_view로 통과', () => {
+    expect(SCREEN_KEYS).toHaveLength(14);
     for (const screen of SCREEN_KEYS) {
       expect(toAppEvent({ type: 'screen_view', screen, t: 1 })).toEqual({
         type: 'screen_view',

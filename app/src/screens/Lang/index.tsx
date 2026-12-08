@@ -17,7 +17,7 @@ import { LANG_NAMES } from '../../i18n/langNames';
 import { PATHS } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import { LANGS } from '../../types';
-import { Button, Logo, cx, pronunciationKind } from '../../ui';
+import { Button, Logo, Pinyang, cx, pronunciationKind } from '../../ui';
 import { IntroStage, type IntroMode } from './IntroStage';
 import './lang.css';
 
@@ -136,7 +136,14 @@ export default function LangScreen() {
       lang={selected === 'zh' ? 'zh-Hans' : selected}
     >
       <div className="lang-in">
-        <Logo size={40} wordmark className="lang-logo" />
+        {/* T6.24d 핀냥 인사: 로고 옆 말풍선 (그림은 꾸밈, 인사는 글자로) */}
+        <div className="lang-hello">
+          <Logo size={40} wordmark className="lang-logo" />
+          <div className="lang-greet" data-testid="lang-greet">
+            <Pinyang size={52} eyes="happy" mouth="yay" testId="lang-pinyang" />
+            <p className="lang-greet__bubble">{t('lang.greet')}</p>
+          </div>
+        </div>
 
         <section className="lang-board" aria-label={t('lang.boardLabel')}>
           <div className="lang-board__head">

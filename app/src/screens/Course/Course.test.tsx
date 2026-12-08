@@ -58,6 +58,8 @@ function renderCourse(url = '/course') {
 }
 
 const byId = (id: string) => places.find((p) => p.id === id)!;
+/** 정류장 목록 (T6.24b 스탬프 칸 목록과 구분) */
+const stopList = () => document.querySelector<HTMLElement>('ol.course-stops')!;
 
 beforeEach(() => {
   onLine = false;
@@ -93,7 +95,7 @@ describe('S02 코스 지도', () => {
 
   it('정류장 4곳이 방문 순서대로, 각각 이동 시간 표시', () => {
     renderCourse();
-    const items = within(screen.getByRole('list')).getAllByRole('listitem');
+    const items = within(stopList()).getAllByRole('listitem');
     expect(items).toHaveLength(4);
     // 분은 오른쪽 고정폭 (보이는 "11 min"), 영업시간도 고정폭. 하루 종일 여는 거리는 시간 생략
     expect(items[0].querySelector('.course-stop__time')?.textContent).toBe(
@@ -121,7 +123,7 @@ describe('S02 코스 지도', () => {
   it('전통시장 코스(?c=jungang-market): 4곳 순서·대전역 출발 도보 시간·야시장 시즌 카드 (T5.1)', () => {
     renderCourse('/course?c=jungang-market');
     expect(screen.getAllByText('Jungang Market Food Walk').length).toBeGreaterThan(0);
-    const items = within(screen.getByRole('list')).getAllByRole('listitem');
+    const items = within(stopList()).getAllByRole('listitem');
     expect(
       items.map((li) => li.querySelector('.course-stop')?.getAttribute('data-testid')),
     ).toEqual(['stop-sy', 'stop-gc', 'stop-sj', 'stop-hg']);
@@ -658,5 +660,16 @@ describe('코스 음성 가이드 (T6.14)', () => {
     renderCourse();
     fireEvent.click(screen.getByTestId('course-guide'));
     expect(screen.getByRole('dialog')).toHaveTextContent('欢迎参加老城区半日游。');
+  });
+});
+
+describe('내 스탬프 위치 (T6.24b)', () => {
+  it('정류장 목록 바로 위, 고른 코스의 정류장만', () => {
+    renderCourse('/course?c=jungang-market');
+    const book = screen.getByTestId('stampbook');
+    const origin = screen.getByTestId('course-origin');
+    expect(book.compareDocumentPosition(origin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(book).getAllByRole('button')).toHaveLength(4);
+    expect(within(book).getByTestId('stamp-sy')).toBeInTheDocument();
   });
 });

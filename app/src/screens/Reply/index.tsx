@@ -8,6 +8,7 @@
  * T6.5(DESIGN.md 7장 '응답'): 같은 밝은 바탕·파랑 체계, 이모지 없음. 응답마다 다음 행동 한 줄과
  * 그 행동을 주 버튼(파랑)으로: 네 → 완료(코스) · 품절 → 주문 수정 · 잠시만 → 다시 보여주기 · 계산대 → 완료.
  */
+import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { bundleOfPlace, getPlace } from '../../data';
 import { useLang, useT } from '../../i18n';
@@ -17,6 +18,8 @@ import { PATHS, coursePath, placePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import { Button, Icon, Pinyang, REPLY_FACE, cx, type ButtonVariant, type IconName } from '../../ui';
 import { findPhrase } from '../Staff/staffContent';
+import { courseStamps } from '../../domain/stamps';
+import { PinyangStamp } from '../../ui/PinyangStamp';
 import { parseReplyInput } from './replyState';
 import './reply.css';
 
@@ -75,6 +78,12 @@ export default function ReplyScreen() {
   const navigate = useNavigate();
   const currentPlaceId = useAppStore((s) => s.currentPlaceId);
   const parsed = parseReplyInput(location.state);
+  // 새 스탬프 안내는 한 번만 (R1 M-5, R2 M-1): 저장하지 않는 store 값을 처음 그릴 때 잡고 비움
+  // (히스토리·screen_view에 손대지 않음 → 새로고침·뒤로/앞으로 다시 와도 안내 없음)
+  const [stampNote] = useState(() => useAppStore.getState().stampNote);
+  useEffect(() => {
+    if (useAppStore.getState().stampNote !== null) useAppStore.getState().setStampNote(null);
+  }, []);
 
   if (!parsed) {
     return <Navigate to={PATHS.staff} replace state={location.state} />;
@@ -121,6 +130,7 @@ export default function ReplyScreen() {
           {t(keys.title)}
         </h1>
         <p className="reply__body">{t(keys.body)}</p>
+        {stampNote && <StampNote placeId={stampNote} />}
         <p className="reply__next" data-testid="reply-next">
           <Icon name="forward" size={18} />
           <span lang={lang}>{t(NEXT_KEY[reply])}</span>
@@ -145,5 +155,21 @@ export default function ReplyScreen() {
         })}
       </div>
     </section>
+  );
+}
+
+/** 이번 응답으로 새로 찍힌 스탬프 안내 (T6.24a). 저장소에 실제로 있을 때만(초기화 뒤 재방문이면 숨김) */
+function StampNote({ placeId }: { placeId: string }) {
+  const t = useT();
+  const has = useAppStore((s) => s.stamps[placeId] !== undefined);
+  const stamps = useAppStore((s) => s.stamps);
+  const b = bundleOfPlace(placeId);
+  const st = b ? courseStamps(b.course.id, stamps) : null;
+  if (!has || !st) return null;
+  return (
+    <p className="reply__stamp" role="status" data-testid="reply-stamp">
+      <PinyangStamp placeId={placeId} size={36} />
+      <span>{t('stamp.toast', { n: st.got, total: st.total })}</span>
+    </p>
   );
 }

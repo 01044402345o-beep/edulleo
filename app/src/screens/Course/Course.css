@@ -578,3 +578,76 @@
 .course-head__guide {
   margin-top: 12px;
 }
+
+/* 내 스탬프 (T6.24b) */
+.stampbook {
+  margin: 14px 16px 0;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.stampbook__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.stampbook__count {
+  color: var(--blue-deep);
+  font-size: 15px;
+}
+
+.stampbook__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.stampbook__cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: var(--touch);
+  min-height: 72px;
+  padding: 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stampbook__cell svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.stampbook__cell:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+
+.stampbook__empty {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 2px dashed var(--mute);
+  border-radius: 50%;
+  color: var(--mute);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stampbook__card {
+  width: 100%;
+  margin-top: 12px;
+}

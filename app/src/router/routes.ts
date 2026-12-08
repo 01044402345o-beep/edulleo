@@ -1,5 +1,5 @@
 /**
- * 라우트 표 (T2.0, PRD 6장 S00~S13).
+ * 라우트 표 (T2.0, PRD 6장 S00~S14).
  * - 경로 → 화면 키(ScreenKey) 매핑을 여기 한 곳에 둡니다. `screen_view`는 이 키로 기록합니다
  *   (라우트 경로를 그대로 넘기면 store가 기록을 버립니다 — T1.6 R2).
  * - 화면 컴포넌트(lazy import)는 `screens.ts`에 있습니다.
@@ -22,6 +22,7 @@ export const PATHS = {
   saved: '/saved',
   settings: '/settings',
   report: '/report',
+  complete: '/complete',
 } as const satisfies Record<ScreenKey, string>;
 
 /**
@@ -32,6 +33,11 @@ export function coursePath(courseId?: string, defaultId = 'downtown-halfday'): s
   return !courseId || courseId === defaultId
     ? PATHS.course
     : `${PATHS.course}?c=${encodeURIComponent(courseId)}`;
+}
+
+/** 코스 완주 화면 경로 (T6.24 S14): `/complete?c=<코스 id>` */
+export function completePath(courseId: string): string {
+  return `${PATHS.complete}?c=${encodeURIComponent(courseId)}`;
 }
 
 /** `/place/:id` 경로 만들기 */

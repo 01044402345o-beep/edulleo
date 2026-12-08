@@ -42,6 +42,11 @@ export type GuidePlayerProps = {
   className?: string;
   /** 핀냥의 한마디 (T6.21). 없으면 원고만 */
   tip?: GuideTip;
+  /**
+   * 바깥에서 팝업을 열고 바로 읽기 (T6.24 도착 시트 → '가이드 듣기'). 값이 바뀔 때마다 한 번만 열고,
+   * 처음 값·같은 값으로 다시 그릴 때는 열지 않습니다(계획 R1 M-02).
+   */
+  openRequest?: number;
   /** 테스트용 */
   tts?: GuideTts;
 };
@@ -53,6 +58,7 @@ export function GuidePlayer({
   testId,
   className,
   tip,
+  openRequest,
   tts,
 }: GuidePlayerProps) {
   const t = useT();
@@ -197,6 +203,18 @@ export function GuidePlayer({
     setPage(0);
     start(0);
   }
+
+  // 바깥 열기 요청: 마지막으로 처리한 값을 기억해 값마다 한 번만 (StrictMode 이중 실행에도 한 번)
+  const handledReq = useRef(openRequest);
+  const openAndPlayRef = useRef(openAndPlay);
+  useEffect(() => {
+    openAndPlayRef.current = openAndPlay;
+  });
+  useEffect(() => {
+    if (openRequest === undefined || openRequest === handledReq.current) return;
+    handledReq.current = openRequest;
+    openAndPlayRef.current();
+  }, [openRequest]);
 
   function close() {
     engine.stop();

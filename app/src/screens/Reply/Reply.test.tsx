@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { DICTS } from '../../i18n';
@@ -5,6 +6,7 @@ import { STAFF_KO, STAFF_REPLY_KEYS, type StaffReply } from '../../i18n/staffKo'
 import { PATHS } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
 import type { Lang } from '../../types';
+import { AppRoutes } from '../../router/AppRoutes';
 import ReplyScreen from '.';
 import { REPLY_ORDER, parseReplyInput, replyInput } from './replyState';
 
@@ -203,5 +205,60 @@ describe('S09 핀냥 표정 (T6.22: 응답마다, 아이콘·문구 유지)', ()
     expect(document.querySelector('.reply__hero .reply__ic')).not.toBeNull();
     expect(screen.getByTestId('reply-title')).toBeInTheDocument();
     expect(screen.getByTestId('reply-next')).toBeInTheDocument();
+  });
+});
+
+describe('S09 새 스탬프 안내 (T6.24a, R2 M-1)', () => {
+  afterEach(() => useAppStore.setState({ stamps: {}, stampNote: null }));
+  const STATE = { reply: 'yes', input: { src: 'order' } };
+
+  it('직원 화면이 남긴 안내를 한 번 보여 주고 비움: "Stamp collected · n / N" 상태 표시', () => {
+    useAppStore.setState({ stamps: { ssd: 1, eun: 2 }, stampNote: 'ssd' });
+    const { unmount } = render(
+      <StrictMode>
+        <MemoryRouter initialEntries={[{ pathname: PATHS.reply, state: STATE }]}>
+          <Routes>
+            <Route path={PATHS.reply} element={<ReplyScreen />} />
+          </Routes>
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    const note = screen.getByTestId('reply-stamp');
+    expect(note).toHaveTextContent('Stamp collected · 2 / 4');
+    expect(note).toHaveAttribute('role', 'status');
+    expect(useAppStore.getState().stampNote).toBeNull();
+    unmount();
+    // 같은 응답으로 다시 열기(새로고침·뒤로/앞으로) → 안내 없음
+    renderReply(STATE);
+    expect(screen.getByTestId('screen-reply')).toBeInTheDocument();
+    expect(screen.queryByTestId('reply-stamp')).toBeNull();
+  });
+
+  it('저장소에 없으면(초기화 뒤) 숨김', () => {
+    useAppStore.setState({ stamps: {}, stampNote: 'ssd' });
+    renderReply(STATE);
+    expect(screen.queryByTestId('reply-stamp')).toBeNull();
+  });
+
+  it('정류장이 아니면 숨김', () => {
+    useAppStore.setState({ stamps: { djs: 1 } as Record<string, number>, stampNote: 'djs' });
+    renderReply({ reply: 'pay', input: { src: 'order' } });
+    expect(screen.queryByTestId('reply-stamp')).toBeNull();
+  });
+
+  it('응답 화면 진입당 screen_view 1회 (안내가 있어도 이동을 만들지 않음)', async () => {
+    useAppStore.setState({ lang: 'en', stamps: { ssd: 1 }, stampNote: 'ssd', events: [] });
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={[{ pathname: PATHS.reply, state: STATE }]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    expect(await screen.findByTestId('reply-stamp')).toBeInTheDocument();
+    const views = useAppStore
+      .getState()
+      .events.filter((e) => e.type === 'screen_view' && e.screen === 'reply');
+    expect(views).toHaveLength(1);
   });
 });

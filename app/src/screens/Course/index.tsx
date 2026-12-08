@@ -25,6 +25,7 @@ import { COURSE_GUIDES, COURSE_TIPS } from '../../data/guides';
 import { CourseMap, type MapLeg, type MapStop } from '../../ui/map';
 import { googlePlaceUrl, naverWalkUrl } from '../../ui/map/externalMap';
 import { SeasonCard } from './SeasonCard';
+import { StampBook } from './StampBook';
 import { tileText, withNums } from './text';
 import './Course.css';
 
@@ -205,6 +206,9 @@ function CourseView({ bundle }: { bundle: CourseBundle }) {
       {course.events?.map((ev) => (
         <SeasonCard key={ev.id} event={ev} />
       ))}
+
+      {/* T6.24b 내 스탬프: 정류장 목록 위 */}
+      <StampBook courseId={course.id} stops={STOPS} />
 
       <div className="course-line">
         <div className="course-origin" data-testid="course-origin">

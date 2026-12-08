@@ -2,7 +2,7 @@ import { SCREEN_KEYS, isScreenKey } from '../domain/events';
 import { PATHS, ROUTES, placePath, routeForPath, screenKeyForPath } from './routes';
 
 describe('라우트 표 (T2.0)', () => {
-  it('task.md 라우트 13개가 SCREEN_KEYS와 1:1', () => {
+  it('라우트 14개(S00~S14, T6.24 완주 추가)가 SCREEN_KEYS와 1:1', () => {
     expect(ROUTES.map((r) => r.path)).toEqual([
       '/lang',
       '/',
@@ -17,6 +17,7 @@ describe('라우트 표 (T2.0)', () => {
       '/saved',
       '/settings',
       '/report',
+      '/complete',
     ]);
     expect(ROUTES.map((r) => r.screen)).toEqual([...SCREEN_KEYS]);
   });

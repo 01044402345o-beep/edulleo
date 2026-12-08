@@ -84,6 +84,8 @@ export default function StaffScreen() {
   const currentPlaceId = useAppStore((s) => s.currentPlaceId);
   const takeout = useAppStore((s) => s.takeout);
   const logEvent = useAppStore((s) => s.logEvent);
+  const collectStamp = useAppStore((s) => s.collectStamp);
+  const setStampNote = useAppStore((s) => s.setStampNote);
 
   const content = useMemo(
     () => resolveStaffContent(parsePhraseInput(location.state), { cart, currentPlaceId, takeout }),
@@ -210,8 +212,17 @@ export default function StaffScreen() {
     content.kind === 'order' ? content.sentence.meaning : content.phrase.meaning,
   );
   const total = content.kind === 'order' ? orderTotal(content.lines) : null;
-  const onReply = (reply: StaffReply) =>
+  const onReply = (reply: StaffReply) => {
+    // 주문 스탬프(T6.24a, 계획 R1 H-01): 직원이 주문을 받은 순간('네'·'계산대'), 지금 보여 주는 주문 장소에만.
+    // 일반 문장·품절·잠시만은 찍지 않고, 이미 받았으면 안내도 없음. 안내는 응답 화면이 한 번 가져감(R2 M-1)
+    const fresh =
+      content.kind === 'order' && (reply === 'yes' || reply === 'pay')
+        ? collectStamp(content.place.id)
+        : false;
+    setStampNote(fresh && content.kind === 'order' ? content.place.id : null);
     navigate(PATHS.reply, { state: replyInput(reply, inputFor(content)) });
+  };
+
   const onPlay = () =>
     warnDev(
       logEvent({

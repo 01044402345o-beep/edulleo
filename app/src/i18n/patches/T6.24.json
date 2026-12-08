@@ -1,0 +1,114 @@
+{
+  "$override": ["settings.privacy", "stamp.bookCount", "stamp.stopLabel"],
+  "en": {
+    "settings": {
+      "privacy": "Your voice is never saved. Your usage history and stamps stay only on this device."
+    },
+    "lang": {
+      "greet": "Hi! I’m Pinyang."
+    },
+    "stamp": {
+      "arrive": "I’m here!",
+      "arrived": "Stamp collected",
+      "sheetTitle": "Stamp collected!",
+      "sheetBody": "You got the {place} stamp.",
+      "progress": "Stamps on this course: {n} / {total}",
+      "seeCard": "See your completion card",
+      "toast": "Stamp collected · {n} / {total}",
+      "bookTitle": "My stamps",
+      "bookCount": "{n} / {total}",
+      "notYet": "Not yet",
+      "stopLabel": "{n}. {place} · {state}",
+      "storageNote": "Stamps are kept only in this browser. Clearing browser data or a demo reset removes them. Images you saved stay on your device.",
+      "storageMemory": "This browser can’t keep stamps after you close the app."
+    },
+    "complete": {
+      "title": "Course complete!",
+      "body": "You collected all {total} stamps.",
+      "date": "Completed on {date}",
+      "make": "Make an image",
+      "download": "Download image",
+      "saveHint": "On a phone, press and hold the image to save it.",
+      "fail": "Couldn’t make the image. Please try again.",
+      "back": "Back to course",
+      "imageAlt": "Completion card for {course}",
+      "cardTitle": "Course complete",
+      "making": "Making the image…",
+      "ready": "Image ready. You can download it now."
+    }
+  },
+  "ja": {
+    "settings": {
+      "privacy": "音声は保存しません。利用履歴とスタンプはこの端末にのみ保存されます。"
+    },
+    "lang": {
+      "greet": "こんにちは！ピンニャンです。"
+    },
+    "stamp": {
+      "arrive": "着きました！",
+      "arrived": "スタンプ獲得済み",
+      "sheetTitle": "スタンプをゲット！",
+      "sheetBody": "{place}のスタンプをもらいました。",
+      "progress": "このコースのスタンプ {n} / {total}",
+      "seeCard": "完走カードを見る",
+      "toast": "スタンプ獲得 · {n} / {total}",
+      "bookTitle": "マイスタンプ",
+      "bookCount": "{n} / {total} 個",
+      "notYet": "まだ",
+      "stopLabel": "{n}番 {place}・{state}",
+      "storageNote": "スタンプはこのブラウザにのみ保存されます。ブラウザのデータ削除やデモの初期化で消えます。保存した画像は端末に残ります。",
+      "storageMemory": "このブラウザでは、アプリを閉じるとスタンプが消える場合があります。"
+    },
+    "complete": {
+      "title": "コース完走！",
+      "body": "スタンプを {total} 個すべて集めました。",
+      "date": "{date} 完走",
+      "make": "画像を作る",
+      "download": "画像をダウンロード",
+      "saveHint": "スマートフォンでは画像を長押しして保存してください。",
+      "fail": "画像を作れませんでした。もう一度お試しください。",
+      "back": "コースに戻る",
+      "imageAlt": "{course}の完走カード",
+      "cardTitle": "コース完走",
+      "making": "画像を作っています…",
+      "ready": "画像ができました。ダウンロードできます。"
+    }
+  },
+  "zh": {
+    "settings": {
+      "privacy": "不会保存语音。使用记录和印章只保存在本机。"
+    },
+    "lang": {
+      "greet": "你好！我是Pinyang。"
+    },
+    "stamp": {
+      "arrive": "我到了！",
+      "arrived": "已获得印章",
+      "sheetTitle": "获得印章！",
+      "sheetBody": "获得了{place}的印章。",
+      "progress": "本路线印章 {n} / {total}",
+      "seeCard": "查看完成卡",
+      "toast": "获得印章 · {n} / {total}",
+      "bookTitle": "我的印章",
+      "bookCount": "{n} / {total} 枚",
+      "notYet": "尚未获得",
+      "stopLabel": "第{n}站 {place} · {state}",
+      "storageNote": "印章只保存在此浏览器中。清除浏览器数据或重置演示数据后会被删除。已保存的图片仍会留在设备上。",
+      "storageMemory": "此浏览器在关闭应用后可能无法保留印章。"
+    },
+    "complete": {
+      "title": "路线完成！",
+      "body": "已集齐全部 {total} 枚印章。",
+      "date": "{date} 完成",
+      "make": "生成图片",
+      "download": "下载图片",
+      "saveHint": "在手机上，请长按图片保存。",
+      "fail": "无法生成图片，请重试。",
+      "back": "返回路线",
+      "imageAlt": "{course}的完成卡",
+      "cardTitle": "路线完成",
+      "making": "正在生成图片…",
+      "ready": "图片已生成，可以下载了。"
+    }
+  }
+}

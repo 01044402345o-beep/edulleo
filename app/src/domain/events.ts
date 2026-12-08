@@ -39,6 +39,7 @@ export const SCREEN_KEYS = [
   'saved', // S11 /saved
   'settings', // S12 /settings
   'report', // S13 /report
+  'complete', // S14 /complete (T6.24 코스 완주)
 ] as const;
 
 export type ScreenKey = (typeof SCREEN_KEYS)[number];

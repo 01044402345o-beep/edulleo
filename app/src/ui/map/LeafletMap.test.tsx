@@ -62,6 +62,49 @@ describe('LeafletMap (OSM 타일)', () => {
     expect(onSelect).toHaveBeenCalledWith('eun');
   });
 
+  it('번호 핀 키보드: Enter·Space → onSelect 1회씩, 다른 키·반복 키는 무시 (T6.23)', () => {
+    const onSelect = vi.fn();
+    render(<LeafletMap stops={STOPS} onSelect={onSelect} onFail={() => {}} label="Course" />);
+    const pin = screen.getByTestId('map-pin-eun');
+    fireEvent.keyDown(pin, { key: 'a' });
+    fireEvent.keyDown(pin, { key: 'Tab' });
+    expect(fireEvent.keyDown(pin, { key: 'Enter', repeat: true })).toBe(false);
+    // 반복 Space도 스크롤(기본 동작)은 막고 선택은 하지 않음
+    expect(fireEvent.keyDown(pin, { key: ' ', repeat: true })).toBe(false);
+    expect(onSelect).not.toHaveBeenCalled();
+    const enter = fireEvent.keyDown(pin, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenLastCalledWith('eun');
+    // Space는 페이지 스크롤 대신 선택 (기본 동작 막음)
+    const space = fireEvent.keyDown(pin, { key: ' ' });
+    expect(space).toBe(false);
+    expect(enter).toBe(false);
+    expect(onSelect).toHaveBeenCalledTimes(2);
+    fireEvent.keyDown(screen.getByTestId('map-pin-ssd'), { key: 'Enter' });
+    expect(onSelect).toHaveBeenLastCalledWith('ssd');
+  });
+
+  it('다시 그려도 키 한 번에 한 번만, 최신 onSelect 사용 (T6.23 계획 R1 M-08)', () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    const { rerender, unmount } = render(
+      <LeafletMap stops={STOPS} onSelect={first} onFail={() => {}} label="Course" />,
+    );
+    rerender(<LeafletMap stops={STOPS} onSelect={second} onFail={() => {}} label="Course" />);
+    fireEvent.keyDown(screen.getByTestId('map-pin-eun'), { key: 'Enter' });
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledTimes(1);
+    unmount();
+    // 다른 정류장 목록으로 새로 그려도 핀마다 리스너 하나
+    const third = vi.fn();
+    render(
+      <LeafletMap stops={STOPS.slice(0, 2)} onSelect={third} onFail={() => {}} label="Course" />,
+    );
+    expect(document.querySelectorAll('[data-testid="map-pin-eun"]')).toHaveLength(1);
+    fireEvent.keyDown(screen.getByTestId('map-pin-eun'), { key: ' ' });
+    expect(third).toHaveBeenCalledTimes(1);
+  });
+
   it('정류장 연결선(점선)을 그림', () => {
     render(<LeafletMap stops={STOPS} onSelect={() => {}} onFail={() => {}} label="Course" />);
     const line = document.querySelector('path.cmap-line');
