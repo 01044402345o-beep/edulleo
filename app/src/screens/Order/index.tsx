@@ -13,9 +13,11 @@ import { useAppStore } from '../../store/useAppStore';
 import {
   Button,
   Card,
+  FACE_SLEEPY,
   Icon,
   ListenButton,
   Pill,
+  Pinyang,
   Pronunciation,
   TopBar,
   cx,
@@ -92,6 +94,12 @@ export default function OrderScreen() {
         </section>
       ) : (
         <Card className="order-empty" data-testid="order-empty">
+          <Pinyang
+            size={64}
+            className="order-empty__pinyang"
+            testId="order-pinyang"
+            {...FACE_SLEEPY}
+          />
           <b>{t('order.empty')}</b>
           <span>{t('order.emptyHint')}</span>
         </Card>

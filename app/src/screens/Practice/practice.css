@@ -287,6 +287,26 @@ fieldset.pr-words {
 }
 
 /* 마이크: 파랑 채움 + 흰 아이콘(5.97:1), 바깥 연파랑 고리 */
+/* 마이크 줄 (T6.22): 가운데 마이크, 왼쪽 칸 끝에 핀냥. 줄 높이는 마이크 그대로 */
+.pr-microw {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+}
+
+.pr-microw .pr-micb {
+  grid-column: 2;
+}
+
+.pr-pinyang {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  flex: none;
+  margin-right: 22px; /* 마이크 바깥 고리(10px) 밖 */
+  line-height: 0;
+}
+
 .pr-micb {
   display: grid;
   place-items: center;

@@ -185,3 +185,23 @@ describe('parseReplyInput', () => {
     expect(parseReplyInput({ reply: 'pay' })).toEqual({ reply: 'pay', input: { src: 'order' } });
   });
 });
+
+describe('S09 핀냥 표정 (T6.22: 응답마다, 아이콘·문구 유지)', () => {
+  it.each([
+    ['yes', 'love', 'yay', 'none'],
+    ['sold', 'wide', 'o', 'sweat'],
+    ['wait', 'open', 'flat', 'dots'],
+    ['pay', 'happy', 'closed', 'none'],
+  ] as const)('%s → 눈 %s · 입 %s · 장식 %s', (reply, eyes, mouth, extra) => {
+    renderReply(replyInput(reply, { src: 'order' }));
+    const face = screen.getByTestId('reply-pinyang');
+    expect(face).toHaveAttribute('data-eyes', eyes);
+    expect(face).toHaveAttribute('data-mouth', mouth);
+    expect(face).toHaveAttribute('data-extra', extra);
+    expect(face).toHaveAttribute('aria-hidden', 'true');
+    // 기존 아이콘 원·제목·다음 행동은 그대로
+    expect(document.querySelector('.reply__hero .reply__ic')).not.toBeNull();
+    expect(screen.getByTestId('reply-title')).toBeInTheDocument();
+    expect(screen.getByTestId('reply-next')).toBeInTheDocument();
+  });
+});

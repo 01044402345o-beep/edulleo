@@ -414,3 +414,54 @@ describe('S06 STT 상태 머신 연결 (F-08)', () => {
     expect(rec.last().aborted).toBe(true);
   });
 });
+
+describe('S06 핀냥 표정 (T6.22: 상태마다 정지 표정, 알림 영역 밖)', () => {
+  const face = () => screen.getByTestId('practice-pinyang').querySelector('svg')!;
+  const expectFace = (eyes: string, mouth: string, extra: string) => {
+    expect(face()).toHaveAttribute('data-eyes', eyes);
+    expect(face()).toHaveAttribute('data-mouth', mouth);
+    expect(face()).toHaveAttribute('data-extra', extra);
+  };
+
+  it('대기 → 권한 요청 → 듣는 중 → 처리 중 → 취소 실패 → 재시도', () => {
+    const { rec } = setup({ state: phraseInput('order') });
+    expectFace('open', 'closed', 'none');
+    fireEvent.click(mic());
+    expectFace('open', 'o', 'none');
+    act(() => rec.last().emitStart());
+    expectFace('open', 'closed', 'listen');
+    act(() => rec.last().emitSpeechEnd());
+    expectFace('open', 'flat', 'dots');
+    fireEvent.click(mic()); // 처리 중 멈춤 → 실패(aborted)
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expectFace('sad', 'wobble', 'sweat');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expectFace('open', 'o', 'none');
+  });
+
+  it('미지원 → 걱정 표정', () => {
+    setup({ state: phraseInput('order'), Recognition: null });
+    expectFace('sad', 'wobble', 'sweat');
+  });
+
+  it('빈 인식(empty && idle) → 걱정 표정, 재시도하면 해제', () => {
+    const { rec } = setup({ state: phraseInput('phrase', 'gwc-2') });
+    fireEvent.click(mic());
+    act(() => rec.last().emitResult('?!'));
+    expect(status()).toHaveAttribute('data-stt', 'idle');
+    expectFace('sad', 'wobble', 'sweat');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expectFace('open', 'o', 'none');
+  });
+
+  it('핀냥은 꾸밈: aria-hidden·초점 없음, alert·status 요소 밖, 마이크와 같은 줄', () => {
+    setup({ state: phraseInput('order'), Recognition: null });
+    const box = screen.getByTestId('practice-pinyang');
+    expect(face()).toHaveAttribute('aria-hidden', 'true');
+    expect(face()).toHaveAttribute('focusable', 'false');
+    expect(screen.getByRole('alert').contains(box)).toBe(false);
+    expect(status().contains(box)).toBe(false);
+    expect(box.parentElement).toBe(mic().parentElement);
+    expect(box.textContent).toBe('');
+  });
+});

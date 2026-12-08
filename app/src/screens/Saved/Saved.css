@@ -21,6 +21,10 @@
   border-radius: var(--r-xl);
   text-align: center;
 }
+.sav-empty__pinyang {
+  display: block;
+  margin: 0 auto 10px;
+}
 .sav-empty__title {
   font-size: 17px;
   font-weight: 700;

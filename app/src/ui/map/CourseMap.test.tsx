@@ -136,3 +136,19 @@ describe('출처 고정 표기 (R2)', () => {
     expect(ALLOWED_LITERALS.has(OSM_CREDIT)).toBe(true);
   });
 });
+
+describe('오프라인 약도 안내의 핀냥 (T6.22)', () => {
+  it('약도일 때만 안내 줄 앞에 졸린 핀냥, role=status 요소 밖', () => {
+    onLine = false;
+    render(<CourseMap stops={STOPS} onSelect={() => {}} label="Course" />);
+    const face = screen.getByTestId('map-offline-pinyang');
+    expect(face).toHaveAttribute('data-eyes', 'sleepy');
+    expect(screen.getByRole('status').contains(face)).toBe(false);
+    expect(screen.getByRole('status')).toHaveTextContent(t('en', 'course.mapOffline'));
+  });
+
+  it('타일 지도면 핀냥 없음', () => {
+    render(<CourseMap stops={STOPS} onSelect={() => {}} label="Course" />);
+    expect(screen.queryByTestId('map-offline-pinyang')).toBeNull();
+  });
+});

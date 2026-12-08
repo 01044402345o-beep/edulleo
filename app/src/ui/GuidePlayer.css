@@ -263,8 +263,8 @@
   overflow: visible;
 }
 
-/* 눈 깜빡임: 4.2초에 한 번 */
-.pinyang__eye {
+/* 눈 깜빡임: 4.2초에 한 번 — 음성 가이드 안에서만 (T6.22: 다른 화면의 핀냥은 정지 그림) */
+.ui-guide__pinyang .pinyang__eye {
   transform-box: fill-box;
   transform-origin: center;
   animation: pinyang-blink 4.2s infinite;
@@ -312,7 +312,7 @@
     transform: none;
   }
 
-  .pinyang__eye {
+  .ui-guide__pinyang .pinyang__eye {
     animation: none;
   }
 

@@ -5,6 +5,23 @@ export { Icon, type IconName, type IconProps } from './Icon';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { Logo, LogoMark, type LogoProps, type LogoTile } from './Logo';
 export { ListenButton, type ListenButtonProps } from './ListenButton';
+export {
+  Pinyang,
+  type PinyangEyes,
+  type PinyangExtra,
+  type PinyangFace,
+  type PinyangMouth,
+  type PinyangProps,
+} from './Pinyang';
+export {
+  FACE_IDLE,
+  FACE_SLEEPY,
+  FACE_STAFF,
+  FACE_WORRIED,
+  REPLY_FACE,
+  practiceFace,
+  resultFace,
+} from './pinyangFaces';
 export { Pill, type PillProps, type PillTone } from './Pill';
 export { pickPronunciation, pronunciationKind } from './pron';
 export { Pronunciation, type PronunciationProps } from './Pronunciation';

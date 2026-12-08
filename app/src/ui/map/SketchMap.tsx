@@ -13,6 +13,7 @@ import {
   PIN_FILL,
   PIN_HIT_R,
   PIN_STROKE,
+  sketchEars,
   ROUTE_CASING,
   ROUTE_COLOR,
   SKETCH_BG,
@@ -50,6 +51,7 @@ export type SketchMapProps = {
 /** 보이는 핀 원 반지름·테두리 (viewBox 단위) */
 const PIN_R = 14;
 const PIN_SW = 3;
+
 /** 출발 표시(둥근 네모) 크기 */
 const START_W = 24;
 const START_H = 18;
@@ -268,6 +270,14 @@ export function SketchMap({ stops, onSelect, label, route, start, legs }: Sketch
         >
           {/* 터치 영역: 최소 폭 360px에서도 지름 44px 이상 */}
           <circle cx={xy[i].x} cy={xy[i].y} r={PIN_HIT_R} fill="transparent" />
+          {/* 핀냥 귀 (T6.22): 원보다 먼저 그려 테두리 아래. 장애물 사각형(반 PIN_R+PIN_SW) 안 대각 틈, 누름 영역 무관 */}
+          <path
+            className="cmap-sketch__ears"
+            d={sketchEars(xy[i].x, xy[i].y)}
+            fill={PIN_STROKE}
+            pointerEvents="none"
+            aria-hidden="true"
+          />
           <circle
             className="cmap-sketch__dot"
             cx={xy[i].x}

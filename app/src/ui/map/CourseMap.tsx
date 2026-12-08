@@ -4,6 +4,8 @@
  */
 import { useEffect, useState } from 'react';
 import { useT } from '../../i18n';
+import { Pinyang } from '../Pinyang';
+import { FACE_SLEEPY } from '../pinyangFaces';
 import { LeafletMap } from './LeafletMap';
 import { OSM_COPYRIGHT_URL, OSM_CREDIT } from './osm';
 import { SketchMap } from './SketchMap';
@@ -63,9 +65,19 @@ export function CourseMap({ stops, onSelect, label, route, start, legs }: Course
       </div>
       <p className="cmap-note">{t(route ? 'course.routeNote' : 'course.lineNote')}</p>
       {mode === 'sketch' && (
-        <p className="cmap-note cmap-note--offline" role="status">
-          {t('course.mapOffline')}
-        </p>
+        // 핀냥(T6.22): 졸린 표정을 안내 줄 앞에. 그림은 role=status 요소 밖(형제)
+        <div className="cmap-offline">
+          <Pinyang
+            size={22}
+            className="cmap-offline__pinyang"
+            testId="map-offline-pinyang"
+            {...FACE_SLEEPY}
+            extra={undefined}
+          />
+          <p className="cmap-note cmap-note--offline" role="status">
+            {t('course.mapOffline')}
+          </p>
+        </div>
       )}
       {/* 약도는 OSM 타일이 없어도 OSM 기반 경로를 그리므로 출처를 따로 표시합니다 (R1 M-3, PRD 8장 OSM 출처 상시) */}
       {mode === 'sketch' && route && (

@@ -256,7 +256,9 @@ describe('S08 글자 크기 A−/A+ (T6.5)', () => {
 describe('S08 큰 문장: 낱말 중간 끊김 방지 (T6.7 M-04)', () => {
   it('staffLongestWordEm: 일반 공백으로만 나눈 가장 긴 낱말 폭(em), 줄바꿈 없는 공백으로 붙인 수량은 한 덩어리', () => {
     expect(staffLongestWordEm('판타롱부추빵 한\u00a0개 주세요.')).toBeCloseTo(6 * STAFF_WIDE_EM);
-    expect(staffLongestWordEm('보문산메아리 두\u00a0개, 판타롱부추빵 한\u00a0개')).toBeCloseTo(6 * STAFF_WIDE_EM);
+    expect(staffLongestWordEm('보문산메아리 두\u00a0개, 판타롱부추빵 한\u00a0개')).toBeCloseTo(
+      6 * STAFF_WIDE_EM,
+    );
     expect(staffLongestWordEm('가 나')).toBeCloseTo(STAFF_WIDE_EM);
     expect(staffLongestWordEm('')).toBe(0);
   });
@@ -509,5 +511,26 @@ describe('S08 화면 켜짐 유지 (Wake Lock)', () => {
     installWakeLock();
     renderStaff({ cart: {} });
     expect(request).not.toHaveBeenCalled();
+  });
+});
+
+describe('S08 핀냥 (T6.22)', () => {
+  it('한국어 안내 줄 끝에 28px 미소 핀냥, 큰 문장 요소 밖', () => {
+    renderStaff({ state: { src: 'order' } });
+    const face = screen.getByTestId('staff-pinyang');
+    expect(screen.getByTestId('staff-note').contains(face)).toBe(true);
+    expect(sentenceEl().contains(face)).toBe(false);
+    expect(face).toHaveAttribute('height', '28');
+    expect(face).toHaveAttribute('data-eyes', 'happy');
+    expect(face).toHaveAttribute('aria-hidden', 'true');
+    // 안내 줄의 글자는 한국어 안내 그대로 (그림은 글자를 더하지 않음)
+    expect(screen.getByTestId('staff-note').textContent).toBe(STAFF_KO.noteOrder);
+  });
+
+  it('빈 주문 → 졸린 핀냥', () => {
+    renderStaff({ state: { src: 'order' }, cart: {}, currentPlaceId: 'ssd' });
+    const face = screen.getByTestId('staff-pinyang');
+    expect(face).toHaveAttribute('data-eyes', 'sleepy');
+    expect(face).toHaveAttribute('data-extra', 'zzz');
   });
 });

@@ -85,6 +85,11 @@
   text-align: center;
 }
 
+.order-empty__pinyang {
+  align-self: center;
+  margin-bottom: 4px;
+}
+
 .order-empty b {
   color: var(--ink);
   font-size: 17px;

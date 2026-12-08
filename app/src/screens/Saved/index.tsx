@@ -4,7 +4,15 @@ import { places } from '../../data';
 import { pickL10n, useLang, useT } from '../../i18n';
 import { placePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
-import { Icon, IconButton, ListenButton, Pronunciation, useToast } from '../../ui';
+import {
+  FACE_SLEEPY,
+  Icon,
+  IconButton,
+  ListenButton,
+  Pinyang,
+  Pronunciation,
+  useToast,
+} from '../../ui';
 import { ReportSheet } from '../../ui/ReportSheet';
 import { logOrWarn } from '../Phrases/logOrWarn';
 import './Saved.css';
@@ -39,6 +47,12 @@ export default function SavedScreen() {
       <div className="sav-body">
         {empty && (
           <div className="sav-empty" data-testid="saved-empty">
+            <Pinyang
+              size={64}
+              className="sav-empty__pinyang"
+              testId="saved-pinyang"
+              {...FACE_SLEEPY}
+            />
             <p className="sav-empty__title">{t('saved.empty')}</p>
             {/* 저장 방법 안내 (T6.6): 장소·문장 화면의 저장(북마크) 버튼 모양을 함께 보여 줌 */}
             <div className="sav-empty__how" aria-hidden="true">

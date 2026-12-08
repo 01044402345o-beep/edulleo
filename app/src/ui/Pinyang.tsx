@@ -1,15 +1,24 @@
 /**
  * 핀냥 얼굴 (T6.21). 캐릭터 도안 v0.1(지도 핀 모양 파란 후드를 쓴 고양이)의 머리를 SVG로 그립니다.
  * 꾸밈 그림이라 화면 읽기에서 빠집니다(aria-hidden). 색은 도안 색(후드는 앱 브랜드 파랑 토큰).
- * - mouth: 닫힌 미소·조금·크게·'o' (useTalkingMouth)
- * - eyes: 'open'(깜빡임은 CSS, 움직임 줄이기면 없음) | 'wink'(핀냥의 한마디)
+ * - mouth: 닫힌 미소·조금·크게·'o' (useTalkingMouth) + T6.22 정지 표정 'yay'(벌린 웃음)·'wobble'(걱정)·'flat'
+ * - eyes: 'open'(깜빡임은 음성 가이드 안에서만 CSS) | 'wink' + T6.22 'happy'(^^)·'wide'(놀람)·'sleepy'·'sad'(걱정 눈썹)·'love'(하트)
+ * - extra(T6.22, 없음 또는 하나): 'sparkle'·'zzz'·'sweat'·'listen'(소리 물결)·'dots'(…) — 모두 SVG 도형, 기존 viewBox 안
+ * 그림 자체는 움직이지 않습니다(상태가 바뀔 때만 표정이 바뀜). 상태는 늘 옆의 글·아이콘이 전달합니다.
  */
 import type { Mouth } from './useTalkingMouth';
 import { cx } from './cx';
 
+export type PinyangMouth = Mouth | 'yay' | 'wobble' | 'flat';
+export type PinyangEyes = 'open' | 'wink' | 'happy' | 'wide' | 'sleepy' | 'sad' | 'love';
+export type PinyangExtra = 'sparkle' | 'zzz' | 'sweat' | 'listen' | 'dots';
+/** 화면이 고르는 표정 한 벌 */
+export type PinyangFace = { eyes: PinyangEyes; mouth: PinyangMouth; extra?: PinyangExtra };
+
 export type PinyangProps = {
-  mouth?: Mouth;
-  eyes?: 'open' | 'wink';
+  mouth?: PinyangMouth;
+  eyes?: PinyangEyes;
+  extra?: PinyangExtra;
   /** 높이(px). 너비는 비율대로 */
   size?: number;
   className?: string;
@@ -18,9 +27,39 @@ export type PinyangProps = {
 
 const NV = '#0B1F4D';
 const MOUTH_FILL = '#E26A7E';
+const HEART = '#E5533D';
+const AMBER = '#F2A516';
 
-function MouthShape({ m }: { m: Mouth }) {
+function MouthShape({ m }: { m: PinyangMouth }) {
   switch (m) {
+    case 'yay':
+      return (
+        <g>
+          <path
+            d="M88 105 Q100 126 112 105Z"
+            fill={MOUTH_FILL}
+            stroke={NV}
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <path d="M94 115 Q100 111 106 115 Q100 120 94 115Z" fill="#FF9DB0" />
+        </g>
+      );
+    case 'wobble':
+      return (
+        <path
+          d="M90 111 L95 107.5 L100 111 L105 107.5 L110 111"
+          stroke="#5A4650"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+      );
+    case 'flat':
+      return (
+        <path d="M93 109.5 L107 109.5" stroke="#5A4650" strokeWidth="3" strokeLinecap="round" />
+      );
     case 'small':
       return (
         <ellipse
@@ -77,9 +116,86 @@ function Eye({ x }: { x: number }) {
   );
 }
 
+const ARC = { stroke: NV, strokeWidth: 4, strokeLinecap: 'round', fill: 'none' } as const;
+
+/** 한쪽 눈 (x = 눈 중심). 'wink'는 오른쪽 눈에만 쓰입니다 */
+function EyeShape({ x, e }: { x: number; e: PinyangEyes }) {
+  switch (e) {
+    case 'happy':
+      return <path d={`M${x - 7} 92 Q${x} 82 ${x + 7} 92`} {...ARC} />;
+    case 'sleepy':
+      return <path d={`M${x - 7} 90 Q${x} 95 ${x + 7} 90`} {...ARC} />;
+    case 'wide':
+      return (
+        <g>
+          <circle cx={x} cy="90" r="8.6" fill="#FFFFFF" stroke={NV} strokeWidth="2.4" />
+          <circle cx={x} cy="90.5" r="4.6" fill={NV} />
+          <circle cx={x - 1.6} cy="88.6" r="1.6" fill="#FFFFFF" />
+        </g>
+      );
+    case 'love':
+      return (
+        <path
+          d={`M${x} 97 C${x - 11} 89 ${x - 7} 81 ${x} 86 C${x + 7} 81 ${x + 11} 89 ${x} 97Z`}
+          fill={HEART}
+          stroke={NV}
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      );
+    default:
+      return <Eye x={x} />;
+  }
+}
+
+function Extra({ k }: { k: PinyangExtra }) {
+  switch (k) {
+    case 'sparkle':
+      return (
+        <g fill={AMBER} stroke={NV} strokeWidth="1.4" strokeLinejoin="round">
+          <path d="M40 14 L43 24 L53 27 L43 30 L40 40 L37 30 L27 27 L37 24Z" />
+          <path d="M162 20 L164.4 27 L171 29 L164.4 31 L162 38 L159.6 31 L153 29 L159.6 27Z" />
+        </g>
+      );
+    case 'zzz':
+      return (
+        <g stroke={NV} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M152 30 H164 L152 42 H164" />
+          <path d="M162 10 H170 L162 18 H170" />
+        </g>
+      );
+    case 'sweat':
+      return (
+        <path
+          d="M160 58 C154 68 153 74 160 76 C167 74 166 68 160 58Z"
+          fill="#9FD3F5"
+          stroke={NV}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      );
+    case 'listen':
+      return (
+        <g stroke={NV} strokeWidth="3" strokeLinecap="round" fill="none">
+          <path d="M168 78 Q172 88 168 98" />
+          <path d="M160 82 Q163 88 160 94" />
+        </g>
+      );
+    case 'dots':
+      return (
+        <g fill={NV}>
+          <circle cx="152" cy="18" r="3.6" />
+          <circle cx="161" cy="14" r="3.6" />
+          <circle cx="170" cy="10" r="3.6" />
+        </g>
+      );
+  }
+}
+
 export function Pinyang({
   mouth = 'closed',
   eyes = 'open',
+  extra,
   size = 56,
   className,
   testId,
@@ -96,6 +212,7 @@ export function Pinyang({
       data-testid={testId}
       data-mouth={mouth}
       data-eyes={eyes}
+      data-extra={extra ?? 'none'}
     >
       <path d="M50 52 L56 12 L84 34Z" fill="var(--blue, #1E5BD8)" />
       <path d="M150 52 L144 12 L116 34Z" fill="var(--blue, #1E5BD8)" />
@@ -114,23 +231,21 @@ export function Pinyang({
         strokeWidth="2"
         strokeLinecap="round"
       />
-      <Eye x={84} />
+      {eyes === 'sad' && (
+        <path d="M74 79 L90 74 M110 74 L126 79" stroke={NV} strokeWidth="3" strokeLinecap="round" />
+      )}
+      <EyeShape x={84} e={eyes === 'wink' ? 'open' : eyes} />
       {eyes === 'wink' ? (
-        <path
-          d="M109 92 Q116 82 123 92"
-          stroke={NV}
-          strokeWidth="4"
-          strokeLinecap="round"
-          fill="none"
-        />
+        <path d="M109 92 Q116 82 123 92" {...ARC} />
       ) : (
-        <Eye x={116} />
+        <EyeShape x={116} e={eyes} />
       )}
       <path d="M96 100 L104 100 L100 105Z" fill="#FF8FA3" />
       <MouthShape m={mouth} />
       <circle cx="90" cy="148" r="4.5" fill="#E5533D" />
       <circle cx="100" cy="153" r="4.5" fill="#12A36B" />
       <circle cx="110" cy="148" r="4.5" fill="#F2A516" />
+      {extra && <Extra k={extra} />}
     </svg>
   );
 }

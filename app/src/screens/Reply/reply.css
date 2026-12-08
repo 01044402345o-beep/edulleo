@@ -18,6 +18,17 @@
   text-align: center;
 }
 
+.reply__hero {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+}
+
+.reply__pinyang {
+  flex: none;
+}
+
 .reply__ic {
   display: grid;
   flex: none;

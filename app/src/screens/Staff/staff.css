@@ -109,6 +109,12 @@
   word-break: keep-all;
 }
 
+/* 핀냥 (T6.22): 안내 줄 오른쪽 끝, 줄여지지 않음 */
+.staff__pinyang {
+  flex: none;
+  margin-left: auto;
+}
+
 /* 앰버 점은 장식(글자와 함께) — DESIGN.md 2장 signal */
 .staff__dot {
   flex: none;
@@ -288,6 +294,11 @@
   justify-content: center;
   gap: 10px;
   text-align: center;
+}
+
+.staff__pinyang-empty {
+  flex: none;
+  align-self: center;
 }
 
 .staff__empty-title {

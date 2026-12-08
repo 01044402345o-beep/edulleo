@@ -23,7 +23,7 @@ import { createStt, findRecognition, type RecognitionCtor, type Stt } from '../.
 import { getTts, type Tts } from '../../speech/tts';
 import { useAppStore } from '../../store/useAppStore';
 import type { SttFailureReason, SttState } from '../../types';
-import { Card, cx, Icon, ListenButton, Pronunciation } from '../../ui';
+import { Card, cx, Icon, ListenButton, Pinyang, practiceFace, Pronunciation } from '../../ui';
 import { toResultState } from '../Result/resultState';
 import { PracticeHeader } from './PracticeHeader';
 import {
@@ -313,19 +313,25 @@ function PracticeView({ session, Recognition, tts }: ViewProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          // 반복 고리(on)는 듣는 중(listening)에만 — DESIGN.md 8장 예외 범위. 그 밖의 진행 상태는 정적(is-active)
-          className={cx('pr-micb', active && 'is-active', stt.status === 'listening' && 'on')}
-          data-testid="practice-mic"
-          aria-label={t(active ? 'practice.micStop' : 'practice.micStart')}
-          aria-describedby={noticeId}
-          aria-pressed={active}
-          disabled={unsupported}
-          onClick={onMic}
-        >
-          <Icon name={active ? 'stop' : 'mic'} size={30} />
-        </button>
+        {/* 핀냥(T6.22): 마이크 줄 왼쪽의 정지 표정. 알림 영역(alert·status) 밖이라 읽기 동작은 그대로 */}
+        <div className="pr-microw">
+          <span className="pr-pinyang" data-testid="practice-pinyang">
+            <Pinyang size={48} {...practiceFace(stt, empty)} />
+          </span>
+          <button
+            type="button"
+            // 반복 고리(on)는 듣는 중(listening)에만 — DESIGN.md 8장 예외 범위. 그 밖의 진행 상태는 정적(is-active)
+            className={cx('pr-micb', active && 'is-active', stt.status === 'listening' && 'on')}
+            data-testid="practice-mic"
+            aria-label={t(active ? 'practice.micStop' : 'practice.micStart')}
+            aria-describedby={noticeId}
+            aria-pressed={active}
+            disabled={unsupported}
+            onClick={onMic}
+          >
+            <Icon name={active ? 'stop' : 'mic'} size={30} />
+          </button>
+        </div>
 
         <p id={noticeId} className="pr-notice">
           <Icon name="lock" size={13} />

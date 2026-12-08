@@ -15,7 +15,7 @@ import { STAFF_KO, STAFF_REPLY_KEYS, type StaffReply } from '../../i18n/staffKo'
 import type { PhraseInputState } from '../../router/navState';
 import { PATHS, coursePath, placePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
-import { Button, Icon, cx, type ButtonVariant, type IconName } from '../../ui';
+import { Button, Icon, Pinyang, REPLY_FACE, cx, type ButtonVariant, type IconName } from '../../ui';
 import { findPhrase } from '../Staff/staffContent';
 import { parseReplyInput } from './replyState';
 import './reply.css';
@@ -102,8 +102,17 @@ export default function ReplyScreen() {
   return (
     <section className={cx('screen reply', `reply--${reply}`)} data-testid="screen-reply">
       <div className="reply__main">
-        <div className="reply__ic" aria-hidden="true">
-          {icon ? <Icon name={icon} size={40} strokeWidth={2.5} /> : '₩'}
+        {/* 아이콘 + 핀냥(T6.22, 응답마다 표정) 한 줄. 아이콘·문구가 응답을 전달하고 핀냥은 꾸밈 */}
+        <div className="reply__hero">
+          <div className="reply__ic" aria-hidden="true">
+            {icon ? <Icon name={icon} size={40} strokeWidth={2.5} /> : '₩'}
+          </div>
+          <Pinyang
+            size={72}
+            className="reply__pinyang"
+            testId="reply-pinyang"
+            {...REPLY_FACE[reply]}
+          />
         </div>
         <p className="reply__ko" lang="ko" data-testid="reply-ko">
           {STAFF_KO.replyResultPrefix} · {STAFF_KO.replies[reply]}

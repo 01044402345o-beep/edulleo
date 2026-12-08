@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import { getPlace } from '../../data';
 import { PATHS } from '../../router/routes';
@@ -158,5 +158,17 @@ describe('S11 저장 · 제보', () => {
     useAppStore.setState({ saved: { places: ['eun'], phrases: [] } });
     renderSaved('zh');
     expect(placeRow('eun')).toHaveTextContent(getPlace('eun')!.name.zh);
+  });
+});
+
+describe('S11 빈 저장 핀냥 (T6.22)', () => {
+  it('저장이 없으면 졸린 핀냥(꾸밈), 저장하면 사라짐', () => {
+    renderSaved();
+    const face = screen.getByTestId('saved-pinyang');
+    expect(screen.getByTestId('saved-empty').contains(face)).toBe(true);
+    expect(face).toHaveAttribute('data-eyes', 'sleepy');
+    expect(face).toHaveAttribute('aria-hidden', 'true');
+    act(() => useAppStore.getState().toggleSavedPlace('ssd'));
+    expect(screen.queryByTestId('saved-pinyang')).toBeNull();
   });
 });

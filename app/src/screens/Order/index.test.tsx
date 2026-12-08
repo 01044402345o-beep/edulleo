@@ -265,3 +265,13 @@ describe('이동·기록', () => {
     expect(useAppStore.getState().events).toEqual([]);
   });
 });
+
+describe('S05 빈 주문 핀냥 (T6.22)', () => {
+  it('빈 주문 카드 안에 졸린 핀냥, 버튼 비활성 계약 유지', () => {
+    renderOrder();
+    const face = screen.getByTestId('order-pinyang');
+    expect(screen.getByTestId('order-empty').contains(face)).toBe(true);
+    expect(face).toHaveAttribute('data-eyes', 'sleepy');
+    expect(screen.getByRole('button', { name: 'Show to staff' })).toBeDisabled();
+  });
+});

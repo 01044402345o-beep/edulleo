@@ -66,3 +66,22 @@ export const START_FILL = '#ffffff';
 
 /** 핀 채움 (파란 번호 글자 대비 4.5:1). 종류와 관계없이 흰 핀 (DESIGN.md 7장) */
 export const PIN_FILL = { food: '#ffffff', sight: '#ffffff' } as const;
+
+/**
+ * 번호 핀 위 고양이 귀 두 개 (T6.22). 끝점 (±10.5, −16.5): |x|·|y| ≤ 핀 반지름 14 + 테두리 3(17)라
+ * 겹침 피하기 장애물 사각형 안, 중심 거리 19.6 < PIN_HIT_R. 밑변은 원 안쪽이라 원이 덮습니다.
+ */
+export const SKETCH_EAR_TIP = { x: 10.5, y: -16.5 } as const;
+/** 귀 하나 = 삼각형 (s = −1 왼쪽, 1 오른쪽). 경로 문자열은 숫자 배열을 이어 만듭니다 */
+function ear(x: number, y: number, s: number): string {
+  const t = SKETCH_EAR_TIP;
+  const pts = [
+    [x + s * 13.5, y - 4],
+    [x + s * t.x, y + t.y],
+    [x + s * 4, y - 13.5],
+  ];
+  return ['M', pts.map((p) => p.join(' ')).join(' L '), 'Z'].join('');
+}
+export function sketchEars(x: number, y: number): string {
+  return [ear(x, y, -1), ear(x, y, 1)].join(' ');
+}

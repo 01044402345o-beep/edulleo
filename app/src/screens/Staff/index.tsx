@@ -15,7 +15,7 @@ import { STAFF_KO, STAFF_REPLY_KEYS, type StaffReply } from '../../i18n/staffKo'
 import { phraseInput, parsePhraseInput, type PhraseInputState } from '../../router/navState';
 import { PATHS, coursePath } from '../../router/routes';
 import { useAppStore } from '../../store/useAppStore';
-import { Button, Icon, ListenButton, cx } from '../../ui';
+import { Button, FACE_SLEEPY, FACE_STAFF, Icon, ListenButton, Pinyang, cx } from '../../ui';
 import { formatKrw, orderTotal } from '../Order/orderMath';
 import { REPLY_ORDER, replyInput } from '../Reply/replyState';
 import {
@@ -58,7 +58,8 @@ function warnDev(ok: boolean, what: string) {
 function measureLongestWordEm(el: HTMLElement): number | null {
   const node = el.firstChild;
   const px = parseFloat(getComputedStyle(el).fontSize);
-  if (!(node instanceof Text) || !(px > 0) || typeof document.createRange !== 'function') return null;
+  if (!(node instanceof Text) || !(px > 0) || typeof document.createRange !== 'function')
+    return null;
   const range = document.createRange();
   if (typeof range.getClientRects !== 'function') return null;
   const text = node.data;
@@ -107,7 +108,9 @@ export default function StaffScreen() {
     const read = () => {
       setLineWidth(el.clientWidth > 0 ? el.clientWidth : null);
       const em = measureLongestWordEm(el);
-      setMeasuredEm((prev) => (em !== null && prev !== null && Math.abs(prev - em) < 0.01 ? prev : em));
+      setMeasuredEm((prev) =>
+        em !== null && prev !== null && Math.abs(prev - em) < 0.01 ? prev : em,
+      );
     };
     read();
     const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
@@ -179,6 +182,12 @@ export default function StaffScreen() {
       <section className="screen staff" data-testid="screen-staff">
         {band}
         <div className="staff__sheet staff__empty">
+          <Pinyang
+            size={64}
+            className="staff__pinyang-empty"
+            testId="staff-pinyang"
+            {...FACE_SLEEPY}
+          />
           <p className="staff__empty-title">{t('order.empty')}</p>
           <p className="staff__empty-hint">{t('order.emptyHint')}</p>
           <Button
@@ -221,6 +230,8 @@ export default function StaffScreen() {
         <p className="staff__note" lang="ko" data-testid="staff-note">
           <span className="staff__dot" aria-hidden="true" />
           {content.kind === 'order' ? STAFF_KO.noteOrder : STAFF_KO.noteRequest}
+          {/* 핀냥(T6.22): 안내 줄 끝 28px "부탁해요" — 큰 문장(측정 요소) 밖, 줄 높이 안 */}
+          <Pinyang size={28} className="staff__pinyang" testId="staff-pinyang" {...FACE_STAFF} />
         </p>
 
         <p

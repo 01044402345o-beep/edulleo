@@ -481,6 +481,13 @@ Claude worker 작성 → Codex worker 검토(High/Medium/Low) → Claude worker 
   - 핀냥의 한마디: 코스 2·장소 8곳마다 언어별 정확히 1문장(영·일·중, 한 발화 = 한 문장이라 문장 끝에서 입이 닫힘, 계획 R1 M-01). 근거는 앱 데이터(steps·takeout·closedOn)와 기존 원고 내용만, 숫자·가격·시간 단정 없음, 한글 없음. 원고의 마지막 묶음 뒤에 별도 묶음으로 붙이고 라벨('Pinyang's tip')과 윙크 표정, 음성으로도 이어서 읽음. 전체 글 보기에도 표시
   - 완료 조건: 재생 중 문장마다 입이 움직이고 문장 사이·멈춤·끝·오류·닫기에서 닫힘, 단어 신호가 없는 기기에서도 움직임, 움직임 줄이기 = 정지, 팁 묶음이 마지막(n / N에 포함)·라벨·윙크·읽기·이전/다음·이어 듣기·끝까지 읽으면 처음부터 기존 동작 유지, 3개 언어 팁·라벨(한글 없음), 360px 3개 언어 넘침 없음, 기존 테스트·E2E 통과 + 새 테스트, Codex 검토 미해결 0. 엔진 계약: 원고 문장 안의 실제 문장마다 발화를 나눠 문장 사이에서 입이 닫힘(R1 M-01, `splitSpoken`), 재생 세대로 교체된 재생의 늦은 콜백 무시(R1 M-02), 취소 전에 재생을 닫아(seal) 취소 중 동기 onend·boundary가 끝난 재생 콜백으로 새지 않음(계획 R1 M-02). 실기기(iOS 사파리·안드로이드 크롬, 영·일·중)의 단어 신호 유무와 입 움직임은 사용자 확인 항목(신호가 없어도 기본 간격으로 움직임). 공개 배포는 상표·디자인 출원 시점과 함께 사용자 결정(커밋·배포는 요청 시)
 
+- [x] **T6.22 핀냥 1순위 적용: 연습·결과·직원·응답·빈 화면·지도 핀 (사용자 요청 2026-12-08)** — 2026-12-08 · 계획 reviews/T6.22_plan_r1(H1 M6 L1 → 판정 미해결 0) · 구현 reviews/T6.22_r1~r3.md (R1 M3 L1 → R2 M2 → R3 미해결 0) · Vitest 1278 · E2E 113(S11 신설 22) · 화면 reviews/T6.22_shots.jpg · 커밋 전(요청 시) — 소유: `ui/Pinyang.tsx`(표정 확장)·`ui/pinyangFaces.ts`(신설, 화면별 표정)·`ui/pinyangFaces.test.tsx`(신설)·`ui/index.ts`, `ui/GuidePlayer.css`(깜빡임을 가이드 안으로 한정), `screens/Practice/index.tsx`·`practice.css`, `screens/Result/index.tsx`·`result.css`(`.rs-ring > svg`), `screens/Staff/index.tsx`·`staff.css`, `screens/Reply/index.tsx`·`reply.css`, `screens/Saved/index.tsx`·`Saved.css`, `screens/Order/index.tsx`·`order.css`, `ui/map/CourseMap.tsx`·`SketchMap.tsx`·`sketchConstants.ts`·`map.css`, 각 화면 테스트, `e2e/s11-pinyang-screens.spec.ts`(신설), DESIGN.md 7장 '핀냥 표정' 줄, prd.md v0.20 F-22
+  - 사용자 요청: "1순위를 작업해줘. codex 교차 검증으로 해줘" (1순위 = 말하기 연습·결과, 직원에게 보여주기, 직원 응답, 빈 화면·오프라인 안내, 코스 지도 핀)
+  - 표정 API: eyes 'open'·'wink'·'happy'(^^)·'wide'(놀람)·'sleepy'·'sad'(걱정 눈썹)·'love'(하트), mouth `PinyangMouth` = 가이드 4종 + 'yay'·'wobble'·'flat'(훅 타입 `Mouth`는 그대로), extra 없음 또는 하나 'sparkle'·'zzz'·'sweat'·'listen'·'dots'. 모두 SVG 도형(이모지·CSS content 아님), 기존 viewBox 안, size = 높이, aria-hidden·focusable false
+  - 화면별(최종): 연습 = 마이크 줄 왼쪽 48px(대기 미소 · 권한 요청 'o' · 듣는 중 'listen' · 처리 중 'flat'+'dots' · 실패·미지원·빈 인식 'sad'+'wobble'+'sweat', 우선순위 미지원→실패→빈 인식→요청→듣는 중→처리 중→대기), 결과 = 점수 고리 오른쪽 아래 56px(GOOD_SCORE 이상 'happy'+'yay'+'sparkle' / 미만 'wink'), 직원 = 한국어 안내 줄 끝 28px 'happy'(큰 문장 밖, 빈 주문은 64px 졸림), 응답 = 아이콘 원 옆 72px(네 'love'+'yay' · 품절 'wide'+'o'+'sweat' · 잠시만 'flat'+'dots' · 계산대 'happy'), 저장·주문 빈 화면 = 64px 졸림+'zzz', 오프라인 약도 안내 = 줄 앞 22px 졸림, 지도 번호 핀 = 원 뒤 파란 귀 두 개(타일 끝 ±12·−17px, 약도 ±10.5·−16.5 — 충돌 사각형·누름 원 안, 포인터 없음, 키보드 초점이면 귀 숨김)
+  - 움직임: 새 표정은 모두 정지 그림(계획 R1 M-01). 음성 가이드 밖 깜빡임 없음. 핀냥은 alert·aria-live·status 요소 밖 형제
+  - 완료 조건: 화면별 상태 ↔ 표정 대응 테스트, 360·390 × 3개 언어 E2E(핀냥이 필수 요소와 겹치지 않음·가로 넘침 없음·애니메이션 없음, 직원 큰 문장 글자 크기가 모든 A−~A+ 단계에서 핀냥 유무와 같음, 응답 하단 버튼 도달), 지도 두 코스 × 타일/약도(귀 경계·초점이면 숨김·귀 근처 누름이 같은 핀), 기존 테스트·E2E 통과, Codex 검토 미해결 0. 커밋·배포는 요청 시
+  - 범위 밖 발견(사용자 보고): 타일 지도 번호 핀을 키보드로 초점 준 뒤 Enter를 눌러도 장소로 가지 않음(HEAD f45e455에서도 같음, 약도 핀은 동작)
 ## 진행 현황 요약
 
 (2026-11-26 실제 체크박스 기준으로 다시 셈. 하위 [사용자] 항목(T2.7 안의 edge-tts 확인)은 task 수에 넣지 않음)
@@ -495,8 +502,8 @@ Claude worker 작성 → Codex worker 검토(High/Medium/Low) → Claude worker 
 | 4A 시연 준비 | 6 | 2 | 사용자 task 포함(T4.4c 연락처), T4.2a는 결과 도착 시 (T4.3·T4.5 완료) |
 | 4B 콘텐츠 확정 | 6 | 0 | 현장 확인 후, 순차 |
 | 5 확장 데모 | 1 | 0 | T5.1 미체크 |
-| 6 디자인 개편 | 22 | 22 | T6.D → T6.0 → 6개 동시 → T6.7 → T6.8~T6.19 → T6.21 (T6.20은 커밋 63a61ca, task 항목 없음) |
-| 합계 | 58 | 46 | |
+| 6 디자인 개편 | 23 | 23 | T6.D → T6.0 → 6개 동시 → T6.7 → T6.8~T6.19 → T6.21 → T6.22 (T6.20은 커밋 63a61ca, task 항목 없음) |
+| 합계 | 59 | 47 | |
 
 ## 변경 이력
 | 버전 | 날짜 | 내용 |
