@@ -41,7 +41,11 @@ cleanupOutdatedCaches();
 clientsClaim();
 
 // HashRouter라 문서 요청은 /edulleo/ 또는 /edulleo/index.html 뿐 — 오프라인에서도 앱 셸로 답합니다.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('index.html')));
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL('index.html'), {
+    denylist: [/^\/edulleo\/chat(?:\/|\?|$)/],
+  }),
+); // 대화형 앱(chat/prd.md 7.3)은 가로채지 않음
 
 // 글꼴 CSS: 캐시 먼저 보여 주고 뒤에서 갱신
 registerRoute(

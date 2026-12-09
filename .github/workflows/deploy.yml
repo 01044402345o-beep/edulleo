@@ -30,13 +30,32 @@ jobs:
         with:
           node-version: 26
           cache: npm
-          cache-dependency-path: app/package-lock.json
+          cache-dependency-path: |
+            app/package-lock.json
+            chat/package-lock.json
 
       - name: Install
         run: npm ci
 
       - name: Build (base /edulleo/)
         run: npm run build
+
+      # 대화형 앱(chat/prd.md 7.3): 기존 앱 빌드 뒤에 /edulleo/chat/ 로 넣습니다.
+      # 기존 앱 서비스 워커의 프리캐시 목록은 위 빌드에서 이미 만들어져 chat 파일이 들어가지 않습니다.
+      - name: Install chat
+        working-directory: chat
+        run: npm ci
+
+      - name: Build chat (base /edulleo/chat/)
+        working-directory: chat
+        run: npm run build
+
+      - name: Put chat into app/dist/chat
+        working-directory: .
+        run: |
+          rm -rf app/dist/chat
+          cp -r chat/dist app/dist/chat
+          test -f app/dist/chat/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

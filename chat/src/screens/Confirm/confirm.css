@@ -1,0 +1,9 @@
+/* C5 [Open Naver Map] 링크를 답 버튼과 같은 모양으로 (task CH3.3) */
+.link-ans {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0 16px;
+  text-align: center;
+}

@@ -1,0 +1,164 @@
+/* C7 주문 (PRD C7): 메뉴 카드·수량·아래 고정 줄, 주문 카드 */
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.order-place {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.order-sample,
+.order-eatin,
+.order-novoice {
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.menu-card.on {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.menu-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.menu-name {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.menu-ko {
+  font-weight: 500;
+  color: var(--mute);
+  word-break: keep-all;
+}
+.menu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tag {
+  font-size: 0.8125rem;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  color: var(--blue-deep);
+}
+.menu-desc,
+.menu-price,
+.menu-allergy {
+  font-size: 0.875rem;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+
+/* 수량 −/+ : 버튼 44px 이상 */
+.qty {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.qty button {
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.qty button:disabled {
+  opacity: 0.4;
+}
+.qty button:focus-visible,
+.seg button:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+.qty output {
+  min-width: 1.5em;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 담은 것이 있으면 아래 고정 줄 */
+.order-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 4px;
+  background: var(--ground);
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 6px;
+}
+.seg button {
+  min-height: var(--touch);
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--ink);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+
+/* 주문 카드: 문장 → 발음 → 뜻 */
+.okcard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+}
+.okcard-ko {
+  font-size: 1.75rem;
+  line-height: 1.35;
+  font-weight: 800;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.okcard-pr {
+  font-size: 1rem;
+  color: var(--blue-deep);
+  overflow-wrap: anywhere;
+}
+.okcard-mn {
+  font-size: 0.9375rem;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}

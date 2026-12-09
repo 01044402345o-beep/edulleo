@@ -1,0 +1,264 @@
+/*
+ * 대화 틀 (chat/prd.md 4장 공통 배치·9.3·11장). 목업 chat/mockup/index.html의 값을 기존 토큰으로.
+ * 절대 위치를 쓰지 않고 위에서 아래로 쌓아 버튼·말풍선·핀냥이 겹치지 않게(작은 화면·글자 200%에서는 화면이 스크롤).
+ */
+.stage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  padding: 0 14px max(14px, env(safe-area-inset-bottom));
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+.logo {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-size: 16px;
+}
+.pills {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  color: var(--blue-deep);
+}
+.more {
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 20px;
+  line-height: 1;
+}
+.sound-toggle {
+  min-height: var(--touch);
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.top {
+  flex: 1 0 auto;
+  padding-top: 4px;
+}
+.talk {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-top: 10px;
+}
+.answers {
+  display: grid;
+  gap: 8px;
+}
+.answers .ans,
+.ans {
+  min-height: 56px;
+  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.ans.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+.ans:focus-visible,
+.ctrl button:focus-visible,
+.menu-item:focus-visible,
+.more:focus-visible,
+.sound-toggle:focus-visible,
+.mic:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+
+.say {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bubble {
+  position: relative;
+  /* 긴 장소 이름(Euneungjeongi…)도 글자를 키웠을 때 상자 안에서 줄바꿈 */
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-2xl);
+  padding: 14px 16px 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  min-height: 64px;
+  /* 글자 200%에서도 잘리지 않게: 말풍선 안 스크롤 */
+  max-height: 40dvh;
+  overflow-y: auto;
+  box-shadow: 0 6px 18px rgba(var(--scrim-rgb), 0.06);
+}
+.bubble-text:focus {
+  outline: none;
+}
+.bubble-text:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+.bubble-text p + p {
+  margin-top: 4px;
+  color: var(--mute);
+  font-size: 16px;
+}
+.dots {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+.dots i.on {
+  background: var(--blue);
+}
+.ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.ctrl button {
+  min-height: var(--touch);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--blue-deep);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 14px;
+}
+
+.mic-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mic {
+  min-height: 56px;
+  min-width: 56px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--blue-deep);
+  color: var(--on-blue);
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mic-hint {
+  font-size: 15px;
+  color: var(--blue-deep);
+  background: var(--tint);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+}
+.mic.listening {
+  background: var(--danger);
+}
+.mic-note {
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+  min-height: 1em;
+}
+
+/* 전체 화면 자리(C1): 핀냥 아래 큰 자막, 말풍선 테두리 없음 */
+.stage[data-place='full'] .talk {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.stage[data-place='full'] .say {
+  order: 2;
+}
+.stage[data-place='full'] .bubble {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ⋯ 메뉴 */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(var(--scrim-rgb), 0.35);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 56px 12px 12px;
+}
+.menu-panel {
+  width: min(320px, 100%);
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+  box-shadow: 0 12px 32px rgba(var(--scrim-rgb), 0.2);
+}
+.menu-item {
+  min-height: var(--touch);
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  font-size: 16px;
+  font-weight: 600;
+}
+.menu-item:hover {
+  background: var(--tint);
+}
+.menu-close {
+  color: var(--mute);
+}
+.menu-info {
+  display: grid;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+}

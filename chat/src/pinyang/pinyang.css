@@ -1,0 +1,370 @@
+/*
+ * 핀냥 기본 움직임 (chat/prd.md 9.1·9.5, CH1.1: 숨쉬기·꼬리·눈 깜빡임과 효과 숨김).
+ * 행동(data-act)·효과(data-fx)·움직임 줄이기는 CH1.2에서 이 파일에 이어 씁니다. transform·opacity만 씁니다.
+ */
+.pinyang {
+  display: block;
+  overflow: visible;
+}
+.pinyang .part {
+  transform-box: fill-box;
+}
+.pinyang .whole {
+  transform-origin: 50% 100%;
+}
+.pinyang .bodyg {
+  transform-origin: 50% 100%;
+  animation: py-breathe 3.2s ease-in-out infinite;
+}
+.pinyang .tail {
+  transform-origin: 0% 100%;
+  animation: py-tail 2.4s ease-in-out infinite;
+}
+.pinyang .eyes {
+  transform-origin: 50% 50%;
+  animation: py-blink 4.2s infinite;
+}
+.pinyang .paw-l,
+.pinyang .paw-r {
+  transform-origin: 50% 50%;
+}
+.pinyang .ears {
+  transform-origin: 50% 100%;
+}
+/* 효과는 행동이 켤 때만 보임 */
+.pinyang .fx > * {
+  opacity: 0;
+}
+
+@keyframes py-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+@keyframes py-tail {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes py-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinyang .bodyg,
+  .pinyang .tail,
+  .pinyang .eyes {
+    animation: none;
+  }
+}
+
+/* ───────── CH1.2: 행동·효과·자리·움직임 줄이기 (PRD 9.3·9.5·9.6) ───────── */
+/* 손은 먼저 옆(바깥)으로 뺀 뒤 위로, 돌아올 때도 같은 길 — 얼굴 원을 가리지 않음(actions.test.ts가 이 파일의 값으로 검사) */
+.pinyang[data-act='wave'] .paw-r {
+  animation: py-wave 1.2s ease-in-out;
+}
+.pinyang[data-act='jump'] .whole,
+.pinyang[data-act='cheer'] .whole {
+  animation: py-jump 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pinyang[data-act='cheer'] .paw-l {
+  animation: py-cheer-l 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang[data-act='cheer'] .paw-r {
+  animation: py-cheer-r 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang[data-act='nod'] .whole {
+  animation: py-nod 0.6s ease-in-out;
+}
+.pinyang[data-act='tilt'] .whole {
+  animation: py-tilt 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang[data-act='point'] .paw-l {
+  animation: py-point 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang[data-act='walk'] .whole {
+  animation: py-bob 0.5s ease-in-out infinite;
+}
+.pinyang[data-act='walk'] .foot-l {
+  animation: py-walk-l 0.5s ease-in-out infinite;
+}
+.pinyang[data-act='walk'] .foot-r {
+  animation: py-walk-r 0.5s ease-in-out infinite;
+}
+.pinyang[data-act='listen'] .ears {
+  animation: py-perk 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang .fx > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pinyang[data-fx='sparkle'] .fx .sparkle,
+.pinyang[data-fx='q'] .fx .q,
+.pinyang[data-fx='sweat'] .fx .sweat,
+.pinyang[data-fx='heart'] .fx .heart {
+  animation: py-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.pinyang[data-fx='listen'] .fx .sound {
+  opacity: 1;
+  animation: py-sound 1s ease-in-out infinite;
+}
+/* 다른 탭·앱으로 가 화면이 숨겨지면 멈춤 */
+.pinyang[data-paused='true'],
+.pinyang[data-paused='true'] *,
+.py-slot[data-paused='true'] {
+  animation-play-state: paused !important;
+}
+
+@keyframes py-wave {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  15%,
+  88% {
+    transform: translate(22px, -4px);
+  }
+  28%,
+  78% {
+    transform: translate(24px, -40px);
+  }
+  36% {
+    transform: translate(24px, -40px) rotate(-25deg);
+  }
+  46% {
+    transform: translate(24px, -40px) rotate(25deg);
+  }
+  56% {
+    transform: translate(24px, -40px) rotate(-25deg);
+  }
+  66% {
+    transform: translate(24px, -40px) rotate(25deg);
+  }
+  72% {
+    transform: translate(24px, -40px) rotate(-25deg);
+  }
+}
+@keyframes py-point {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  40% {
+    transform: translate(-22px, -4px);
+  }
+  100% {
+    transform: translate(-24px, -40px);
+  }
+}
+@keyframes py-cheer-l {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  40% {
+    transform: translate(-22px, -4px);
+  }
+  100% {
+    transform: translate(-24px, -52px);
+  }
+}
+@keyframes py-cheer-r {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  40% {
+    transform: translate(22px, -4px);
+  }
+  100% {
+    transform: translate(24px, -52px);
+  }
+}
+@keyframes py-jump {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  12% {
+    transform: translateY(0) scaleY(0.94);
+  }
+  45% {
+    transform: translateY(-18px) scaleY(1.03);
+  }
+  80% {
+    transform: translateY(0) scaleY(0.96);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+@keyframes py-nod {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25%,
+  75% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes py-tilt {
+  to {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes py-walk-l {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes py-walk-r {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+@keyframes py-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes py-perk {
+  to {
+    transform: translateY(-3px) scaleY(1.06);
+  }
+}
+@keyframes py-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes py-sound {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 자리(9.3): intro(C0) · full(C1, 가운데 약 60%) · dock(대화 자리 35~45%, 최소 200px) · mini(지도·메뉴 22%, 최소 120px) */
+.py-slot {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  justify-content: center;
+  align-items: flex-end;
+  transform-origin: 50% 100%;
+}
+.py-slot > .pinyang {
+  height: 100%;
+  width: auto;
+  /* 글자 200%처럼 화면 폭이 좁아져도 그림이 자리보다 넓어져 페이지를 가로로 밀지 않게 */
+  max-width: 100%;
+}
+.py-slot[data-place='intro'],
+.py-slot[data-place='dock'] {
+  height: clamp(200px, 40vh, 45vh);
+}
+.py-slot[data-place='full'] {
+  height: 60vh;
+  align-items: center;
+}
+.py-slot[data-place='mini'] {
+  height: max(120px, 22vh);
+}
+.py-slot[data-moving='appear'] {
+  animation: py-appear 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.py-slot[data-moving='dock'] {
+  animation: py-dock 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes py-appear {
+  from {
+    transform: translateY(120px) scale(0.6);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes py-dock {
+  from {
+    transform: translateY(-30%) scale(1.4);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes py-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 움직임 줄이기(기기 설정 또는 앱 설정 → data-reduce): 반복 없음, 행동은 최종 자세만, 자리 바뀜은 0.2초 흐려짐만 */
+.pinyang[data-reduce='true'],
+.pinyang[data-reduce='true'] * {
+  animation: none !important;
+}
+.pinyang[data-reduce='true'][data-act='cheer'] .paw-l {
+  transform: translate(-24px, -52px);
+}
+.pinyang[data-reduce='true'][data-act='cheer'] .paw-r {
+  transform: translate(24px, -52px);
+}
+.pinyang[data-reduce='true'][data-act='point'] .paw-l {
+  transform: translate(-24px, -40px);
+}
+.pinyang[data-reduce='true'][data-act='tilt'] .whole {
+  transform: rotate(-10deg);
+}
+.pinyang[data-reduce='true'][data-act='listen'] .ears {
+  transform: translateY(-3px) scaleY(1.06);
+}
+.pinyang[data-reduce='true'][data-fx='sparkle'] .fx .sparkle,
+.pinyang[data-reduce='true'][data-fx='q'] .fx .q,
+.pinyang[data-reduce='true'][data-fx='sweat'] .fx .sweat,
+.pinyang[data-reduce='true'][data-fx='heart'] .fx .heart,
+.pinyang[data-reduce='true'][data-fx='listen'] .fx .sound {
+  opacity: 1;
+}
+.py-slot[data-reduce='true'][data-moving] {
+  animation: py-fade 0.2s ease-out;
+}

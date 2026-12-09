@@ -1,0 +1,105 @@
+/*
+ * 대화형 앱 전역 스타일 (chat/prd.md 7.1, task CH0.1)
+ * - 디자인 토큰은 기존 앱 것을 그대로 씁니다(공유 지도 map.css가 이 변수들에 기댐).
+ * - 언어별 글꼴 변수(--sans·--num)와 .num은 기존 app/src/styles/global.css와 같은 값입니다.
+ */
+@import '@shared/styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+[lang] {
+  --sans: var(--sans-ko);
+  --num: var(--num-ko);
+}
+
+[lang]:lang(ja) {
+  --sans: var(--sans-ja);
+  --num: var(--num-ja);
+}
+
+/* :lang(zh)는 zh-Hans도 맞음 */
+[lang]:lang(zh) {
+  --sans: var(--sans-zh);
+  --num: var(--num-zh);
+}
+
+:where([lang]) {
+  font-family: var(--sans);
+}
+
+:where(:root) {
+  text-wrap: pretty;
+}
+
+/* 한국어: 낱말 중간에서 줄이 바뀌지 않게, 줄보다 긴 낱말만 끊음 (PRD 4장 공통 요소) */
+:where([lang]:lang(ko)) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:where([lang]:lang(ja), [lang]:lang(zh)) {
+  line-break: strict;
+}
+
+:where([lang]:lang(ja)) {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* 숫자(시간·거리·가격·수량): 고정폭 숫자 — 공유 지도 분 칩도 이 클래스를 씀 */
+.num {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.placeholder {
+  padding: 24px;
+}
