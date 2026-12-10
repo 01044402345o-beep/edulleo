@@ -24,6 +24,10 @@ export const ko: ScriptTable = {
     goodChoice: ['좋은 선택이에요!'],
     orderCard: ['주문 문장을 만들었어요.', '직원에게 보여 주거나 그대로 읽어 주세요.'],
     wentWell: ['주문 잘 했어요?'],
+    replyYes: ['직원이 알겠다고 했어요!', '주문이 잘 전해졌어요.'],
+    replySold: ['아쉽게도 품절이래요.', '다른 메뉴를 골라 봐요.'],
+    replyWait: ['잠시 기다려 달래요.', '곧 와 줄 거예요.'],
+    replyPay: ['계산대에서 결제해 달래요.', '계산대로 가 보세요.'],
     finished: ['코스를 다 돌았어요!', '오늘 정말 멋졌어요.'],
     notCaught: ['미안해요, 잘 못 알아들었어요.', '버튼을 누르거나 다시 말해 주세요.'],
     micOff: ['마이크가 꺼져 있어요.', '버튼으로 골라 주세요.'],
@@ -81,6 +85,8 @@ export const ko: ScriptTable = {
     done: '다 했어요 ✓',
     yes: '네! 😋',
     nextStop: '다음 장소 ›',
+    staffReply: '직원 응답',
+    changeOrder: '주문 바꾸기',
     backToStart: '처음으로',
     tryOtherCourse: '다른 코스 해 보기',
     priceAskStaff: '가격: 직원에게 문의',
@@ -111,6 +117,19 @@ export const ko: ScriptTable = {
 
 /** 직원 화면 안내 (언어와 관계없이 한국어, PRD C7) */
 export const STAFF_HEADER_KO = '손님이 아래 메뉴를 주문하려고 해요';
+
+/** 직원 응답 버튼 위 안내 (한국어 고정, PRD C7 직원 응답) */
+export const STAFF_REPLY_PROMPT_KO = '직원분 응답';
+
+/** 직원 응답 버튼 4개 (한국어 고정, 기존 앱 STAFF_KO.replies와 같은 문구·순서) */
+export const STAFF_REPLIES_KO = {
+  yes: '네',
+  sold: '품절이에요',
+  wait: '잠시만요',
+  pay: '계산대에서 결제해 주세요',
+} as const;
+export type StaffReply = keyof typeof STAFF_REPLIES_KO;
+export const STAFF_REPLY_ORDER: readonly StaffReply[] = ['yes', 'sold', 'wait', 'pay'];
 
 /** 코스 한국어 이름 (공유 Course.title은 3개 언어뿐, PRD 4.4) */
 export const COURSE_TITLE_KO: Readonly<Record<string, string>> = {

@@ -36,13 +36,66 @@ async function allVisited(page: Page) {
   await page.reload();
 }
 
+/** 200%: 직원 화면 아래 줄(응답 4개·Close)이 화면 높이 안, 문장 영역 높이 > 0 (PRD C7) */
+/**
+ * 브라우저 200% 확대 = CSS 화면 크기가 절반(360×640 → 180×320). 세로 검사는 이 방식으로 합니다
+ * (CSS zoom 2는 100dvh까지 두 배로 키워 세로 위치를 잴 수 없음 — CH6.1 R2).
+ */
+async function halfViewport<T>(page: Page, fn: () => Promise<T>): Promise<T> {
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: size.width / 2, height: size.height / 2 });
+  await page.waitForTimeout(300);
+  try {
+    return await fn();
+  } finally {
+    await page.setViewportSize(size);
+    await page.waitForTimeout(100);
+  }
+}
+
+/** 버튼마다 스크롤로 화면 안에 다 들어오는지(잘리거나 가려져 못 닿는 버튼 없음) */
+async function reachable(page: Page, selector: string) {
+  const out: string[] = [];
+  const btns = page.locator(selector);
+  for (let i = 0; i < (await btns.count()); i++) {
+    const b = btns.nth(i);
+    await b.scrollIntoViewIfNeeded();
+    const ok = await b.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top >= -1 && r.bottom <= innerHeight + 1 && r.height > 0;
+    });
+    if (!ok) out.push(`화면 안으로 못 옴: ${(await b.textContent())?.trim()}`);
+  }
+  return out;
+}
+
+/** 200%: 직원 화면의 주문 문장이 다 보이고(높이 0·잘림 없음), 응답 4개·Close에 닿을 수 있음 (PRD C7) */
+async function staffBarInView(page: Page) {
+  return halfViewport(page, async () => {
+    const out = await page.evaluate(() => {
+      const res: string[] = [];
+      const sc = document.querySelector<HTMLElement>('.staff-scroll');
+      if (!sc || sc.clientHeight <= 0) res.push('문장 영역 높이 0');
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
+        res.push('페이지 가로 스크롤');
+      return res;
+    });
+    return [...out, ...(await reachable(page, '.staff-bar button'))];
+  });
+}
+
+/** 200%: 응답 단계의 답 버튼에 닿을 수 있음 */
+async function answersInView(page: Page) {
+  return halfViewport(page, () => reachable(page, '.answers .ans'));
+}
+
 const problemsOf = (report: Record<string, string[]>) =>
   Object.entries(report).flatMap(([w, list]) => list.map((p) => `${w}: ${p}`));
 
 for (const l of LANGS) {
   test.describe(`${l.code} 화면 순회`, () => {
     test.use({ fake: { tts: 'silent' } });
-    test('C0~C8·직원 화면·⋯ 메뉴·정보 (15곳)', async ({ page }, info) => {
+    test('C0~C8·직원 화면·응답·⋯ 메뉴·정보 (16곳)', async ({ page }, info) => {
       test.setTimeout(120_000);
       const report: Record<string, string[]> = {};
       const check = async (where: string, lang: string = l.html) => {
@@ -77,9 +130,16 @@ for (const l of LANGS) {
       await page.locator('.answers .ans.primary').click();
       await expect(page.getByTestId('staff-ko')).toBeVisible();
       await check('직원 화면');
-      await page.locator('.staff-bar button').click();
+      await page.locator('.staff-close').click();
       await page.locator('.answers .ans').last().click();
       await check('C7 done');
+      // 직원 응답 단계 (PRD v0.8): 카드로 돌아가 다시 보여 주고 직원이 [품절이에요]
+      await page.goBack();
+      await expect(page.getByTestId('order-ko')).toBeVisible();
+      await page.locator('.answers .ans.primary').click();
+      await page.locator('.staff-reply[data-reply="sold"]').click();
+      await expect(page.getByTestId('reply-ko')).toBeVisible();
+      await check('C7 응답');
       await allVisited(page);
       await page.goto('./#/next/gwc');
       await expect(page.locator('.answers .ans.primary')).toBeVisible();
@@ -91,7 +151,7 @@ for (const l of LANGS) {
       await expect(page.locator('.menu-info p')).toHaveCount(6);
       await check('⋯ 정보');
 
-      expect(Object.keys(report)).toHaveLength(15);
+      expect(Object.keys(report)).toHaveLength(16);
       await info.attach(`a11y-${l.code}.json`, {
         body: JSON.stringify(report, null, 2),
         contentType: 'application/json',
@@ -192,7 +252,7 @@ test.describe('분기 상태', () => {
 test.describe('글자 200% — 흐름으로만 열리는 화면', () => {
   test.use({ fake: { tts: 'silent' } });
   for (const l of LANGS)
-    test(`${l.code}: 주문 메뉴·카드·직원·done·C8·⋯ 정보`, async ({ page }) => {
+    test(`${l.code}: 주문 메뉴·카드·직원·done·응답·C8·⋯ 정보`, async ({ page }) => {
       await choose(page, l);
       const report: Record<string, string[]> = {};
       await page.goto('./#/order/ssd');
@@ -205,9 +265,17 @@ test.describe('글자 200% — 흐름으로만 열리는 화면', () => {
       await page.locator('.answers .ans.primary').click();
       await expect(page.getByTestId('staff-ko')).toBeVisible();
       report['직원 화면'] = await zoomProblems(page);
-      await page.locator('.staff-bar button').click();
+      report['직원 화면 아래 줄'] = await staffBarInView(page);
+      await page.locator('.staff-close').click();
       await page.locator('.answers .ans').last().click();
       report['C7 done'] = await zoomProblems(page);
+      await page.goBack();
+      await expect(page.getByTestId('order-ko')).toBeVisible();
+      await page.locator('.answers .ans.primary').click();
+      await page.locator('.staff-reply[data-reply="pay"]').click();
+      await expect(page.getByTestId('reply-ko')).toBeVisible();
+      report['C7 응답'] = await zoomProblems(page);
+      report['C7 응답 버튼'] = await answersInView(page);
       await allVisited(page);
       await page.goto('./#/next/gwc');
       await expect(page.locator('.answers .ans.primary')).toBeVisible();
@@ -294,6 +362,50 @@ test.describe('200% 검사가 실제로 잡는지', () => {
     has((p) => p.startsWith('조상에 잘림(y): axis'), '가로만 스크롤인 조상의 세로 잘림');
     has((p) => p.startsWith('조상에 잘림(y): outer'), '바깥 조상의 잘림');
     has((p) => p.startsWith('페이지 가로 스크롤'), '페이지 가로 스크롤');
+  });
+
+  test('200% 크기(화면 절반)에서 직원 화면을 열면 문장이 먼저 보이고 초점은 [Close]', async ({
+    page,
+  }) => {
+    await choose(page, LANGS[1]);
+    await page.goto('./#/order/ssd');
+    await page.locator('.menu-card').first().locator('.qty button').last().click();
+    await page.locator('.order-bar .ans.primary').click();
+    await expect(page.getByTestId('order-ko')).toBeVisible();
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: size.width / 2, height: size.height / 2 });
+    await page.locator('.answers .ans.primary').scrollIntoViewIfNeeded();
+    await page.locator('.answers .ans.primary').click();
+    await expect(page.getByTestId('staff-ko')).toBeVisible();
+    await expect(page.locator('.staff-close')).toBeFocused();
+    await page.waitForTimeout(300);
+    const top = await page.getByTestId('staff-ko').evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(size.height / 2); // 문장 첫 줄이 화면 안
+  });
+
+  test('직원 화면 아래 줄이 화면 밖으로 밀리면 잡음', async ({ page }) => {
+    await choose(page, LANGS[1]);
+    await page.goto('./#/order/ssd');
+    await page.locator('.menu-card').first().locator('.qty button').last().click();
+    await page.locator('.order-bar .ans.primary').click();
+    await page.locator('.answers .ans.primary').click();
+    await expect(page.getByTestId('staff-ko')).toBeVisible();
+    expect(await staffBarInView(page)).toEqual([]);
+    // 옛 배치(높이 고정·문장만 스크롤·아래 줄 고정)를 강제하고 넘치는 부분은 잘리게
+    // → 200%에서 문장 영역이 0이 되고 버튼이 화면 밖에 갇힘
+    await page.addStyleTag({
+      content:
+        '.staff{height:100dvh!important;min-height:0!important;overflow:clip}' +
+        '.staff-scroll{flex:1 1 auto!important;overflow-y:auto!important}' +
+        'html,body{overflow:clip!important}',
+    });
+    const found = await staffBarInView(page);
+    expect(
+      found.some((p) => p.startsWith('화면 안으로 못 옴')),
+      found.join('\n'),
+    ).toBe(true);
+    expect(found, found.join('\n')).toContain('문장 영역 높이 0');
   });
 });
 

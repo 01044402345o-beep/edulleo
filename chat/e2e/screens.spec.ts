@@ -5,7 +5,13 @@
  * - ?demo=1 → "Demo location"
  */
 import type { Page } from '@playwright/test';
+import { en } from '../src/script/en';
+import { ja } from '../src/script/ja';
+import { ko } from '../src/script/ko';
+import { zh } from '../src/script/zh';
 import { expect, setFake, test } from './fixtures';
+
+const T = { ko, en, ja, zh } as const;
 
 const LANGS = [
   { code: 'ko', label: '한국어' },
@@ -211,7 +217,7 @@ test.describe('C7 주문 · 직원 화면', () => {
         .getByTestId('staff-ko')
         .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       expect(size).toBeGreaterThanOrEqual(56);
-      const close = page.locator('.staff-bar button');
+      const close = page.locator('.staff-close');
       await expect(close).toBeFocused();
       await expect(close).toBeInViewport({ ratio: 1 });
       expect(await overflow(page)).toEqual([]);
@@ -219,6 +225,63 @@ test.describe('C7 주문 · 직원 화면', () => {
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(/#\/order\/ssd$/);
       await expect(page.locator('.answers .ans.primary')).toBeFocused();
+    });
+  }
+
+  // 직원 응답 (PRD v0.8 C7): 언어마다 다른 응답 하나씩 → 응답 단계
+  const REPLY_FOR = { ko: 'yes', en: 'sold', ja: 'wait', zh: 'pay' } as const;
+  const REPLY_INDEX = { yes: 0, sold: 1, wait: 2, pay: 3 } as const;
+  const REPLY_LINE = {
+    yes: 'replyYes',
+    sold: 'replySold',
+    wait: 'replyWait',
+    pay: 'replyPay',
+  } as const;
+  for (const { code, label } of LANGS) {
+    test(`${code}: 직원 응답 버튼 4개 → 응답 단계`, async ({ page }, info) => {
+      await page.goto('./#/');
+      await page.getByRole('button', { name: label }).click();
+      await page.goto('./#/order/ssd');
+      await page.locator('.menu-card').first().locator('.qty button').last().click();
+      await page.locator('.order-bar .ans.primary').click();
+      await page.locator('.answers .ans.primary').click();
+      await expect(page).toHaveURL(/#\/staff\/ssd$/);
+      const replies = page.locator('.staff-reply');
+      await expect(replies).toHaveText([
+        '네',
+        '품절이에요',
+        '잠시만요',
+        '계산대에서 결제해 주세요',
+      ]);
+      for (let i = 0; i < 4; i++) await expect(replies.nth(i)).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.staff-close')).toBeInViewport({ ratio: 1 });
+      expect(await overflow(page)).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`${code}-staff-replies.png`) });
+      // 키보드만: 열면 [Close]에 초점 → Shift+Tab으로 응답 버튼 → Enter
+      const r = REPLY_FOR[code];
+      await expect(page.locator('.staff-close')).toBeFocused();
+      for (let i = 0; i < 4 - REPLY_INDEX[r]; i++) await page.keyboard.press('Shift+Tab');
+      await expect(page.locator(`.staff-reply[data-reply="${r}"]`)).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#\/order\/ssd$/);
+      await expect(page.getByTestId('reply-ko')).toHaveText(
+        ['네', '품절이에요', '잠시만요', '계산대에서 결제해 주세요'][REPLY_INDEX[r]],
+      );
+      await expect(page.locator('.bubble')).toContainText(T[code].lines[REPLY_LINE[r]][0]);
+      await page.waitForTimeout(700);
+      expect(await overflow(page)).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`${code}-C7-reply.png`), fullPage: true });
+      // 뒤로 가기 = 주문 카드 (직원 화면 기록은 응답 단계로 바뀜), 앞으로 = 응답 단계
+      await page.goBack();
+      await expect(page.getByTestId('order-ko')).toBeVisible();
+      await page.goForward();
+      await expect(page.getByTestId('reply-ko')).toBeVisible();
+      // 주 버튼(키보드) → 응답별 다음 단계
+      await page.locator('.answers .ans.primary').focus();
+      await page.keyboard.press('Enter');
+      if (r === 'sold') await expect(page.locator('.menu-card').first()).toBeVisible();
+      else if (r === 'wait') await expect(page).toHaveURL(/#\/staff\/ssd$/);
+      else await expect(page.locator('.bubble')).toContainText(T[code].lines.wentWell[0]);
     });
   }
 
@@ -232,7 +295,9 @@ test.describe('C7 주문 · 직원 화면', () => {
     await page.locator('.order-bar .ans.primary').click();
     await page.locator('.answers .ans.primary').click();
     await expect(page).toHaveURL(/#\/staff\/ssd$/);
-    await expect(page.locator('.staff-bar button')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.staff-close')).toBeInViewport({ ratio: 1 });
+    for (let i = 0; i < 4; i++)
+      await expect(page.locator('.staff-reply').nth(i)).toBeInViewport({ ratio: 1 });
     const scroll = await page
       .locator('.staff-scroll')
       .evaluate((el) => ({ sh: el.scrollHeight, ch: el.clientHeight }));

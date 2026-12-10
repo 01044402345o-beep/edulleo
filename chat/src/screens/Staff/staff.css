@@ -37,3 +37,38 @@
   padding-top: 12px;
   display: grid;
 }
+/* 직원 응답 (PRD v0.8 C7): 한국어 버튼 4개 2×2, [Close] 위 */
+.staff-bar {
+  gap: 8px;
+}
+.staff-replies {
+  display: grid;
+  /* 보통 2열, 아주 좁으면(글자 확대) 1열 */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  gap: 8px;
+}
+.staff-reply-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mute);
+}
+.staff-reply {
+  font-size: 1.125rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 화면 높이가 낮으면(가로 모드·글자 200% 등) 아래 줄을 고정하지 않고 화면 전체를 스크롤:
+   응답 버튼 4개가 문장 영역을 0으로 누르지 않게 (CH6.1 R2) */
+@media (max-height: 480px) {
+  .staff {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .staff-scroll {
+    flex: none;
+    overflow-y: visible;
+  }
+}

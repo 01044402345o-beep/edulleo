@@ -162,3 +162,10 @@
   color: var(--mute);
   overflow-wrap: anywhere;
 }
+
+/* 직원 응답 카드 (PRD v0.8 C7) */
+.reply-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--mute);
+}

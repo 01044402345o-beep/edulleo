@@ -14,3 +14,8 @@ export function takeStaffReturn(placeId: string): boolean {
   openedFor = null;
   return true;
 }
+
+/** 직원 응답으로 떠날 때: 돌아옴 표시를 지움 */
+export function clearStaffOpen(): void {
+  openedFor = null;
+}

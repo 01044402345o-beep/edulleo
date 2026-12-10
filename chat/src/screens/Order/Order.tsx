@@ -7,6 +7,8 @@
  * - card: 주문 카드 — 한국어 문장(buildOrderSentence 그대로) + 발음(일본어는 가나, 그 밖은 로마자) + 내 언어 뜻,
  *   [🔊 Play in Korean] [Show the staff] [Done ✓]. 한국어 사용자는 문장만(발음·뜻·듣기 없음).
  * - done: "Did it go well?" [Yes!] [Next stop] → C8.
+ * - reply: 직원 응답(PRD v0.8 C7) — 직원 화면에서 누른 응답(기록 state.reply)을 손님 언어로.
+ *   네 → [Done ✓] / 품절 → [Change my order](메뉴) / 잠시만요 → [Show the staff] / 결제 → [Done ✓], 나머지 하나는 보조.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -14,7 +16,10 @@ import { useTalk } from '../../flow/useTalk';
 import { getVoice } from '../../flow/voice';
 import { usePinyang } from '../../pinyang/usePinyang';
 import { to } from '../../routes';
-import { line, placeName, ui } from '../../script';
+import { line, placeName, ui, type LineKey } from '../../script';
+import { STAFF_REPLIES_KO, STAFF_REPLY_ORDER, type StaffReply } from '../../script/ko';
+import type { ActionName } from '../../pinyang/actions';
+import type { Face } from '../../pinyang/faces';
 import { getPlace, type ContentMenuItem, type ContentPlace } from '../../shared/data';
 import { HTML_LANG, textFor, type ChatLang } from '../../shared/lang';
 import { buildOrderSentence, QTY_MAX, toOrderLines } from '../../shared/order';
@@ -24,7 +29,29 @@ import { markStaffOpen, takeStaffReturn } from '../Staff/staffReturn';
 import { keepQty } from '../Staff/keepQty';
 import './order.css';
 
-type Step = 'menu' | 'card' | 'done';
+type Step = 'menu' | 'card' | 'done' | 'reply';
+
+/** 응답별 핀냥 말·행동 (PRD C7 직원 응답 표) */
+/** 표정은 늘 명시(응답 사이를 기록으로 오가도 앞 응답의 표정이 남지 않게) */
+const REPLY_TALK: Record<StaffReply, { line: LineKey; act: ActionName; face: Face }> = {
+  yes: { line: 'replyYes', act: 'cheer', face: 'happy' },
+  sold: { line: 'replySold', act: 'worry', face: 'worry' },
+  wait: { line: 'replyWait', act: 'nod', face: 'idle' },
+  pay: { line: 'replyPay', act: 'nod', face: 'idle' },
+};
+
+/** 기록 state에서 단계·응답 읽기 (모르는 값은 menu / 응답 없음) */
+function readState(state: unknown): { step: Step; reply: StaffReply | null } {
+  const st = (state ?? {}) as { step?: unknown; reply?: unknown };
+  const reply = STAFF_REPLY_ORDER.find((r) => r === st.reply) ?? null;
+  const step: Step =
+    st.step === 'card' || st.step === 'done'
+      ? st.step
+      : st.step === 'reply' && reply
+        ? 'reply'
+        : 'menu';
+  return { step, reply };
+}
 
 export function Order() {
   const lang = useChat((s) => s.lang);
@@ -61,7 +88,7 @@ function OrderView({ lang, place }: { lang: ChatLang; place: ContentPlace }) {
   );
 
   // 단계: 담은 것이 없으면 늘 메뉴(새로고침으로 장바구니가 비었을 때 등)
-  const wanted = (location.state as { step?: Step } | null)?.step ?? 'menu';
+  const { step: wanted, reply } = readState(location.state);
   const step: Step = sentence ? wanted : 'menu';
   const goStep = (s: Step) => navigate(location.pathname, { state: { step: s } });
   const leaving = useRef(false);
@@ -91,13 +118,20 @@ function OrderView({ lang, place }: { lang: ChatLang; place: ContentPlace }) {
   const bubbles = useMemo(() => {
     if (step === 'card') return [line(lang, 'orderCard')];
     if (step === 'done') return [line(lang, 'wentWell')];
+    if (step === 'reply' && reply) return [line(lang, REPLY_TALK[reply].line)];
     return [line(lang, picked > 0 ? 'goodChoice' : 'orderAsk')];
-  }, [lang, step, picked]);
+  }, [lang, step, picked, reply]);
   const talk = useTalk({ lang, bubbles, soundOn, py });
 
+  // 응답 단계를 떠나면 걱정 표정·땀 효과가 남지 않게 끄덕이며 기본 얼굴로
+  const wasReply = useRef(false);
   useEffect(() => {
     if (step === 'done') play('jump', { keepTalking: true });
-  }, [step, play]);
+    else if (step === 'reply' && reply)
+      play(REPLY_TALK[reply].act, { face: REPLY_TALK[reply].face, keepTalking: true });
+    else if (wasReply.current) play('nod', { face: 'idle', keepTalking: true });
+    wasReply.current = step === 'reply';
+  }, [step, reply, play]);
 
   const setQty = (item: ContentMenuItem, n: number) => {
     const before = qty[item.id] ?? 0;
@@ -111,7 +145,8 @@ function OrderView({ lang, place }: { lang: ChatLang; place: ContentPlace }) {
   // 직원 화면에서 닫고 돌아오면 [Show the staff]로 초점
   const staffBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (step === 'card' && takeStaffReturn(place.id)) staffBtn.current?.focus();
+    if ((step === 'card' || step === 'reply') && takeStaffReturn(place.id))
+      staffBtn.current?.focus();
   }, [step, place.id]);
 
   const finish = () => {
@@ -123,6 +158,29 @@ function OrderView({ lang, place }: { lang: ChatLang; place: ContentPlace }) {
   const isKo = lang === 'ko';
   const speech = getVoice().speech;
   const koVoice = speech.hasVoice('ko');
+
+  const showStaffBtn = (primary: boolean) => (
+    <button
+      ref={staffBtn}
+      type="button"
+      className={primary ? 'ans primary' : 'ans'}
+      onClick={() => {
+        markStaffOpen(place.id);
+        navigate(to.staff(place.id));
+      }}
+    >
+      {ui(lang, 'showStaff')}
+    </button>
+  );
+  const doneBtn = (primary: boolean) => (
+    <button
+      type="button"
+      className={primary ? 'ans primary' : 'ans'}
+      onClick={() => goStep('done')}
+    >
+      {ui(lang, 'done')}
+    </button>
+  );
 
   let top;
   let answers;
@@ -214,22 +272,43 @@ function OrderView({ lang, place }: { lang: ChatLang; place: ContentPlace }) {
               {ui(lang, 'playKorean')}
             </button>
           ))}
-        <button
-          ref={staffBtn}
-          type="button"
-          className="ans primary"
-          onClick={() => {
-            markStaffOpen(place.id);
-            navigate(to.staff(place.id));
-          }}
-        >
-          {ui(lang, 'showStaff')}
-        </button>
-        <button type="button" className="ans" onClick={() => goStep('done')}>
-          {ui(lang, 'done')}
-        </button>
+        {showStaffBtn(true)}
+        {doneBtn(false)}
       </>
     );
+  } else if (step === 'reply' && reply) {
+    top = (
+      <div className="order">
+        <PlaceTitle lang={lang} place={place} />
+        <section className="okcard reply-card" aria-labelledby="reply-label">
+          <p id="reply-label" className="reply-label">
+            {ui(lang, 'staffReply')}
+          </p>
+          <p className="okcard-ko" lang="ko" data-testid="reply-ko">
+            {STAFF_REPLIES_KO[reply]}
+          </p>
+        </section>
+      </div>
+    );
+    answers =
+      reply === 'sold' ? (
+        <>
+          <button type="button" className="ans primary" onClick={() => goStep('menu')}>
+            {ui(lang, 'changeOrder')}
+          </button>
+          {showStaffBtn(false)}
+        </>
+      ) : reply === 'wait' ? (
+        <>
+          {showStaffBtn(true)}
+          {doneBtn(false)}
+        </>
+      ) : (
+        <>
+          {doneBtn(true)}
+          {showStaffBtn(false)}
+        </>
+      );
   } else {
     answers = (
       <>

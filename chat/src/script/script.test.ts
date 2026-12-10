@@ -17,7 +17,7 @@ import {
   type LineKey,
   type UiKey,
 } from './index';
-import { STAFF_HEADER_KO } from './ko';
+import { STAFF_HEADER_KO, STAFF_REPLIES_KO, STAFF_REPLY_ORDER, STAFF_REPLY_PROMPT_KO } from './ko';
 import { GUIDE_REPLACE } from './overrides';
 
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
@@ -57,6 +57,10 @@ const REQUIRED_LINES: readonly LineKey[] = [
   'goodChoice',
   'orderCard',
   'wentWell',
+  'replyYes',
+  'replySold',
+  'replyWait',
+  'replyPay',
   'finished',
   'notCaught',
   'micOff',
@@ -99,6 +103,8 @@ const REQUIRED_UI: readonly UiKey[] = [
   'done',
   'yes',
   'nextStop',
+  'staffReply',
+  'changeOrder',
   'backToStart',
   'tryOtherCourse',
   'priceAskStaff',
@@ -138,6 +144,14 @@ describe('대본 표 (4개 언어)', () => {
     expect(REQUIRED_LINES.filter((k) => !(k in SCRIPTS.en.lines))).toEqual([]);
     expect(REQUIRED_UI.filter((k) => !(k in SCRIPTS.en.ui))).toEqual([]);
     expect(STAFF_HEADER_KO).toBe('손님이 아래 메뉴를 주문하려고 해요');
+    // 직원 응답: 기존 앱과 같은 4개·같은 순서 (PRD C7)
+    expect(STAFF_REPLY_PROMPT_KO).toBe('직원분 응답');
+    expect(STAFF_REPLY_ORDER.map((r) => STAFF_REPLIES_KO[r])).toEqual([
+      '네',
+      '품절이에요',
+      '잠시만요',
+      '계산대에서 결제해 주세요',
+    ]);
   });
 
   it('말풍선 하나는 실제 문장 1~2개 (PRD 10장)', () => {

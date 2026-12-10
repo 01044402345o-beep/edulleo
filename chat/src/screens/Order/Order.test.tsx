@@ -8,6 +8,7 @@ import { getPlace, places } from '../../shared/data';
 import { buildOrderSentence, toOrderLines } from '../../shared/order';
 import { chatStore } from '../../store/chatStore';
 import { fakeVoice } from '../../test/fakeVoice';
+import { STAFF_REPLIES_KO, STAFF_REPLY_ORDER, STAFF_REPLY_PROMPT_KO } from '../../script/ko';
 import { STAFF_NOTE_KO } from '../Staff/Staff';
 
 const withTakeout = places.find((p) => p.orderable && p.takeout && p.menu?.length)!;
@@ -279,6 +280,135 @@ describe('직원 화면', () => {
   it('주문이 비었으면 주문 화면으로', async () => {
     open(`/staff/${withTakeout.id}`);
     await waitFor(() => expect(window.location.hash).toBe(`#/order/${withTakeout.id}`));
+  });
+});
+
+describe('직원 응답 (PRD v0.8 C7)', () => {
+  /** 주문 카드 → 직원 화면까지 */
+  async function toStaffScreen(lang: ChatLang = 'en') {
+    chatStore.getState().setQty(withTakeout.id, withTakeout.menu![0].id, 1);
+    open(`/order/${withTakeout.id}`, lang);
+    fireEvent.click(await screen.findByRole('button', { name: ui(lang, 'makeOrder') }));
+    fireEvent.click(await screen.findByRole('button', { name: ui(lang, 'showStaff') }));
+    await waitFor(() => expect(window.location.hash).toBe(`#/staff/${withTakeout.id}`));
+  }
+  const replyBtn = (ko: string) => screen.getByRole('button', { name: ko });
+
+  it('직원 화면: "직원분 응답" + 한국어 버튼 4개(순서대로, lang="ko") + [Close]', async () => {
+    await toStaffScreen();
+    const group = screen.getByRole('group', { name: STAFF_REPLY_PROMPT_KO });
+    expect(group).toHaveAttribute('lang', 'ko');
+    expect(
+      within(group)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(STAFF_REPLY_ORDER.map((r) => STAFF_REPLIES_KO[r]));
+    expect(screen.getByRole('button', { name: ui('en', 'close') })).toHaveFocus();
+  });
+
+  const CASES = [
+    { reply: 'yes', say: 'replyYes', primary: 'done', other: 'showStaff' },
+    { reply: 'sold', say: 'replySold', primary: 'changeOrder', other: 'showStaff' },
+    { reply: 'wait', say: 'replyWait', primary: 'showStaff', other: 'done' },
+    { reply: 'pay', say: 'replyPay', primary: 'done', other: 'showStaff' },
+  ] as const;
+
+  it.each(CASES)('$reply → 주문 화면 응답 단계: 핀냥 말·응답 카드·버튼', async (c) => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO[c.reply]));
+    await waitFor(() => expect(window.location.hash).toBe(`#/order/${withTakeout.id}`));
+    expect(await screen.findByText(say('en', c.say))).toBeInTheDocument();
+    expect(screen.getByTestId('reply-ko')).toHaveTextContent(STAFF_REPLIES_KO[c.reply]);
+    expect(screen.getByTestId('reply-ko')).toHaveAttribute('lang', 'ko');
+    expect(screen.getByText(ui('en', 'staffReply'))).toBeInTheDocument();
+    const primary = screen.getByRole('button', { name: ui('en', c.primary) });
+    expect(primary).toHaveClass('primary');
+    expect(screen.getByRole('button', { name: ui('en', c.other) })).not.toHaveClass('primary');
+  });
+
+  it('네 → [Done ✓] → "Did it go well?"', async () => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.yes));
+    fireEvent.click(await screen.findByRole('button', { name: ui('en', 'done') }));
+    expect(await screen.findByText(say('en', 'wentWell'))).toBeInTheDocument();
+  });
+
+  it('품절 → [Change my order] → 메뉴(담은 것 그대로)', async () => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.sold));
+    fireEvent.click(await screen.findByRole('button', { name: ui('en', 'changeOrder') }));
+    expect(await screen.findByRole('button', { name: ui('en', 'makeOrder') })).toBeInTheDocument();
+    expect(chatStore.getState().cart?.qty[withTakeout.menu![0].id]).toBe(1);
+  });
+
+  it('응답 단계에서 다시 보여 주고 [Close] → 응답 단계 + [Show the staff]에 초점', async () => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.wait));
+    const show = await screen.findByRole('button', { name: ui('en', 'showStaff') });
+    fireEvent.click(show);
+    await waitFor(() => expect(window.location.hash).toBe(`#/staff/${withTakeout.id}`));
+    fireEvent.click(screen.getByRole('button', { name: ui('en', 'close') }));
+    expect(await screen.findByTestId('reply-ko')).toHaveTextContent(STAFF_REPLIES_KO.wait);
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: ui('en', 'showStaff') })).toHaveFocus(),
+    );
+  });
+
+  it('응답 단계에서 뒤로 가기 → 주문 카드(직원 화면 기록은 바뀌어 없음)', async () => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.pay));
+    await screen.findByTestId('reply-ko');
+    act(() => window.history.back());
+    expect(await screen.findByTestId('order-ko')).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#/order/${withTakeout.id}`);
+  });
+
+  it('주소로 직원 화면에 바로 와서 응답 → 응답 단계', async () => {
+    chatStore.getState().chooseLang('en');
+    chatStore.getState().setQty(withTakeout.id, withTakeout.menu![0].id, 1);
+    fakeVoice();
+    window.location.hash = `#/staff/${withTakeout.id}`;
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: STAFF_REPLIES_KO.yes }));
+    expect(await screen.findByText(say('en', 'replyYes'))).toBeInTheDocument();
+    // 뒤로 가기 = 주문 카드(직원 기록이 카드로 바뀜)
+    act(() => window.history.back());
+    expect(await screen.findByTestId('order-ko')).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#/order/${withTakeout.id}`);
+  });
+
+  it('응답 사이를 기록으로 오가도 앞 응답의 표정이 남지 않음', async () => {
+    const face = () => document.querySelector('[data-face]')?.getAttribute('data-face');
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.sold));
+    await screen.findByText(say('en', 'replySold'));
+    await waitFor(() => expect(face()).toBe('worry'));
+    fireEvent.click(screen.getByRole('button', { name: ui('en', 'showStaff') }));
+    await waitFor(() => expect(window.location.hash).toBe(`#/staff/${withTakeout.id}`));
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.wait));
+    await screen.findByText(say('en', 'replyWait'));
+    await waitFor(() => expect(face()).toBe('idle'));
+    act(() => window.history.back());
+    await screen.findByText(say('en', 'replySold'));
+    await waitFor(() => expect(face()).toBe('worry'));
+    act(() => window.history.forward());
+    await screen.findByText(say('en', 'replyWait'));
+    await waitFor(() => expect(face()).toBe('idle'));
+  });
+
+  it('한국어 사용자: 핀냥 말·버튼이 한국어', async () => {
+    await toStaffScreen('ko');
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.sold));
+    expect(await screen.findByText(say('ko', 'replySold'))).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: ui('ko', 'changeOrder') })).toBeInTheDocument();
+  });
+
+  it('응답 기록 + 빈 장바구니 → 메뉴', async () => {
+    await toStaffScreen();
+    fireEvent.click(replyBtn(STAFF_REPLIES_KO.yes));
+    await screen.findByTestId('reply-ko');
+    act(() => chatStore.getState().clearCart());
+    expect(await screen.findByText(say('en', 'orderAsk'))).toBeInTheDocument();
   });
 });
 

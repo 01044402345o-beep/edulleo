@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.2 (2026-12-09) · 변경 내용은 맨 끝 '변경 이력' 참고 |
-| 기준 문서 | `chat/prd.md` v0.7 · 목업 `chat/mockup/index.html`(화면 흐름·문구), `chat/mockup/pinyang3d.html`(3D 시안, 아직 기준 아님) · 디자인 토큰 `DESIGN.md`·`app/src/styles/tokens.css` |
+| 문서 버전 | v0.3 (2026-12-10) · 변경 내용은 맨 끝 '변경 이력' 참고 |
+| 기준 문서 | `chat/prd.md` v0.8 · 목업 `chat/mockup/index.html`(화면 흐름·문구), `chat/mockup/pinyang3d.html`(3D 시안, 아직 기준 아님) · 디자인 토큰 `DESIGN.md`·`app/src/styles/tokens.css` |
 | 승인 | 사용자 "진행해줘" (2026-12-09, PRD v0.7·목업 기준) |
 | 폴더 | `chat/` (같은 저장소, 독립 Vite 앱) |
 | 배포 주소 | `https://01044402345o-beep.github.io/edulleo/chat/` — **배포는 사용자가 요청할 때만** |
@@ -146,12 +146,21 @@ Claude 작성 → Codex 검토(High/Medium/Low) → Claude 판정(코드 수정 
 - [x] **CH4.2 접근성 점검** — 2026-12-09 · reviews/CH4.2_r4.md (미해결 0) · `e2e/a11y.spec.ts`(78건, 전체 E2E 236건) · 200%에서 핀냥이 페이지를 가로로 밀던 결함 수정(pinyang.css) — 키보드만 완주, 글자 200%, 움직임 줄이기, 스크린리더 이름(버튼·핀), `lang` 속성, 누르는 영역 44px 이상·답 버튼 56px 이상, 글자 대비 4.5:1 이상(PRD 11장). 결과를 `reviews/CH4.2_a11y.md`에.
 - [x] **CH4.3 문서** — 2026-12-09 · reviews/CH4.3_r3.md (미해결 0) · 정보 화면에 마이크 음성 처리 안내·옛 앱 업데이트 안내 추가(4개 언어) — `chat/README.md`(실행·시험·배포 방법), `chat/DESIGN.md`(PRD 9장 애니메이션 표·핀냥 안 그라데이션 예외·4개 언어 글꼴·크기 기준), 정보 화면 문구 최종 확인(예시 정보·출처·개인정보·음성 처리 안내).
 - [ ] **CH4.4 [사용자] 실기기 점검** (CH4.5 배포 뒤) — PRD 12장 실기기 목록(iOS Safari·Android Chrome). 사용자가 확인하고 결과를 알려 주면 기록.
-- [ ] **CH4.5 배포** — 사용자가 요청하면 `dev` push → `main` fast-forward → push, 배포 주소 smoke(200·콘솔 오류 0·`/edulleo/chat/` 자산·기존 앱 정상).
+- [x] **CH4.5 배포** — 2026-12-09 · af87985 + 3add159(CI 타입 검사 수정) · CI·Pages 성공, /edulleo/·/edulleo/chat/ 200·콘솔 오류 0·자산 200·sw.js 예외 포함 — 사용자가 요청하면 `dev` push → `main` fast-forward → push, 배포 주소 smoke(200·콘솔 오류 0·`/edulleo/chat/` 자산·기존 앱 정상).
 
 ---
 
 ## Phase C-5 — 3D 핀냥 (보류: 사용자가 3D 시안 모양을 정하면)
 - [ ] **CH5.1 3D 핀냥 부품** — `chat/mockup/pinyang3d.html`을 부품으로(three를 앱에 포함, 같은 API), 느린 기기·WebGL 없음·움직임 줄이기에서는 CH1의 SVG 핀냥, PRD 9장 개정 먼저.
+
+---
+
+## Phase C-6 — 추가 요청 (사용자 2026-12-10)
+- [x] **CH6.1 직원 응답 버튼 4개** — 2026-12-10 · reviews/CH6.1_r4.md (미해결 0) · vitest 357·E2E 248·e2e:sw 2 · 200% 크기에서 응답 버튼이 주문 문장을 0으로 누르던 결함 수정(낮은 화면 전체 스크롤) — PRD v0.8 C7 "직원 응답". 소유: `src/screens/Staff/**`, `src/screens/Order/**`, `src/script/{en,ko,ja,zh}.ts`·`script.test.ts`, 관련 E2E(`e2e/screens.spec.ts`·`journeys.spec.ts`·`a11y.spec.ts`).
+  - 직원 화면 아래 줄: "직원분 응답" + [네][품절이에요][잠시만요][계산대에서 결제해 주세요](한국어 고정) + [Close].
+  - 누르면 주문 화면 응답 단계로 replace, 응답별 핀냥 말·행동·버튼(PRD 표), 응답 단계에서 다시 보여 주기 → [Close] 후 초점 복귀.
+  - 4개 언어 대본·문구, 단위 시험(응답 4개 각각 다음 단계), E2E(네 언어 응답 화면·뒤로 가기·직접 주소), 접근성(크기·대비·lang·200%·360×640 겹침 없음).
+  - 완료 조건: lint·typecheck·vitest·E2E 전부 통과, 0.1 검토 루프 미해결 0.
 
 ---
 
@@ -161,9 +170,11 @@ Claude 작성 → Codex 검토(High/Medium/Low) → Claude 판정(코드 수정 
 | C-0 기반 | 5 | 5 |
 | C-1·C-2 핀냥·대화 틀 | 7 | 7 |
 | C-3 화면 | 5 | 5 |
-| C-4 시험·문서 | 5 | 3 |
+| C-4 시험·문서 | 5 | 4 |
 | C-5 3D (보류) | 1 | 0 |
+| C-6 추가 요청 | 1 | 1 |
 
 ## 변경 이력
+- v0.3 (2026-12-10): 사용자 요청으로 Phase C-6·CH6.1(직원 응답 버튼 4개, PRD v0.8) 추가
 - v0.2 (2026-12-09): Codex 검토 R1(`reviews/chat_task_r1.md`, 판정 `_verdict.md`) 반영 — 공유 패키지 해석·두 환경 검증, fs.allow·dev 확인, SW 정규식 쿼리 경계, C-4 순서, CH0.5 E2E 기반, 음성 연결 책임, 도착 위치 권한 조건, 입 움직임·행동 취소, 접근성 크기·대비, reviews 문구, 기존 앱 시험 파일 금지, DESIGN.md
 - v0.1 (2026-12-09): 첫 작성 (PRD v0.7 기준, 사용자 "진행해줘")
