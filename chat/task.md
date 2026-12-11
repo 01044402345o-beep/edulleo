@@ -162,6 +162,13 @@ Claude 작성 → Codex 검토(High/Medium/Low) → Claude 판정(코드 수정 
   - 4개 언어 대본·문구, 단위 시험(응답 4개 각각 다음 단계), E2E(네 언어 응답 화면·뒤로 가기·직접 주소), 접근성(크기·대비·lang·200%·360×640 겹침 없음).
   - 완료 조건: lint·typecheck·vitest·E2E 전부 통과, 0.1 검토 루프 미해결 0.
 
+- [x] **CH6.2 직원 대화 1·2순위 (PRD v0.9 C7c)** — 사용자 2026-12-11 "1순위와 2순위까지 챗봇형만, Codex 교차검증". 시안 `chat/mockup/staff_dialog.html`. 소유: `src/domain/talk.ts`(+시험), `src/store/talkStore.ts`, `src/shared/order.ts`(quantityPhrase 내보내기), `src/screens/Staff/**`, `src/screens/Order/**`, `src/script/{en,ko,ja,zh}.ts`·`script.test.ts`, 관련 E2E(`e2e/screens.spec.ts`·`journeys.spec.ts`·`a11y.spec.ts`).
+  - 순수 대화 모델: 주문 버전(스냅숏)·직원 응답(가능·품절[권함]·대기[분]·계산대[원]·수량 질문·포장 질문)·손님 행동(빼기·바꾸기·메뉴 변경·답), 버전 비교(추가·뺌·수량·포장), 응답 고치기(마지막 응답만), 품절 목록.
+  - 직원 화면: 줄 단위 목록·바뀐 점·손님 답·하위 단계(품절 대상·안내 방식·권할 메뉴·대기 분·금액·확인 질문)·[← 뒤로]·접힌 대화 기록, 열린 순간의 주문을 고정.
+  - 응답 단계: 교대 띠·[응답 고치기]·응답 카드·직원이 본 주문·응답별 버튼·옛 응답은 [Back to my order]; 주문 카드: 바뀐 점·[Show the staff again]·답·대화 기록; 메뉴: 품절 잠금.
+  - 4개 언어 문구, 단위 시험(모델·저장 검사·화면 흐름), E2E(네 언어 응답·품절 왕복·뒤로 가기·직접 주소·새로고침·키보드), 접근성(lang·44/56px·200%·360×640).
+  - 완료 조건: lint·typecheck·vitest·E2E 전부 통과, 0.1 검토 루프 미해결 0.
+
 ---
 
 ## 진행 현황 요약
@@ -172,9 +179,10 @@ Claude 작성 → Codex 검토(High/Medium/Low) → Claude 판정(코드 수정 
 | C-3 화면 | 5 | 5 |
 | C-4 시험·문서 | 5 | 4 |
 | C-5 3D (보류) | 1 | 0 |
-| C-6 추가 요청 | 1 | 1 |
+| C-6 추가 요청 | 2 | 2 |
 
 ## 변경 이력
+- v0.4 (2026-12-11): 사용자 요청으로 CH6.2(직원 대화 1·2순위, PRD v0.9 C7c) 추가·완료 (검토 `reviews/CH6.2_r1~r2.md`, 판정 `_r1_verdict.md`)
 - v0.3 (2026-12-10): 사용자 요청으로 Phase C-6·CH6.1(직원 응답 버튼 4개, PRD v0.8) 추가
 - v0.2 (2026-12-09): Codex 검토 R1(`reviews/chat_task_r1.md`, 판정 `_verdict.md`) 반영 — 공유 패키지 해석·두 환경 검증, fs.allow·dev 확인, SW 정규식 쿼리 경계, C-4 순서, CH0.5 E2E 기반, 음성 연결 책임, 도착 위치 권한 조건, 입 움직임·행동 취소, 접근성 크기·대비, reviews 문구, 기존 앱 시험 파일 금지, DESIGN.md
 - v0.1 (2026-12-09): 첫 작성 (PRD v0.7 기준, 사용자 "진행해줘")

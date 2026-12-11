@@ -95,7 +95,7 @@ const problemsOf = (report: Record<string, string[]>) =>
 for (const l of LANGS) {
   test.describe(`${l.code} 화면 순회`, () => {
     test.use({ fake: { tts: 'silent' } });
-    test('C0~C8·직원 화면·응답·⋯ 메뉴·정보 (16곳)', async ({ page }, info) => {
+    test('C0~C8·직원 화면·품절·응답·⋯ 메뉴·정보 (17곳)', async ({ page }, info) => {
       test.setTimeout(120_000);
       const report: Record<string, string[]> = {};
       const check = async (where: string, lang: string = l.html) => {
@@ -128,17 +128,19 @@ for (const l of LANGS) {
       await expect(page.getByTestId('order-ko')).toBeVisible();
       await check('C7 카드');
       await page.locator('.answers .ans.primary').click();
-      await expect(page.getByTestId('staff-ko')).toBeVisible();
+      await expect(page.getByTestId('staff-lines')).toBeVisible();
       await check('직원 화면');
       await page.locator('.staff-close').click();
       await page.locator('.answers .ans').last().click();
       await check('C7 done');
-      // 직원 응답 단계 (PRD v0.8): 카드로 돌아가 다시 보여 주고 직원이 [품절이에요]
+      // 직원 응답 단계 (PRD C7c): 카드로 돌아가 다시 보여 주고 직원이 품절이라고 답함
       await page.goBack();
       await expect(page.getByTestId('order-ko')).toBeVisible();
       await page.locator('.answers .ans.primary').click();
-      await page.locator('.staff-reply[data-reply="sold"]').click();
-      await expect(page.getByTestId('reply-ko')).toBeVisible();
+      await page.locator('.staff-replies .staff-row .ans').first().click();
+      await check('직원 화면 품절');
+      await page.locator('.staff-choices .ans.primary').click();
+      await expect(page.getByTestId('reply-text')).toBeVisible();
       await check('C7 응답');
       await allVisited(page);
       await page.goto('./#/next/gwc');
@@ -151,7 +153,7 @@ for (const l of LANGS) {
       await expect(page.locator('.menu-info p')).toHaveCount(6);
       await check('⋯ 정보');
 
-      expect(Object.keys(report)).toHaveLength(16);
+      expect(Object.keys(report)).toHaveLength(17);
       await info.attach(`a11y-${l.code}.json`, {
         body: JSON.stringify(report, null, 2),
         contentType: 'application/json',
@@ -263,7 +265,7 @@ test.describe('글자 200% — 흐름으로만 열리는 화면', () => {
       await expect(page.getByTestId('order-ko')).toBeVisible();
       report['C7 카드'] = await zoomProblems(page);
       await page.locator('.answers .ans.primary').click();
-      await expect(page.getByTestId('staff-ko')).toBeVisible();
+      await expect(page.getByTestId('staff-lines')).toBeVisible();
       report['직원 화면'] = await zoomProblems(page);
       report['직원 화면 아래 줄'] = await staffBarInView(page);
       await page.locator('.staff-close').click();
@@ -272,8 +274,11 @@ test.describe('글자 200% — 흐름으로만 열리는 화면', () => {
       await page.goBack();
       await expect(page.getByTestId('order-ko')).toBeVisible();
       await page.locator('.answers .ans.primary').click();
-      await page.locator('.staff-reply[data-reply="pay"]').click();
-      await expect(page.getByTestId('reply-ko')).toBeVisible();
+      await page.locator('.staff-replies .staff-row .ans').last().click();
+      report['직원 화면 결제'] = await staffBarInView(page);
+      await page.locator('.staff-pay input').fill('12000');
+      await page.locator('.staff-pay button[type="submit"]').click();
+      await expect(page.getByTestId('reply-text')).toBeVisible();
       report['C7 응답'] = await zoomProblems(page);
       report['C7 응답 버튼'] = await answersInView(page);
       await allVisited(page);
@@ -364,7 +369,7 @@ test.describe('200% 검사가 실제로 잡는지', () => {
     has((p) => p.startsWith('페이지 가로 스크롤'), '페이지 가로 스크롤');
   });
 
-  test('200% 크기(화면 절반)에서 직원 화면을 열면 문장이 먼저 보이고 초점은 [Close]', async ({
+  test('200% 크기(화면 절반)에서 직원 화면을 열면 메뉴 줄이 먼저 보이고 초점은 [이 주문 가능해요]', async ({
     page,
   }) => {
     await choose(page, LANGS[1]);
@@ -376,12 +381,15 @@ test.describe('200% 검사가 실제로 잡는지', () => {
     await page.setViewportSize({ width: size.width / 2, height: size.height / 2 });
     await page.locator('.answers .ans.primary').scrollIntoViewIfNeeded();
     await page.locator('.answers .ans.primary').click();
-    await expect(page.getByTestId('staff-ko')).toBeVisible();
-    await expect(page.locator('.staff-close')).toBeFocused();
+    await expect(page.getByTestId('staff-lines')).toBeVisible();
+    await expect(page.locator('.staff-ok')).toBeFocused();
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
-    const top = await page.getByTestId('staff-ko').evaluate((el) => el.getBoundingClientRect().top);
+    const top = await page
+      .getByTestId('staff-lines')
+      .evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
-    expect(top).toBeLessThan(size.height / 2); // 문장 첫 줄이 화면 안
+    expect(top).toBeLessThan(size.height / 2); // 메뉴 첫 줄이 화면 안
   });
 
   test('직원 화면 아래 줄이 화면 밖으로 밀리면 잡음', async ({ page }) => {
@@ -390,14 +398,14 @@ test.describe('200% 검사가 실제로 잡는지', () => {
     await page.locator('.menu-card').first().locator('.qty button').last().click();
     await page.locator('.order-bar .ans.primary').click();
     await page.locator('.answers .ans.primary').click();
-    await expect(page.getByTestId('staff-ko')).toBeVisible();
+    await expect(page.getByTestId('staff-lines')).toBeVisible();
     expect(await staffBarInView(page)).toEqual([]);
     // 옛 배치(높이 고정·문장만 스크롤·아래 줄 고정)를 강제하고 넘치는 부분은 잘리게
     // → 200%에서 문장 영역이 0이 되고 버튼이 화면 밖에 갇힘
     await page.addStyleTag({
       content:
-        '.staff{height:100dvh!important;min-height:0!important;overflow:clip}' +
-        '.staff-scroll{flex:1 1 auto!important;overflow-y:auto!important}' +
+        '.staff{height:100dvh!important;min-height:0!important;overflow:clip!important}' +
+        '.staff-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}' +
         'html,body{overflow:clip!important}',
     });
     const found = await staffBarInView(page);
@@ -450,5 +458,36 @@ test.describe('소리 끄기 상태에서도 완주 (PRD 11장)', () => {
       () => window.__fake.log.filter((e) => e.kind === 'speak').length,
     );
     expect(spoke).toBe(0);
+  });
+});
+
+test.describe('글자만 200% — 직원 화면 (PRD C7c)', () => {
+  test('360×640 + 글자 200% + 바뀐 점 띠: 목록이 눌리지 않고 버튼·닫기에 닿음', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await choose(page, LANGS[1]);
+    await page.goto('./#/order/ssd');
+    const cards = page.locator('.menu-card');
+    for (let i = 0; i < 3; i++) await cards.nth(i).locator('.qty button').last().click();
+    await page.locator('.order-bar .ans.primary').click();
+    await page.locator('.answers .ans.primary').click();
+    await page.locator('.staff-replies .staff-row .ans').first().click(); // 품절·변경
+    await page.locator('.staff-item').first().click();
+    await page.locator('.staff-choices .ans.primary').click(); // 품절이라고 알리기
+    await page.locator('.answers .ans.primary').click(); // 그 메뉴 빼기
+    await expect(page.getByTestId('order-changes')).toBeVisible();
+    await page.locator('.answers .ans.primary').click(); // 다시 보여 주기
+    await expect(page.getByTestId('staff-changes')).toBeVisible();
+    // 화면 크기는 그대로, 글자만 2배(브라우저 글자 크기 설정과 같음)
+    await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+    await page.waitForTimeout(300);
+    const h = await page.locator('.staff-scroll').evaluate((el) => el.clientHeight);
+    expect(h).toBeGreaterThanOrEqual(150);
+    expect(await reachable(page, '.staff-bar button')).toEqual([]);
+    const wide = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(wide).toBeLessThanOrEqual(1);
   });
 });

@@ -6,7 +6,7 @@
 import type { Page } from '@playwright/test';
 import { en } from '../src/script/en';
 import { ja } from '../src/script/ja';
-import { ko } from '../src/script/ko';
+import { ko, STAFF_KO } from '../src/script/ko';
 import { zh } from '../src/script/zh';
 import { expect, fakeLog, test } from './fixtures';
 
@@ -407,13 +407,17 @@ test.describe('⑫ 키보드만으로 완주', () => {
         if (!staffChecked) {
           await keyTo(page, ui('en', 'showStaff'));
           await expect(page).toHaveURL(/#\/staff\//);
-          await expect(btn(page, ui('en', 'close'))).toBeFocused();
+          // 열면 [이 주문 가능해요]에 초점 → Enter = 직원 응답 → 응답 단계 → [Done ✓]
+          await expect(btn(page, STAFF_KO.ok)).toBeFocused();
           await page.keyboard.press('Enter');
-          await expect(btn(page, ui('en', 'showStaff'))).toBeFocused();
+          await expect(page.getByTestId('reply-text')).toHaveText(ui('en', 'staffOk'));
+          await keyTo(page, ui('en', 'done'));
+          await keyTo(page, ui('en', 'nextStop'));
           staffChecked = true;
+        } else {
+          await keyTo(page, ui('en', 'done'));
+          await keyTo(page, ui('en', 'nextStop'));
         }
-        await keyTo(page, ui('en', 'done'));
-        await keyTo(page, ui('en', 'nextStop'));
       } else {
         // 장소 이야기는 음성이 끝나면 저절로 C8 → C4(짧은 가짜 음성이라 금방)
         await expect(page).toHaveURL(/#\/(course\/[^/]+\/map|next\/.+)$/, { timeout: 20_000 });

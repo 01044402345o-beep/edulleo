@@ -17,7 +17,7 @@ import {
   type LineKey,
   type UiKey,
 } from './index';
-import { STAFF_HEADER_KO, STAFF_REPLIES_KO, STAFF_REPLY_ORDER, STAFF_REPLY_PROMPT_KO } from './ko';
+import { STAFF_KO } from './ko';
 import { GUIDE_REPLACE } from './overrides';
 
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
@@ -57,10 +57,14 @@ const REQUIRED_LINES: readonly LineKey[] = [
   'goodChoice',
   'orderCard',
   'wentWell',
-  'replyYes',
+  'replyOk',
   'replySold',
+  'replySuggest',
   'replyWait',
   'replyPay',
+  'replyAsk',
+  'orderUpdated',
+  'answerShow',
   'finished',
   'notCaught',
   'micOff',
@@ -104,7 +108,41 @@ const REQUIRED_UI: readonly UiKey[] = [
   'yes',
   'nextStop',
   'staffReply',
-  'changeOrder',
+  'staffOk',
+  'staffSold',
+  'staffSuggest',
+  'staffWait',
+  'staffWaitMin',
+  'staffPay',
+  'staffPayWon',
+  'staffAskQty',
+  'staffAskTakeout',
+  'orderStaffSaw',
+  'restKept',
+  'removeItem',
+  'chooseElse',
+  'changeTo',
+  'addOrChange',
+  'okWait',
+  'yesRight',
+  'changeQty',
+  'updatedOrder',
+  'showStaffAgain',
+  'chgAdd',
+  'chgRemove',
+  'chgQty',
+  'chgToGo',
+  'chgEatHere',
+  'yourAnswer',
+  'history',
+  'histStaff',
+  'histYou',
+  'soldOutStaff',
+  'actRemove',
+  'actSwap',
+  'actPickOther',
+  'actWaitOk',
+  'backToOrder',
   'backToStart',
   'tryOtherCourse',
   'priceAskStaff',
@@ -143,15 +181,20 @@ describe('대본 표 (4개 언어)', () => {
   it('PRD가 부르는 문구가 모두 있음', () => {
     expect(REQUIRED_LINES.filter((k) => !(k in SCRIPTS.en.lines))).toEqual([]);
     expect(REQUIRED_UI.filter((k) => !(k in SCRIPTS.en.ui))).toEqual([]);
-    expect(STAFF_HEADER_KO).toBe('손님이 아래 메뉴를 주문하려고 해요');
-    // 직원 응답: 기존 앱과 같은 4개·같은 순서 (PRD C7)
-    expect(STAFF_REPLY_PROMPT_KO).toBe('직원분 응답');
-    expect(STAFF_REPLY_ORDER.map((r) => STAFF_REPLIES_KO[r])).toEqual([
-      '네',
-      '품절이에요',
+    // 직원 화면(PRD C7c): 정상 응답 문구와 버튼 순서
+    expect(STAFF_KO.ok).toBe('이 주문 가능해요');
+    expect([STAFF_KO.sold, STAFF_KO.wait, STAFF_KO.pay]).toEqual([
+      '품절·변경',
       '잠시만요',
-      '계산대에서 결제해 주세요',
+      '계산대 결제',
     ]);
+  });
+
+  it('직원 쪽 한국어(STAFF_KO): 빈 값 없음, 한글만 쓰는 고정 문구', () => {
+    for (const [k, v] of Object.entries(STAFF_KO)) {
+      expect(v.trim(), k).not.toBe('');
+      expect(HANGUL.test(v), k).toBe(true);
+    }
   });
 
   it('말풍선 하나는 실제 문장 1~2개 (PRD 10장)', () => {

@@ -1,22 +1,46 @@
-/* 직원 화면 (PRD C7): 흰 바탕·아주 큰 한국어 문장, 문장만 스크롤, 닫기는 늘 화면 안 */
+/* 직원 화면 (PRD C7·C7c): 흰 바탕, 위 안내 → 메뉴 줄 목록(이 영역만 스크롤) → 아래 고정 응답 버튼 */
 .staff {
   height: 100dvh;
+  /* 글자를 키워 머리·목록 최소 높이·버튼이 화면을 넘으면 직원 화면 전체가 스크롤 */
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   background: #fff;
   color: var(--ink);
   padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  word-break: keep-all;
+}
+.staff-head {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 .staff-note {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--mute);
-  word-break: keep-all;
+}
+/* 바뀐 점·손님 답: 주의 띠(글자는 본문 색 — 대비 확보) */
+.staff-chg,
+.staff-answer {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-md, 12px);
+  background: #fff4e0;
+  border: 1.5px solid #e8c98f;
+  font-size: 1.125rem;
+  font-weight: 700;
+  list-style: none;
+}
+.staff-chg li + li {
+  margin-top: 2px;
 }
 .staff-scroll {
   flex: 1 1 auto;
-  min-height: 0;
+  /* 목록이 0으로 눌리지 않게: 글자 크기에 비례한 최소 높이(작은 화면에서는 40%까지) */
+  min-height: min(7rem, 40dvh);
   overflow-y: auto;
   border-radius: var(--r-md, 12px);
 }
@@ -24,44 +48,154 @@
   outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
-.staff-ko {
+.staff-lines {
   margin: 0;
-  font-size: max(56px, 3.5rem);
-  line-height: 1.3;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md, 12px);
+  overflow: hidden;
+}
+.staff-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: max(28px, 1.75rem);
+  line-height: 1.25;
   font-weight: 800;
-  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+.staff-line + .staff-line {
+  border-top: 1px solid var(--line);
+}
+.staff-line-q {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.staff-line.opt {
+  font-size: 1.25rem;
+  color: var(--mute);
+  background: var(--ground);
+}
+.staff-line.gone {
+  font-size: 1.25rem;
+  color: var(--mute);
+}
+.staff-new {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: var(--on-blue, #fff);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+.staff-hist {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--mute);
+}
+.staff-hist summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.staff-hist ol {
+  margin: 4px 0 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 2px;
 }
 .staff-bar {
   flex: none;
   padding-top: 12px;
   display: grid;
-}
-/* 직원 응답 (PRD v0.8 C7): 한국어 버튼 4개 2×2, [Close] 위 */
-.staff-bar {
   gap: 8px;
 }
-.staff-replies {
+.staff-replies,
+.staff-sub {
   display: grid;
-  /* 보통 2열, 아주 좁으면(글자 확대) 1열 */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
   gap: 8px;
 }
-.staff-reply-label {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--mute);
+.staff-ok {
+  min-height: 64px;
+  font-size: 1.375rem;
+  font-weight: 800;
 }
-.staff-reply {
+.staff-row,
+.staff-min {
+  display: grid;
+  /* 보통 3열, 좁거나 글자 확대면 줄어듦 */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr));
+  gap: 8px;
+}
+.staff-bar .ans {
   font-size: 1.125rem;
-  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+.staff-sub-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.staff-sub-title:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.staff-choices {
+  display: grid;
+  gap: 8px;
+  max-height: 40dvh;
+  overflow-y: auto;
+}
+.staff-item {
+  justify-content: space-between;
+}
+.staff-item-q {
+  color: var(--mute);
+  font-weight: 700;
+}
+.staff-pay {
+  display: grid;
+  gap: 8px;
+}
+.staff-pay label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.staff-pay input {
+  min-height: 56px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md, 12px);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.staff-pay input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.staff-pay .ans:disabled {
+  opacity: 0.5;
+}
+/* 손님용 닫기: 직원 버튼보다 약하게 */
+.staff-bar .staff-close {
+  border-color: transparent;
+  background: transparent;
+  color: var(--mute);
+  font-size: 1rem;
 }
 
 /* 화면 높이가 낮으면(가로 모드·글자 200% 등) 아래 줄을 고정하지 않고 화면 전체를 스크롤:
-   응답 버튼 4개가 문장 영역을 0으로 누르지 않게 (CH6.1 R2) */
+   응답 버튼이 목록 영역을 0으로 누르지 않게 (CH6.1 R2) */
 @media (max-height: 480px) {
   .staff {
     height: auto;
@@ -71,4 +205,15 @@
     flex: none;
     overflow-y: visible;
   }
+  .staff-choices {
+    max-height: none;
+  }
+}
+/* 펼침 표시(summary를 flex로 두면 기본 삼각형이 사라짐) */
+.staff-hist summary::before {
+  content: '▸';
+  margin-right: 6px;
+}
+.staff-hist[open] summary::before {
+  content: '▾';
 }

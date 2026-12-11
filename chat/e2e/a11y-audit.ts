@@ -162,7 +162,7 @@ export async function zoomProblems(page: Page): Promise<string[]> {
     if (document.documentElement.scrollWidth > vw + 1)
       res.push(`페이지 가로 스크롤 ${document.documentElement.scrollWidth} > ${vw}`);
     for (const el of document.querySelectorAll<HTMLElement>(
-      'button, a.ans, .bubble, .bubble-text, .pill, .menu-card, .okcard, .staff-ko, .staff-scroll, .course-card, .stop-btn, .menu-info',
+      'button, a.ans, .bubble, .bubble-text, .pill, .menu-card, .okcard, .staff-line, .staff-scroll, .course-card, .stop-btn, .menu-info',
     )) {
       const r = el.getBoundingClientRect();
       if (r.width === 0) continue;
