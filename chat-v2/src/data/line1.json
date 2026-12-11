@@ -1,0 +1,273 @@
+{
+ "stations": [
+  {
+   "id": "panam",
+   "name": {
+    "ko": "판암",
+    "en": "Panam",
+    "ja": "パンアム",
+    "zh": "板岩"
+   },
+   "lat": 36.317,
+   "lng": 127.45871
+  },
+  {
+   "id": "sinheung",
+   "name": {
+    "ko": "신흥",
+    "en": "Sinheung",
+    "ja": "シンフン",
+    "zh": "新兴"
+   },
+   "lat": 36.31958,
+   "lng": 127.44896
+  },
+  {
+   "id": "daedong",
+   "name": {
+    "ko": "대동",
+    "en": "Daedong",
+    "ja": "テドン",
+    "zh": "大东"
+   },
+   "lat": 36.32941,
+   "lng": 127.44291
+  },
+  {
+   "id": "daejeon",
+   "name": {
+    "ko": "대전역",
+    "en": "Daejeon",
+    "ja": "テジョン駅",
+    "zh": "大田站"
+   },
+   "lat": 36.33135,
+   "lng": 127.43337
+  },
+  {
+   "id": "jungangno",
+   "name": {
+    "ko": "중앙로",
+    "en": "Jungang-ro",
+    "ja": "チュンアンノ",
+    "zh": "中央路"
+   },
+   "lat": 36.32859,
+   "lng": 127.42592
+  },
+  {
+   "id": "junggu",
+   "name": {
+    "ko": "중구청",
+    "en": "Jung-gu Office",
+    "ja": "中区庁",
+    "zh": "中区厅"
+   },
+   "lat": 36.32478,
+   "lng": 127.41958
+  },
+  {
+   "id": "seodaejeon",
+   "name": {
+    "ko": "서대전네거리",
+    "en": "Seodaejeon Negeori",
+    "ja": "ソデジョンネゴリ",
+    "zh": "西大田十字路口"
+   },
+   "lat": 36.32239,
+   "lng": 127.41251
+  },
+  {
+   "id": "oryong",
+   "name": {
+    "ko": "오룡",
+    "en": "Oryong",
+    "ja": "オリョン",
+    "zh": "五龙"
+   },
+   "lat": 36.3284,
+   "lng": 127.40506
+  },
+  {
+   "id": "yongmun",
+   "name": {
+    "ko": "용문",
+    "en": "Yongmun",
+    "ja": "ヨンムン",
+    "zh": "龙门"
+   },
+   "lat": 36.3382,
+   "lng": 127.39326
+  },
+  {
+   "id": "tanbang",
+   "name": {
+    "ko": "탄방",
+    "en": "Tanbang",
+    "ja": "タンバン",
+    "zh": "炭坊"
+   },
+   "lat": 36.34595,
+   "lng": 127.38467
+  },
+  {
+   "id": "cityhall",
+   "name": {
+    "ko": "시청",
+    "en": "City Hall",
+    "ja": "市庁",
+    "zh": "市厅"
+   },
+   "lat": 36.35144,
+   "lng": 127.38659
+  },
+  {
+   "id": "govcomplex",
+   "name": {
+    "ko": "정부청사",
+    "en": "Government Complex",
+    "ja": "政府庁舎",
+    "zh": "政府厅舍"
+   },
+   "lat": 36.35761,
+   "lng": 127.38162
+  },
+  {
+   "id": "galma",
+   "name": {
+    "ko": "갈마",
+    "en": "Galma",
+    "ja": "カルマ",
+    "zh": "渴马"
+   },
+   "lat": 36.35766,
+   "lng": 127.37279
+  },
+  {
+   "id": "wolpyeong",
+   "name": {
+    "ko": "월평",
+    "en": "Wolpyeong",
+    "ja": "ウォルピョン",
+    "zh": "月坪"
+   },
+   "lat": 36.35846,
+   "lng": 127.3617
+  },
+  {
+   "id": "gapcheon",
+   "name": {
+    "ko": "갑천",
+    "en": "Gapcheon",
+    "ja": "カプチョン",
+    "zh": "甲川"
+   },
+   "lat": 36.3546,
+   "lng": 127.35476
+  },
+  {
+   "id": "yuseongspa",
+   "name": {
+    "ko": "유성온천",
+    "en": "Yuseong Spa",
+    "ja": "儒城温泉",
+    "zh": "儒城温泉"
+   },
+   "lat": 36.3537,
+   "lng": 127.34165
+  },
+  {
+   "id": "guam",
+   "name": {
+    "ko": "구암",
+    "en": "Guam",
+    "ja": "クアム",
+    "zh": "九岩"
+   },
+   "lat": 36.35637,
+   "lng": 127.33223
+  },
+  {
+   "id": "cemetery",
+   "name": {
+    "ko": "현충원",
+    "en": "National Cemetery",
+    "ja": "顕忠院",
+    "zh": "显忠院"
+   },
+   "lat": 36.35941,
+   "lng": 127.32149
+  },
+  {
+   "id": "worldcup",
+   "name": {
+    "ko": "월드컵경기장",
+    "en": "World Cup Stadium",
+    "ja": "ワールドカップ競技場",
+    "zh": "世界杯体育场"
+   },
+   "lat": 36.36683,
+   "lng": 127.3179
+  },
+  {
+   "id": "noeun",
+   "name": {
+    "ko": "노은",
+    "en": "Noeun",
+    "ja": "ノウン",
+    "zh": "老隐"
+   },
+   "lat": 36.37411,
+   "lng": 127.31791
+  },
+  {
+   "id": "jijok",
+   "name": {
+    "ko": "지족",
+    "en": "Jijok",
+    "ja": "チジョク",
+    "zh": "智足"
+   },
+   "lat": 36.38411,
+   "lng": 127.31954
+  },
+  {
+   "id": "banseok",
+   "name": {
+    "ko": "반석",
+    "en": "Banseok",
+    "ja": "パンソク",
+    "zh": "盘石"
+   },
+   "lat": 36.39194,
+   "lng": 127.31482
+  }
+ ],
+ "segmentSec": [
+  120,
+  140,
+  110,
+  110,
+  110,
+  130,
+  110,
+  130,
+  130,
+  100,
+  120,
+  100,
+  100,
+  120,
+  120,
+  120,
+  100,
+  120,
+  100,
+  120,
+  90
+ ],
+ "segmentSource": {
+  "source": "대전교통공사 사이버스테이션 역간 소요시간 조회 (https://www.djtc.kr/kor/cyberStation.do?menuIdx=28)",
+  "checked": "2026-12-11"
+ }
+}

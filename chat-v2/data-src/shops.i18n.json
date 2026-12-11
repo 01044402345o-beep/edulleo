@@ -1,0 +1,482 @@
+[
+  {
+    "shop": "여기소제",
+    "en": "Yeogi Soje",
+    "ja": "ヨギソジェ",
+    "zh": "Yeogi Soje"
+  },
+  {
+    "shop": "스모프치킨 대전중앙시장점",
+    "en": "Smop Chicken (Daejeon Jungang Market)",
+    "ja": "スモプチキン 大田中央市場店",
+    "zh": "Smop Chicken 大田中央市场店"
+  },
+  {
+    "shop": "성심당 본점",
+    "en": "Sungsimdang (Main Store)",
+    "ja": "ソンシムダン（聖心堂）本店",
+    "zh": "Sungsimdang 圣心堂 总店"
+  },
+  {
+    "shop": "오시우 커피",
+    "en": "Osiu Coffee",
+    "ja": "オシウ Coffee",
+    "zh": "Osiu Coffee"
+  },
+  {
+    "shop": "대전밀면 본점",
+    "en": "Daejeon Milmyeon (Main Store)",
+    "ja": "テジョン ミルミョン 本店",
+    "zh": "Daejeon Milmyeon 总店"
+  },
+  {
+    "shop": "반찬식당",
+    "en": "Banchan Sikdang",
+    "ja": "パンチャン食堂",
+    "zh": "Banchan Sikdang"
+  },
+  {
+    "shop": "리셉션",
+    "en": "Reception",
+    "ja": "Reception",
+    "zh": "Reception"
+  },
+  {
+    "shop": "꾸드뱅베이커스하우스",
+    "en": "Kkudeubaeng Bakers House",
+    "ja": "クドゥベン Bakers House",
+    "zh": "Kkudeubaeng Bakers House"
+  },
+  {
+    "shop": "원조태평소국밥 유성점",
+    "en": "Wonjo Taepyeong Sogukbap (Yuseong)",
+    "ja": "元祖テピョン ソクッパ 儒城店",
+    "zh": "Wonjo Taepyeong Sogukbap 儒城店"
+  },
+  {
+    "shop": "대손관 본점",
+    "en": "Daesongwan (Main Store)",
+    "ja": "テソングァン 本店",
+    "zh": "Daesongwan 总店"
+  },
+  {
+    "shop": "소수",
+    "en": "Sosu",
+    "ja": "ソス",
+    "zh": "Sosu"
+  },
+  {
+    "shop": "워낭명가 유성본점",
+    "en": "Wonang Myeongga (Yuseong Main Store)",
+    "ja": "ウォナンミョンガ 儒城本店",
+    "zh": "Wonang Myeongga 儒城总店"
+  },
+  {
+    "shop": "폴레폴레 유성본점",
+    "en": "Pole Pole (Yuseong Main Store)",
+    "ja": "ポレポレ 儒城本店",
+    "zh": "Pole Pole 儒城总店"
+  },
+  {
+    "shop": "카페플로피",
+    "en": "Cafe Floppy",
+    "ja": "Cafe Floppy",
+    "zh": "Cafe Floppy"
+  },
+  {
+    "shop": "카페나무",
+    "en": "Cafe Namu",
+    "ja": "Cafe ナム",
+    "zh": "Cafe Namu"
+  },
+  {
+    "shop": "급이다른부대찌개",
+    "en": "Geubi Dareun Budaejjigae",
+    "ja": "クビ ダルン プデチゲ",
+    "zh": "Geubi Dareun Budaejjigae 部队锅"
+  },
+  {
+    "shop": "그린우드커피",
+    "en": "Greenwood Coffee",
+    "ja": "Greenwood Coffee",
+    "zh": "Greenwood Coffee"
+  },
+  {
+    "shop": "뜨랑한우 노은본점",
+    "en": "Tteurang Hanwoo (Noeun Main Store)",
+    "ja": "トゥラン韓牛 ノウン本店",
+    "zh": "Tteurang Hanwoo Noeun总店"
+  },
+  {
+    "shop": "열매손만두",
+    "en": "Yeolmae Sonmandu",
+    "ja": "ヨルメ ソンマンドゥ",
+    "zh": "Yeolmae Sonmandu 手工饺子"
+  },
+  {
+    "shop": "은구비로 커피 로스터즈",
+    "en": "Eungubiro Coffee Roasters",
+    "ja": "ウングビロ Coffee Roasters",
+    "zh": "Eungubiro Coffee Roasters"
+  },
+  {
+    "shop": "가미",
+    "en": "Gami",
+    "ja": "ガミ",
+    "zh": "Gami"
+  },
+  {
+    "shop": "이든베이커리카페",
+    "en": "Eden Bakery Cafe",
+    "ja": "Eden Bakery Cafe",
+    "zh": "Eden Bakery Cafe"
+  },
+  {
+    "shop": "착한빵집",
+    "en": "Chakhan Ppangjip",
+    "ja": "チャカン パンチプ",
+    "zh": "Chakhan Ppangjip 面包店"
+  },
+  {
+    "shop": "옛날전주식당",
+    "en": "Yennal Jeonju Sikdang",
+    "ja": "イェンナル チョンジュ食堂",
+    "zh": "Yennal Jeonju Sikdang"
+  },
+  {
+    "shop": "반찬호떡",
+    "en": "Banchan Hotteok",
+    "ja": "パンチャン ホットク",
+    "zh": "Banchan Hotteok 糖饼"
+  },
+  {
+    "shop": "팔복집 용문본점",
+    "en": "Palbokjip (Yongmun Main Store)",
+    "ja": "パルボクチプ 龍門本店",
+    "zh": "Palbokjip Yongmun总店"
+  },
+  {
+    "shop": "비래등",
+    "en": "Biraedeung",
+    "ja": "ピレドゥン",
+    "zh": "Biraedeung"
+  },
+  {
+    "shop": "맛짱수제족발 용문점",
+    "en": "Matjjang Handmade Jokbal (Yongmun)",
+    "ja": "マッチャン手作りチョッパル 龍門店",
+    "zh": "Matjjang Jokbal 手工猪蹄 Yongmun店"
+  },
+  {
+    "shop": "아닛또케이크",
+    "en": "Anitto Cake",
+    "ja": "アニット Cake",
+    "zh": "Anitto Cake"
+  },
+  {
+    "shop": "페이드인에스프레소바",
+    "en": "Fade In Espresso Bar",
+    "ja": "Fade In Espresso Bar",
+    "zh": "Fade In Espresso Bar"
+  },
+  {
+    "shop": "포레원커피",
+    "en": "Foreone Coffee",
+    "ja": "Foreone Coffee",
+    "zh": "Foreone Coffee"
+  },
+  {
+    "shop": "불타는쪽갈비 본점",
+    "en": "Bultaneun Jjokgalbi (Main Store)",
+    "ja": "プルタヌン チョッカルビ 本店",
+    "zh": "Bultaneun Jjokgalbi 总店"
+  },
+  {
+    "shop": "몽상",
+    "en": "Mongsang",
+    "ja": "モンサン",
+    "zh": "Mongsang"
+  },
+  {
+    "shop": "세서미하우스",
+    "en": "Sesame House",
+    "ja": "Sesame House",
+    "zh": "Sesame House"
+  },
+  {
+    "shop": "홀리크로스",
+    "en": "Holy Cross",
+    "ja": "Holy Cross",
+    "zh": "Holy Cross"
+  },
+  {
+    "shop": "공주칼국수 쭈꾸미구이 대전둔산점",
+    "en": "Gongju Kalguksu Jjukkumi-gui (Daejeon Dunsan)",
+    "ja": "公州カルグクス チュックミ焼き 大田屯山店",
+    "zh": "Gongju Kalguksu Jjukkumi-gui 大田屯山店"
+  },
+  {
+    "shop": "시온성",
+    "en": "Sionseong",
+    "ja": "シオンソン",
+    "zh": "Sionseong"
+  },
+  {
+    "shop": "무제카페",
+    "en": "Muje Cafe",
+    "ja": "ムジェ Cafe",
+    "zh": "Muje Cafe"
+  },
+  {
+    "shop": "카페프레생제르베",
+    "en": "Café Pré Saint-Gervais",
+    "ja": "Café Pré Saint-Gervais",
+    "zh": "Café Pré Saint-Gervais"
+  },
+  {
+    "shop": "바로그집 대전중앙로지하상가점",
+    "en": "Barogeujip (Daejeon Jungang-ro Underground Shopping Center)",
+    "ja": "パログチプ 大田中央路地下商店街店",
+    "zh": "Barogeujip 大田中央路地下商街店"
+  },
+  {
+    "shop": "복수분식 대흥본점",
+    "en": "Boksu Bunsik (Daeheung Main Store)",
+    "ja": "ポクス粉食 テフン本店",
+    "zh": "Boksu Bunsik Daeheung总店"
+  },
+  {
+    "shop": "일오삼수제돈까스",
+    "en": "153 Handmade Donkatsu",
+    "ja": "イルオサム 手作りトンカツ",
+    "zh": "153 手工炸猪排"
+  },
+  {
+    "shop": "로로네베이커리",
+    "en": "Rorone Bakery",
+    "ja": "ロロネ Bakery",
+    "zh": "Rorone Bakery"
+  },
+  {
+    "shop": "소설",
+    "en": "Soseol",
+    "ja": "ソソル",
+    "zh": "Soseol"
+  },
+  {
+    "shop": "융프라우",
+    "en": "Jungfrau",
+    "ja": "ユングフラウ",
+    "zh": "Jungfrau"
+  },
+  {
+    "shop": "바삭공장",
+    "en": "Basak Gongjang",
+    "ja": "パサッ コンジャン",
+    "zh": "Basak Gongjang 炸猪排"
+  },
+  {
+    "shop": "멜로",
+    "en": "Mello",
+    "ja": "メロ",
+    "zh": "Mello"
+  },
+  {
+    "shop": "커닝 갈마점",
+    "en": "Cunning (Galma)",
+    "ja": "カニング カルマ店",
+    "zh": "Cunning Galma店"
+  },
+  {
+    "shop": "일호황소곱창",
+    "en": "Ilho Hwangso Gopchang",
+    "ja": "イルホ ファンソ コプチャン",
+    "zh": "Ilho Hwangso Gopchang 烤牛肠"
+  },
+  {
+    "shop": "블레스롤 대전유성본점",
+    "en": "Bless Roll (Daejeon Yuseong Main Store)",
+    "ja": "Bless Roll 大田儒城本店",
+    "zh": "Bless Roll 大田儒城总店"
+  },
+  {
+    "shop": "인트라던",
+    "en": "Intradeon",
+    "ja": "イントラドン",
+    "zh": "Intradeon"
+  },
+  {
+    "shop": "제주똥돼지오겹살",
+    "en": "Jeju Ttongdwaeji Ogyeopsal",
+    "ja": "チェジュ トンドェジ オギョプサル",
+    "zh": "Jeju Ttongdwaeji 济州黑猪五花肉"
+  },
+  {
+    "shop": "육향정 정육식당 대전봉명점",
+    "en": "Yukhyangjeong Butcher Restaurant (Daejeon Bongmyeong)",
+    "ja": "ユッキャンジョン 精肉食堂 大田ポンミョン店",
+    "zh": "Yukhyangjeong 精肉食堂 大田Bongmyeong店"
+  },
+  {
+    "shop": "카페1983",
+    "en": "Cafe 1983",
+    "ja": "Cafe 1983",
+    "zh": "Cafe 1983"
+  },
+  {
+    "shop": "시골막국수 유성점",
+    "en": "Sigol Makguksu (Yuseong)",
+    "ja": "シゴル マックッス 儒城店",
+    "zh": "Sigol Makguksu 荞麦冷面 儒城店"
+  },
+  {
+    "shop": "한우리육개장&설렁탕",
+    "en": "Hanuri Yukgaejang & Seolleongtang",
+    "ja": "ハヌリ ユッケジャン＆ソルロンタン",
+    "zh": "Hanuri 辣牛肉汤&雪浓汤"
+  },
+  {
+    "shop": "이룸한식뷔페돈까스",
+    "en": "Irum Korean Buffet & Donkatsu",
+    "ja": "イルム 韓食ビュッフェ＆トンカツ",
+    "zh": "Irum 韩式自助·炸猪排"
+  },
+  {
+    "shop": "오트카페",
+    "en": "Oat Cafe",
+    "ja": "Oat Cafe",
+    "zh": "Oat Cafe"
+  },
+  {
+    "shop": "천년솥뚜껑매운탕바베큐",
+    "en": "Cheonnyeon Sotttukkeong Maeuntang BBQ",
+    "ja": "チョンニョン ソットゥッコン メウンタン BBQ",
+    "zh": "Cheonnyeon Sotttukkeong 辣鱼汤·烧烤"
+  },
+  {
+    "shop": "라이크마인디드",
+    "en": "Like Minded",
+    "ja": "Like Minded",
+    "zh": "Like Minded"
+  },
+  {
+    "shop": "나도야막창구이",
+    "en": "Nadoya Makchang-gui",
+    "ja": "ナドヤ マクチャン焼き",
+    "zh": "Nadoya Makchang-gui 烤肠"
+  },
+  {
+    "shop": "얼큰이손칼국수",
+    "en": "Eolkeuni Son-kalguksu",
+    "ja": "オルクニ 手打ちカルグクス",
+    "zh": "Eolkeuni Son-kalguksu 手擀刀切面"
+  },
+  {
+    "shop": "효순식당",
+    "en": "Hyosun Sikdang",
+    "ja": "ヒョスン食堂",
+    "zh": "Hyosun Sikdang"
+  },
+  {
+    "shop": "카페디귿",
+    "en": "Cafe Digeut",
+    "ja": "Cafe ディグッ",
+    "zh": "Cafe Digeut"
+  },
+  {
+    "shop": "호야빙",
+    "en": "Hoyabing",
+    "ja": "ホヤビン",
+    "zh": "Hoyabing 刨冰"
+  },
+  {
+    "shop": "내가아는카페",
+    "en": "Naega Aneun Cafe",
+    "ja": "ネガ アヌン Cafe",
+    "zh": "Naega Aneun Cafe"
+  },
+  {
+    "shop": "치앙마이방콕",
+    "en": "Chiang Mai Bangkok",
+    "ja": "チェンマイ バンコク",
+    "zh": "Chiang Mai Bangkok 清迈曼谷"
+  },
+  {
+    "shop": "한밭대가",
+    "en": "Hanbat Daega",
+    "ja": "ハンバッ テガ",
+    "zh": "Hanbat Daega"
+  },
+  {
+    "shop": "동북아",
+    "en": "Dongbuka",
+    "ja": "トンブガ",
+    "zh": "Dongbuka"
+  },
+  {
+    "shop": "온감",
+    "en": "Ongam",
+    "ja": "オンガム",
+    "zh": "Ongam"
+  },
+  {
+    "shop": "킷사코오리",
+    "en": "Kissa Koori",
+    "ja": "キッサコオリ",
+    "zh": "Kissa Koori"
+  },
+  {
+    "shop": "공주얼큰이칼국수쭈꾸미",
+    "en": "Gongju Eolkeuni Kalguksu Jjukkumi",
+    "ja": "公州 オルクニ カルグクス チュックミ",
+    "zh": "Gongju Eolkeuni Kalguksu Jjukkumi"
+  },
+  {
+    "shop": "아저씨돈까스",
+    "en": "Ajeossi Donkatsu",
+    "ja": "アジョシ トンカツ",
+    "zh": "Ajeossi Donkatsu 炸猪排"
+  },
+  {
+    "shop": "한밭카페",
+    "en": "Hanbat Cafe",
+    "ja": "ハンバッ Cafe",
+    "zh": "Hanbat Cafe"
+  },
+  {
+    "shop": "동신수산",
+    "en": "Dongsin Susan",
+    "ja": "トンシン水産",
+    "zh": "Dongsin Susan 水产"
+  },
+  {
+    "shop": "이화원",
+    "en": "Ihwawon",
+    "ja": "イファウォン",
+    "zh": "Ihwawon 中餐"
+  },
+  {
+    "shop": "스모어사이트 노은점",
+    "en": "Smoresite (Noeun)",
+    "ja": "Smoresite ノウン店",
+    "zh": "Smoresite Noeun店"
+  },
+  {
+    "shop": "인스트로우커피",
+    "en": "Instraw Coffee",
+    "ja": "Instraw Coffee",
+    "zh": "Instraw Coffee"
+  },
+  {
+    "shop": "노은동원조진미오겹살",
+    "en": "Noeun-dong Wonjo Jinmi Ogyeopsal",
+    "ja": "ノウンドン 元祖チンミ オギョプサル",
+    "zh": "Noeun-dong Wonjo Jinmi 五花肉"
+  },
+  {
+    "shop": "시나피 브런치 로스터리",
+    "en": "Sinapi Brunch Roastery",
+    "ja": "シナピ Brunch Roastery",
+    "zh": "Sinapi Brunch Roastery"
+  }
+]

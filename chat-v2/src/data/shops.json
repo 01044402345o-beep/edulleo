@@ -1,0 +1,4550 @@
+[
+ {
+  "id": "daejeon-shop1",
+  "stationId": "daejeon",
+  "kind": "cafe",
+  "nameKo": "여기소제",
+  "address": "대전 동구 대동천좌안5길 25 1층",
+  "lat": 36.33447,
+  "lng": 127.43804,
+  "routeM": 50,
+  "nearKo": "소제동 대동천변 (카페거리 북쪽)",
+  "name": {
+   "en": "Yeogi Soje",
+   "ja": "ヨギソジェ",
+   "zh": "Yeogi Soje"
+  },
+  "menus": [
+   {
+    "ko": "아인슈페너",
+    "priceKo": "6,800원",
+    "name": {
+     "en": "Einspänner (cream-topped coffee)",
+     "ja": "アインシュペナー",
+     "zh": "维也纳咖啡（奶油咖啡）"
+    },
+    "roman": "ainsyupeneo",
+    "kana": "アインシュペノ",
+    "counter": "개"
+   },
+   {
+    "ko": "말차크림라떼",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Matcha cream latte",
+     "ja": "抹茶クリームラテ",
+     "zh": "抹茶奶油拿铁"
+    },
+    "roman": "malcha keurim latte",
+    "kana": "マルチャ クリム ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/4S3Cux/%EC%97%AC%EA%B8%B0%EC%86%8C%EC%A0%9C",
+  "priceDate": "날짜 미표기 (2026-12 열람)",
+  "snsKo": "꿈돌이 굿즈 파는 디저트카페 겸 소품샵, 웨이팅 잦다는 후기; 최근 리뷰 약 3개월 전(2026-09)",
+  "snsUrl": "https://polle.com/place/4S3Cux/%EC%97%AC%EA%B8%B0%EC%86%8C%EC%A0%9C",
+  "noteKo": "주차 불가, 반려견 동반 가능",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop1",
+  "stationId": "jungangno",
+  "kind": "food",
+  "nameKo": "스모프치킨 대전중앙시장점",
+  "address": "대전 동구 대전로791번길 31 주부센타 1층",
+  "lat": 36.32962,
+  "lng": 127.43151,
+  "routeM": 10,
+  "nearKo": "대전중앙시장 안",
+  "name": {
+   "en": "Smop Chicken (Daejeon Jungang Market)",
+   "ja": "スモプチキン 大田中央市場店",
+   "zh": "Smop Chicken 大田中央市场店"
+  },
+  "menus": [
+   {
+    "ko": "쫄간장날개봉",
+    "priceKo": "27,000원",
+    "name": {
+     "en": "Jjol soy-glazed chicken wings & drumettes",
+     "ja": "チョル醤油の手羽先・手羽元",
+     "zh": "酱油鸡翅（翅中翅根）"
+    },
+    "roman": "jjolganjang nalgaebong",
+    "kana": "チョルガンジャン ナルゲボン",
+    "counter": "개"
+   },
+   {
+    "ko": "순살땡초치킨",
+    "priceKo": "27,000원",
+    "name": {
+     "en": "Boneless fried chicken with hot green chili",
+     "ja": "骨なし青唐辛子チキン",
+     "zh": "无骨青辣椒炸鸡"
+    },
+    "roman": "sunsal ttaengcho chikin",
+    "kana": "スンサル テンチョ チキン",
+    "counter": "개"
+   },
+   {
+    "ko": "똥집튀김",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Fried chicken gizzards",
+     "ja": "砂肝の唐揚げ",
+     "zh": "炸鸡胗"
+    },
+    "roman": "ttongjip twigim",
+    "kana": "トンチプ トィギム",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/2FoQ9U/%EC%8A%A4%EB%AA%A8%ED%94%84%EC%B9%98%ED%82%A8",
+  "priceDate": "날짜 미표기 (2026-12 열람)",
+  "snsKo": "단짠 간장양념 시장 치킨, 뽈레 리뷰 21개·최근 리뷰 약 1개월 전(2026-11)",
+  "snsUrl": "https://polle.com/place/2FoQ9U/%EC%8A%A4%EB%AA%A8%ED%94%84%EC%B9%98%ED%82%A8",
+  "noteKo": "지점명이 있는 소규모 브랜드(전국 대형 체인 아님 추정)",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop2",
+  "stationId": "jungangno",
+  "kind": "cafe",
+  "nameKo": "성심당 본점",
+  "address": "대전 중구 대종로480번길 15",
+  "lat": 36.32774,
+  "lng": 127.42724,
+  "routeM": 80,
+  "nearKo": "으능정이 문화의거리 옆 은행동",
+  "name": {
+   "en": "Sungsimdang (Main Store)",
+   "ja": "ソンシムダン（聖心堂）本店",
+   "zh": "Sungsimdang 圣心堂 总店"
+  },
+  "menus": [
+   {
+    "ko": "튀김소보로",
+    "priceKo": "1,700원",
+    "name": {
+     "en": "Twigim soboro (fried streusel bread with red bean)",
+     "ja": "揚げソボロパン（あんこ入り）",
+     "zh": "油炸酥粒红豆面包"
+    },
+    "roman": "twigim soboro",
+    "kana": "トィギム ソボロ",
+    "counter": "개"
+   },
+   {
+    "ko": "판타롱부추빵",
+    "priceKo": "2,000원",
+    "name": {
+     "en": "Pantalong chive bread",
+     "ja": "パンタロン ニラパン",
+     "zh": "Pantalong 韭菜面包"
+    },
+    "roman": "pantarong buchuppang",
+    "kana": "パンタロン プチュッパン",
+    "counter": "개"
+   },
+   {
+    "ko": "전설의 팥빙수",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Legendary red bean bingsu (shaved ice)",
+     "ja": "伝説のパッピンス（あずきかき氷）",
+     "zh": "传说红豆刨冰"
+    },
+    "roman": "jeonseorui patbingsu",
+    "kana": "チョンソレ パッピンス",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/3HT3kZ/%EC%84%B1%EC%8B%AC%EB%8B%B9",
+  "priceDate": "날짜 미표기 (2026-12 열람)",
+  "snsKo": "대전 대표 빵집, 뽈레 리뷰 299개·평점 4.3, 최근 리뷰 약 10일 전(2026-12)",
+  "snsUrl": "https://polle.com/place/3HT3kZ/%EC%84%B1%EC%8B%AC%EB%8B%B9",
+  "noteKo": "웨이팅 김. 베이커리카페",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop3",
+  "stationId": "jungangno",
+  "kind": "cafe",
+  "nameKo": "오시우 커피",
+  "address": "대전 중구 목척8길 39 제일빌딩 1층",
+  "lat": 36.32953,
+  "lng": 127.42605,
+  "routeM": 83,
+  "nearKo": "중앙로역에서 도보 2분, 목척교 방향",
+  "name": {
+   "en": "Osiu Coffee",
+   "ja": "オシウ Coffee",
+   "zh": "Osiu Coffee"
+  },
+  "menus": [
+   {
+    "ko": "오시우플로트",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Osiu float (house signature drink)",
+     "ja": "オシウ フロート（看板ドリンク）",
+     "zh": "Osiu 漂浮饮品（招牌）"
+    },
+    "roman": "osiu peulloteu",
+    "kana": "オシウ プルロトゥ",
+    "counter": "개"
+   },
+   {
+    "ko": "오시우 쉐이크라떼",
+    "priceKo": "7,300원",
+    "name": {
+     "en": "Osiu shake latte (house signature)",
+     "ja": "オシウ シェイクラテ（看板）",
+     "zh": "Osiu 摇摇拿铁（招牌）"
+    },
+    "roman": "osiu sweikeu latte",
+    "kana": "オシウ シェイク ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "플레인 소금빵",
+    "priceKo": "3,300원",
+    "name": {
+     "en": "Plain salt bread",
+     "ja": "プレーン塩パン",
+     "zh": "原味盐面包"
+    },
+    "roman": "peullein sogeumppang",
+    "kana": "プルレイン ソグムパン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/43Cvd8/%EC%98%A4%EC%8B%9C%EC%9A%B0%20%EC%BB%A4%ED%94%BC",
+  "priceDate": "날짜 미표기 (2026-12 열람)",
+  "snsKo": "흑임자 아이스크림 플로트로 알려짐, 뽈레 리뷰 21개·평점 4.0, 최근 리뷰 약 4개월 전(2026-08)",
+  "snsUrl": "https://polle.com/place/43Cvd8/%EC%98%A4%EC%8B%9C%EC%9A%B0%20%EC%BB%A4%ED%94%BC",
+  "noteKo": "평가 엇갈림",
+  "verified": false
+ },
+ {
+  "id": "panam-shop1",
+  "stationId": "panam",
+  "kind": "food",
+  "nameKo": "대전밀면 본점",
+  "address": "대전 동구 옥천로176번길 8",
+  "lat": 36.31655,
+  "lng": 127.45926,
+  "routeM": 70,
+  "nearKo": "판암역 1번 출구 약 150m",
+  "name": {
+   "en": "Daejeon Milmyeon (Main Store)",
+   "ja": "テジョン ミルミョン 本店",
+   "zh": "Daejeon Milmyeon 总店"
+  },
+  "menus": [
+   {
+    "ko": "물 밀면",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Cold wheat noodles in broth (mul milmyeon)",
+     "ja": "水ミルミョン（小麦冷麺）",
+     "zh": "汤小麦冷面"
+    },
+    "roman": "mul milmyeon",
+    "kana": "ムル ミルミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "비빔 밀면",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Spicy mixed wheat noodles (bibim milmyeon)",
+     "ja": "ビビンミルミョン（混ぜ小麦冷麺）",
+     "zh": "拌小麦冷面"
+    },
+    "roman": "bibim milmyeon",
+    "kana": "ピビム ミルミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "잎새만두",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Leaf-shaped dumplings (ipsae mandu)",
+     "ja": "葉っぱ形マンドゥ（餃子）",
+     "zh": "叶形饺子"
+    },
+    "roman": "ipsae mandu",
+    "kana": "イプセ マンドゥ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1771264174",
+  "priceDate": "2026-09",
+  "snsKo": "카카오맵 집계 블로그 리뷰 346건, 카카오맵 평점 4.4(61명), 2026-11 블로그 후기 다수",
+  "snsUrl": "https://blog.naver.com/chb8214/224480778327",
+  "noteKo": "화요일 휴무, 11:00~20:30 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "seodaejeon-shop1",
+  "stationId": "seodaejeon",
+  "kind": "food",
+  "nameKo": "반찬식당",
+  "address": "대전 중구 보문산공원로 484 4층",
+  "lat": 36.31213,
+  "lng": 127.42116,
+  "routeM": 70,
+  "nearKo": "보문산 입구(대사동)",
+  "name": {
+   "en": "Banchan Sikdang",
+   "ja": "パンチャン食堂",
+   "zh": "Banchan Sikdang"
+  },
+  "menus": [
+   {
+    "ko": "보리밥",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Barley rice with side dishes (boribap)",
+     "ja": "麦ご飯（ポリバプ）",
+     "zh": "大麦拌饭"
+    },
+    "roman": "boribap",
+    "kana": "ポリバプ",
+    "counter": "개"
+   },
+   {
+    "ko": "두부두루치기정식(2인)",
+    "priceKo": "26,000원",
+    "name": {
+     "en": "Spicy stir-braised tofu set (for 2)",
+     "ja": "豆腐トゥルチギ定食（2人前）",
+     "zh": "辣炒豆腐套餐（2人份）"
+    },
+    "roman": "dubu duruchigi jeongsik (2in)",
+    "kana": "トゥブ トゥルチギ チョンシク (2イン)",
+    "counter": "개"
+   },
+   {
+    "ko": "파전",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Green onion pancake (pajeon)",
+     "ja": "ネギチヂミ（パジョン）",
+     "zh": "葱饼"
+    },
+    "roman": "pajeon",
+    "kana": "パジョン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1001383115",
+  "priceDate": "2026-08",
+  "snsKo": "블로그 리뷰 586건, 카카오맵 평점 4.4(157명), 2024·2025 트렌드랭킹 대전 TOP 100",
+  "snsUrl": "https://blog.naver.com/bymin0418/224504106951",
+  "noteKo": "월요일 휴무, 07:00~20:00 (카카오맵). 나물 셀프바",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop1",
+  "stationId": "cityhall",
+  "kind": "cafe",
+  "nameKo": "리셉션",
+  "address": "대전 서구 둔산로51번길 16 3층",
+  "lat": 36.35189,
+  "lng": 127.38017,
+  "routeM": 52,
+  "nearKo": "갤러리아 타임월드 동쪽 약 200m",
+  "name": {
+   "en": "Reception",
+   "ja": "Reception",
+   "zh": "Reception"
+  },
+  "menus": [
+   {
+    "ko": "사무실 커피",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "\"Office coffee\" (house coffee)",
+     "ja": "オフィスコーヒー（店オリジナル）",
+     "zh": "办公室咖啡（店内招牌）"
+    },
+    "roman": "samusil keopi",
+    "kana": "サムシル コピ",
+    "counter": "개"
+   },
+   {
+    "ko": "클라우드",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Cloud (house signature drink)",
+     "ja": "クラウド（看板ドリンク）",
+     "zh": "云朵（招牌饮品）"
+    },
+    "roman": "keullaudeu",
+    "kana": "クルラウドゥ",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1861103183",
+  "priceDate": "2026-03",
+  "snsKo": "블로그 리뷰 420건, 카카오맵 2024 트렌드랭킹 대전 TOP 100, 크리스마스트리 포토스팟 후기",
+  "snsUrl": "https://blog.naver.com/jm6920/224506826780",
+  "noteKo": "매일 12:00~22:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop2",
+  "stationId": "cityhall",
+  "kind": "cafe",
+  "nameKo": "꾸드뱅베이커스하우스",
+  "address": "대전 서구 둔산남로9번길 71 1,4층",
+  "lat": 36.35074,
+  "lng": 127.37982,
+  "routeM": 71,
+  "nearKo": "시청과 타임월드 사이 둔산 거리",
+  "name": {
+   "en": "Kkudeubaeng Bakers House",
+   "ja": "クドゥベン Bakers House",
+   "zh": "Kkudeubaeng Bakers House"
+  },
+  "menus": [
+   {
+    "ko": "바닐라플랑에그타르트",
+    "priceKo": "4,300원",
+    "name": {
+     "en": "Vanilla flan egg tart",
+     "ja": "バニラフラン エッグタルト",
+     "zh": "香草布丁蛋挞"
+    },
+    "roman": "banilla peullang egeu tareuteu",
+    "kana": "バニルラ プルラン エグ タルトゥ",
+    "counter": "개"
+   },
+   {
+    "ko": "피스타치오 리본크로와상",
+    "priceKo": "5,200원",
+    "name": {
+     "en": "Pistachio ribbon croissant",
+     "ja": "ピスタチオ リボンクロワッサン",
+     "zh": "开心果丝带可颂"
+    },
+    "roman": "piseutachio ribon keurowasang",
+    "kana": "ピスタチオ リボン クロワサン",
+    "counter": "개"
+   },
+   {
+    "ko": "고메 소금우유 마들렌",
+    "priceKo": "3,600원",
+    "name": {
+     "en": "Gourmet salted milk madeleine",
+     "ja": "グルメ塩ミルクマドレーヌ",
+     "zh": "精品盐味牛奶玛德琳"
+    },
+    "roman": "gome sogeumuyu madeullen",
+    "kana": "ゴメ ソグムウユ マドゥルレン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/740243959",
+  "priceDate": "2026-09",
+  "snsKo": "블로그 리뷰 663건, '오픈런 필수 둔산동 빵집' 후기 다수(2026-12)",
+  "snsUrl": "https://blog.naver.com/mm7695/224510744954",
+  "noteKo": "매일 09:00~21:30, 설·추석 당일 휴무 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop1",
+  "stationId": "gapcheon",
+  "kind": "food",
+  "nameKo": "원조태평소국밥 유성점",
+  "address": "대전 유성구 문화원로 140 1층",
+  "lat": 36.35808,
+  "lng": 127.35125,
+  "routeM": 34,
+  "nearKo": "갑천근린공원 서쪽(공원에서 약 300m)",
+  "name": {
+   "en": "Wonjo Taepyeong Sogukbap (Yuseong)",
+   "ja": "元祖テピョン ソクッパ 儒城店",
+   "zh": "Wonjo Taepyeong Sogukbap 儒城店"
+  },
+  "menus": [
+   {
+    "ko": "소국밥",
+    "priceKo": "9,800원",
+    "name": {
+     "en": "Beef soup with rice (so gukbap)",
+     "ja": "牛クッパ",
+     "zh": "牛肉汤饭"
+    },
+    "roman": "so gukbap",
+    "kana": "ソ クッパプ",
+    "counter": "개"
+   },
+   {
+    "ko": "소갈비탕",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Beef short rib soup (galbitang)",
+     "ja": "牛カルビタン（カルビスープ）",
+     "zh": "牛排骨汤"
+    },
+    "roman": "so galbitang",
+    "kana": "ソ カルビタン",
+    "counter": "개"
+   },
+   {
+    "ko": "한우 육회",
+    "priceKo": "13,900원",
+    "name": {
+     "en": "Korean beef tartare (hanu yukhoe)",
+     "ja": "韓牛ユッケ",
+     "zh": "韩牛生拌牛肉"
+    },
+    "roman": "hanu yukhoe",
+    "kana": "ハヌ ユッケ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/24324371",
+  "priceDate": "2026-11",
+  "snsKo": "'대전 오면 꼭 먹어야 하는 소국밥', 블로그 후기 1,872건",
+  "snsUrl": "https://blog.naver.com/seullll2e/224508601251",
+  "noteKo": "08:30~다음 날 01:30(카카오맵), 줄 서는 방식. 대전 지역 브랜드(여러 지점)",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop2",
+  "stationId": "gapcheon",
+  "kind": "food",
+  "nameKo": "대손관 본점",
+  "address": "대전 유성구 한밭대로492번길 20 B동 1-2층",
+  "lat": 36.35876,
+  "lng": 127.35276,
+  "routeM": 16,
+  "nearKo": "갑천근린공원 북쪽, 유림공원 가는 길",
+  "name": {
+   "en": "Daesongwan (Main Store)",
+   "ja": "テソングァン 本店",
+   "zh": "Daesongwan 总店"
+  },
+  "menus": [
+   {
+    "ko": "닭칼국수",
+    "priceKo": "15,000원",
+    "name": {
+     "en": "Chicken knife-cut noodle soup (dak kalguksu)",
+     "ja": "鶏カルグクス（手打ち麺スープ）",
+     "zh": "鸡肉刀切面"
+    },
+    "roman": "dak kalguksu",
+    "kana": "タッ カルグクス",
+    "counter": "개"
+   },
+   {
+    "ko": "비빔밀면",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Spicy mixed wheat noodles (bibim milmyeon)",
+     "ja": "ビビンミルミョン（混ぜ小麦冷麺）",
+     "zh": "拌小麦冷面"
+    },
+    "roman": "bibim milmyeon",
+    "kana": "ピビム ミルミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "비돈(비빔밀면+돈가스)",
+    "priceKo": "12,500원",
+    "name": {
+     "en": "Bidon: spicy wheat noodles + pork cutlet",
+     "ja": "ビドン（ビビンミルミョン＋トンカツ）",
+     "zh": "Bidon（拌小麦冷面＋炸猪排）"
+    },
+    "roman": "bidon (bibim milmyeon + dongaseu)",
+    "kana": "ピドン (ピビム ミルミョン + トンガス)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1244684601",
+  "priceDate": "2026-11",
+  "snsKo": "블로그 후기 218건, 카카오 리뷰 177건",
+  "snsUrl": "https://blog.naver.com/rororo429/224508402687",
+  "noteKo": "매일 11:00~21:30(카카오맵). 밀면류 가격은 2025-10 정보",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop3",
+  "stationId": "gapcheon",
+  "kind": "cafe",
+  "nameKo": "소수",
+  "address": "대전 유성구 대학로 195-1 1층",
+  "lat": 36.36109,
+  "lng": 127.355,
+  "routeM": 78,
+  "nearKo": "유림공원 서쪽 어은동 입구(공원에서 약 250m)",
+  "name": {
+   "en": "Sosu",
+   "ja": "ソス",
+   "zh": "Sosu"
+  },
+  "menus": [
+   {
+    "ko": "호지크림라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Hojicha cream latte",
+     "ja": "ほうじ茶クリームラテ",
+     "zh": "焙茶奶油拿铁"
+    },
+    "roman": "hoji keurim latte",
+    "kana": "ホジ クリム ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "말차우유",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Matcha milk",
+     "ja": "抹茶ミルク",
+     "zh": "抹茶牛奶"
+    },
+    "roman": "malcha uyu",
+    "kana": "マルチャ ウユ",
+    "counter": "개"
+   },
+   {
+    "ko": "후무스 샌드위치",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Hummus sandwich",
+     "ja": "フムスサンドイッチ",
+     "zh": "鹰嘴豆泥三明治"
+    },
+    "roman": "humuseu saendeuwichi",
+    "kana": "フムス センドゥウィチ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1527728999",
+  "priceDate": "2026-12",
+  "snsKo": "'커피 없는 찻집' 호지차·말차 카페, 블로그 후기 60건",
+  "snsUrl": "https://blog.naver.com/bready-/224464898812",
+  "noteKo": "월·화 휴무(카카오맵). 음료 가격은 2026-04 정보",
+  "verified": false
+ },
+ {
+  "id": "yuseongspa-shop1",
+  "stationId": "yuseongspa",
+  "kind": "food",
+  "nameKo": "워낭명가 유성본점",
+  "address": "대전 유성구 계룡로105번길 10 1-2층",
+  "lat": 36.3538,
+  "lng": 127.34293,
+  "routeM": 98,
+  "nearKo": "유성온천역 8번 출구 근처",
+  "name": {
+   "en": "Wonang Myeongga (Yuseong Main Store)",
+   "ja": "ウォナンミョンガ 儒城本店",
+   "zh": "Wonang Myeongga 儒城总店"
+  },
+  "menus": [
+   {
+    "ko": "한우불고기(1인분)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Korean beef bulgogi (1 serving)",
+     "ja": "韓牛プルコギ（1人前）",
+     "zh": "韩牛烤肉（1人份）"
+    },
+    "roman": "hanu bulgogi (1inbun)",
+    "kana": "ハヌ プルゴギ (1インブン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "육회",
+    "priceKo": "25,000원",
+    "name": {
+     "en": "Beef tartare (yukhoe)",
+     "ja": "ユッケ",
+     "zh": "生拌牛肉"
+    },
+    "roman": "yukhoe",
+    "kana": "ユッケ",
+    "counter": "개"
+   },
+   {
+    "ko": "양념왕갈비",
+    "priceKo": "38,000원",
+    "name": {
+     "en": "Marinated king-size short ribs (wanggalbi)",
+     "ja": "味付け王カルビ",
+     "zh": "调味大排骨"
+    },
+    "roman": "yangnyeom wanggalbi",
+    "kana": "ヤンニョム ワンガルビ",
+    "counter": "인분"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/2111618635",
+  "priceDate": "2026-09",
+  "snsKo": "대전 한우 맛집(유성·둔산·도안 3곳 중 본점), 블로그 후기 226건",
+  "snsUrl": "https://blog.naver.com/woowoohyehye/224509268103",
+  "noteKo": "매일 11:30~23:00(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "yuseongspa-shop2",
+  "stationId": "yuseongspa",
+  "kind": "cafe",
+  "nameKo": "폴레폴레 유성본점",
+  "address": "대전 유성구 온천로 63 1-2층",
+  "lat": 36.35537,
+  "lng": 127.34493,
+  "routeM": 53,
+  "nearKo": "유성온천역→족욕체험장 가는 온천로(역에서 약 300m)",
+  "name": {
+   "en": "Pole Pole (Yuseong Main Store)",
+   "ja": "ポレポレ 儒城本店",
+   "zh": "Pole Pole 儒城总店"
+  },
+  "menus": [
+   {
+    "ko": "누텔라모카라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Nutella mocha latte",
+     "ja": "ヌテラモカラテ",
+     "zh": "能多益摩卡拿铁"
+    },
+    "roman": "nutella moka latte",
+    "kana": "ヌテルラ モカ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "크렘브륄레라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Crème brûlée latte",
+     "ja": "クレームブリュレラテ",
+     "zh": "焦糖布丁拿铁"
+    },
+    "roman": "keuremburyulle latte",
+    "kana": "クレムブリュルレ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "아인슈페너",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Einspänner (cream-topped coffee)",
+     "ja": "アインシュペナー",
+     "zh": "维也纳咖啡（奶油咖啡）"
+    },
+    "roman": "ainsyupeneo",
+    "kana": "アインシュペノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/743442960",
+  "priceDate": "2026-08",
+  "snsKo": "미디어아트·베이커리 24시간 대형 카페, 블로그 후기 176건",
+  "snsUrl": "https://blog.naver.com/cktksgo/224493796518",
+  "noteKo": "24시간 연중무휴(블로그). 크렘브륄레라떼 2025-12, 아인슈페너 2025-08 정보",
+  "verified": false
+ },
+ {
+  "id": "guam-shop1",
+  "stationId": "guam",
+  "kind": "cafe",
+  "nameKo": "카페플로피",
+  "address": "대전 유성구 유성대로709번길 22",
+  "lat": 36.3571,
+  "lng": 127.33024,
+  "routeM": 97,
+  "nearKo": "구암역 1번 출구 근처(역에서 약 100m)",
+  "name": {
+   "en": "Cafe Floppy",
+   "ja": "Cafe Floppy",
+   "zh": "Cafe Floppy"
+  },
+  "menus": [
+   {
+    "ko": "버터스카치라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Butterscotch latte",
+     "ja": "バタースカッチラテ",
+     "zh": "奶油糖拿铁"
+    },
+    "roman": "beoteoseukachi latte",
+    "kana": "ポトスカチ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "오리지널미트파이",
+    "priceKo": "6,300원",
+    "name": {
+     "en": "Original meat pie",
+     "ja": "オリジナルミートパイ",
+     "zh": "原味肉派"
+    },
+    "roman": "orijineol miteupai",
+    "kana": "オリジノル ミトゥパイ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/227105669 ; https://blog.naver.com/grabbag2022/224429197265",
+  "priceDate": "2026-11",
+  "snsKo": "구암동 대형 브런치 카페, 카카오 평점 4.9·블로그 후기 111건",
+  "snsUrl": "https://blog.naver.com/grabbag2022/224429197265",
+  "noteKo": "월요일 휴무(카카오맵). 미트파이 가격은 블로그 2026-10 정보",
+  "verified": false
+ },
+ {
+  "id": "cemetery-shop1",
+  "stationId": "cemetery",
+  "kind": "cafe",
+  "nameKo": "카페나무",
+  "address": "대전 유성구 현충원로447번길 6 1층",
+  "lat": 36.3599,
+  "lng": 127.3208,
+  "routeM": 82,
+  "nearKo": "현충원역 바로 앞(역에서 약 120m)",
+  "name": {
+   "en": "Cafe Namu",
+   "ja": "Cafe ナム",
+   "zh": "Cafe Namu"
+  },
+  "menus": [
+   {
+    "ko": "밤크림라떼",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Chestnut cream latte",
+     "ja": "栗クリームラテ",
+     "zh": "栗子奶油拿铁"
+    },
+    "roman": "bam keurim latte",
+    "kana": "パム クリム ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "바나나카페라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Banana café latte",
+     "ja": "バナナカフェラテ",
+     "zh": "香蕉拿铁"
+    },
+    "roman": "banana kape latte",
+    "kana": "バナナ カペ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "오렌지카페라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Orange café latte",
+     "ja": "オレンジカフェラテ",
+     "zh": "香橙拿铁"
+    },
+    "roman": "orenji kape latte",
+    "kana": "オレンジ カペ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/795525023",
+  "priceDate": "2026-06",
+  "snsKo": "'현충원역 바로 앞' 갤러리 카페(겹벚꽃 명소) 후기, 블로그 후기 30건",
+  "snsUrl": "https://blog.naver.com/nerwoo36/224265571531",
+  "noteKo": "카카오맵에 영업시간 정보 없음. 후기 적음(확신 낮음)",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop1",
+  "stationId": "noeun",
+  "kind": "food",
+  "nameKo": "급이다른부대찌개",
+  "address": "대전 유성구 은구비서로23번길 8-14 1층",
+  "lat": 36.37486,
+  "lng": 127.32032,
+  "routeM": 62,
+  "nearKo": "노은역 동쪽 지족동 먹자골목(역에서 약 230m)",
+  "name": {
+   "en": "Geubi Dareun Budaejjigae",
+   "ja": "クビ ダルン プデチゲ",
+   "zh": "Geubi Dareun Budaejjigae 部队锅"
+  },
+  "menus": [
+   {
+    "ko": "급부찌(급이다른부대찌개)",
+    "priceKo": "11,500원",
+    "name": {
+     "en": "Geupbujji (house army stew, budae jjigae)",
+     "ja": "クップッチ（看板プデチゲ）",
+     "zh": "招牌部队锅（Geupbujji）"
+    },
+    "roman": "geupbujji (geubi dareun budaejjigae)",
+    "kana": "クップッチ (クビ ダルン プデッチゲ)",
+    "counter": "인분"
+   },
+   {
+    "ko": "발칸포생햄부대찌개",
+    "priceKo": "14,000원",
+    "name": {
+     "en": "\"Vulcan\" army stew with fresh ham (budae jjigae)",
+     "ja": "バルカン砲 生ハム プデチゲ",
+     "zh": "“火神炮”生火腿部队锅"
+    },
+    "roman": "balkanpo saengham budaejjigae",
+    "kana": "パルカンポ センハム プデッチゲ",
+    "counter": "인분"
+   },
+   {
+    "ko": "급부찌 2인세트",
+    "priceKo": "26,000원",
+    "name": {
+     "en": "Geupbujji set for 2",
+     "ja": "クップッチ 2人セット",
+     "zh": "招牌部队锅 2人套餐"
+    },
+    "roman": "geupbujji 2in seteu",
+    "kana": "クップッチ 2イン セトゥ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/18691534",
+  "priceDate": "2026-11",
+  "snsKo": "'흑백요리사2 인생소시지 출연' 언급 후기, 블로그 후기 329건",
+  "snsUrl": "https://blog.naver.com/daysinthepocket/224505127014",
+  "noteKo": "월·화 휴무(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop2",
+  "stationId": "noeun",
+  "kind": "cafe",
+  "nameKo": "그린우드커피",
+  "address": "대전 유성구 은구비서로24번길 15",
+  "lat": 36.37441,
+  "lng": 127.32136,
+  "routeM": 6,
+  "nearKo": "노은역 동쪽 지족동(역에서 약 320m)",
+  "name": {
+   "en": "Greenwood Coffee",
+   "ja": "Greenwood Coffee",
+   "zh": "Greenwood Coffee"
+  },
+  "menus": [
+   {
+    "ko": "핸드드립(케냐 카구모 AA 등)",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Hand-drip coffee (Kenya Kagumo AA, etc.)",
+     "ja": "ハンドドリップ（ケニア カグモ AA など）",
+     "zh": "手冲咖啡（肯尼亚 Kagumo AA 等）"
+    },
+    "roman": "haendeudeurip (kenya kagumo AA deung)",
+    "kana": "ヘンドゥドゥリプ (ケニャ カグモ AA トゥン)",
+    "counter": "개"
+   },
+   {
+    "ko": "핸드드립(콜롬비아 핀카 엘파라이소)",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Hand-drip coffee (Colombia Finca El Paraíso)",
+     "ja": "ハンドドリップ（コロンビア フィンカ・エル・パライソ）",
+     "zh": "手冲咖啡（哥伦比亚 Finca El Paraíso）"
+    },
+    "roman": "haendeudeurip (kollombia pinka elparaiso)",
+    "kana": "ヘンドゥドゥリプ (コルロムビア ピンカ エルパライソ)",
+    "counter": "개"
+   },
+   {
+    "ko": "휘낭시에",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Financier",
+     "ja": "フィナンシェ",
+     "zh": "费南雪"
+    },
+    "roman": "hwinangsie",
+    "kana": "フィナンシエ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1636335677",
+  "priceDate": "2026-11",
+  "snsKo": "재즈 감성·휘낭시에 맛집 후기, 카카오 평점 5.0",
+  "snsUrl": "https://blog.naver.com/jchonx_/224496077819",
+  "noteKo": "일요일 휴무(카카오맵·블로그)",
+  "verified": false
+ },
+ {
+  "id": "worldcup-shop1",
+  "stationId": "worldcup",
+  "kind": "food",
+  "nameKo": "뜨랑한우 노은본점",
+  "address": "대전 유성구 노은동로75번길 48",
+  "lat": 36.36742,
+  "lng": 127.32086,
+  "routeM": 88,
+  "nearKo": "월드컵경기장역~노은농수산물시장 사이 노은1동 식당가",
+  "name": {
+   "en": "Tteurang Hanwoo (Noeun Main Store)",
+   "ja": "トゥラン韓牛 ノウン本店",
+   "zh": "Tteurang Hanwoo Noeun总店"
+  },
+  "menus": [
+   {
+    "ko": "꽃등심",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Marbled beef ribeye (kkotdeungsim)",
+     "ja": "霜降りリブロース（コットゥンシム）",
+     "zh": "雪花牛眼肉"
+    },
+    "roman": "kkotdeungsim",
+    "kana": "コットゥンシム",
+    "counter": "인분"
+   }
+  ],
+  "priceSource": "https://www.ktriptips.com/kor/food/2914302",
+  "priceDate": "2026-04",
+  "snsKo": "한국관광공사 기반 여행정보에 등록(2026-04 최종수정), 노은농수산물시장 주변 추천 식당",
+  "snsUrl": "https://www.ktriptips.com/kor/food/2914302",
+  "noteKo": "연중무휴. 한우 고깃집이라 가격대 높음",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop3",
+  "stationId": "noeun",
+  "kind": "food",
+  "nameKo": "열매손만두",
+  "address": "대전 유성구 은구비서로 25",
+  "lat": 36.37444,
+  "lng": 127.32051,
+  "routeM": 14,
+  "nearKo": "노은역 바로 옆(노은역~은구비공원 방향)",
+  "name": {
+   "en": "Yeolmae Sonmandu",
+   "ja": "ヨルメ ソンマンドゥ",
+   "zh": "Yeolmae Sonmandu 手工饺子"
+  },
+  "menus": [
+   {
+    "ko": "고기손만두(8p)",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Handmade meat dumplings (8 pcs)",
+     "ja": "手作り肉マンドゥ（8個）",
+     "zh": "手工肉饺子（8个）"
+    },
+    "roman": "gogi sonmandu (8p)",
+    "kana": "コギ ソンマンドゥ (8ピ)",
+    "counter": "개"
+   },
+   {
+    "ko": "비빔만두(8p)",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Spicy mixed dumplings (bibim mandu, 8 pcs)",
+     "ja": "ビビンマンドゥ（8個）",
+     "zh": "拌饺子（8个）"
+    },
+    "roman": "bibim mandu (8p)",
+    "kana": "ピビム マンドゥ (8ピ)",
+    "counter": "개"
+   },
+   {
+    "ko": "과일소스쫄면",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Chewy cold noodles with fruit sauce (jjolmyeon)",
+     "ja": "フルーツソースのチョルミョン",
+     "zh": "水果酱筋道冷面"
+    },
+    "roman": "gwail soseu jjolmyeon",
+    "kana": "クァイル ソス チョルミョン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/1RnXoP/%EC%97%B4%EB%A7%A4%EC%86%90%EB%A7%8C%EB%91%90",
+  "priceDate": "날짜 미표기(뽈레 메뉴 정보, 2026-12 열람)",
+  "snsKo": "노은역 만두집으로 뽈레 리뷰(비빔소스+군만두 조합), 평점 3.7",
+  "snsUrl": "https://polle.com/place/1RnXoP/%EC%97%B4%EB%A7%A4%EC%86%90%EB%A7%8C%EB%91%90",
+  "noteKo": "리뷰 1건, 최근 리뷰 약 1년 전 — 영업 확인 필요",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop4",
+  "stationId": "noeun",
+  "kind": "cafe",
+  "nameKo": "은구비로 커피 로스터즈",
+  "address": "대전 유성구 은구비서로24번길 25 1층",
+  "lat": 36.37442,
+  "lng": 127.32211,
+  "routeM": 7,
+  "nearKo": "노은역~은구비공원 사이(은구비서로24번길)",
+  "name": {
+   "en": "Eungubiro Coffee Roasters",
+   "ja": "ウングビロ Coffee Roasters",
+   "zh": "Eungubiro Coffee Roasters"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,000원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "Café latte",
+     "ja": "カフェラテ",
+     "zh": "拿铁"
+    },
+    "roman": "kape latte",
+    "kana": "カペ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "더치커피",
+    "priceKo": "5,500원",
+    "name": {
+     "en": "Dutch coffee (cold drip)",
+     "ja": "ダッチコーヒー（水出し）",
+     "zh": "冰滴咖啡"
+    },
+    "roman": "deochi keopi",
+    "kana": "トチ コピ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://polle.com/place/1FF2rk/%EC%9D%80%EA%B5%AC%EB%B9%84%EB%A1%9C%20%EC%BB%A4%ED%94%BC%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%A6%88",
+  "priceDate": "날짜 미표기(뽈레 메뉴 정보, 2026-12 열람)",
+  "snsKo": "원두 종류 다양·핸드드립 평 좋은 로스터리, 뽈레 리뷰 4개(최근 약 1개월 전)",
+  "snsUrl": "https://polle.com/place/1FF2rk/%EC%9D%80%EA%B5%AC%EB%B9%84%EB%A1%9C%20%EC%BB%A4%ED%94%BC%20%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%A6%88",
+  "noteKo": "디저트 없음, 주차 불가",
+  "verified": false
+ },
+ {
+  "id": "panam-shop2",
+  "stationId": "panam",
+  "kind": "food",
+  "nameKo": "가미",
+  "address": "대전 동구 옥천로 169 르네블루 102동 129호",
+  "lat": 36.31751,
+  "lng": 127.45926,
+  "routeM": 75,
+  "nearKo": "판암역 출구 앞 르네블루 상가",
+  "name": {
+   "en": "Gami",
+   "ja": "ガミ",
+   "zh": "Gami"
+  },
+  "menus": [
+   {
+    "ko": "런치 : 가미초밥 (11P)",
+    "priceKo": "24,000원",
+    "name": {
+     "en": "Lunch: Gami sushi (11 pcs)",
+     "ja": "ランチ：ガミ寿司（11貫）",
+     "zh": "午餐：Gami 寿司（11贯）"
+    },
+    "roman": "reonchi : gami chobap (11P)",
+    "kana": "ロンチ : カミ チョバプ (11ピ)",
+    "counter": "개"
+   },
+   {
+    "ko": "런치 : 특초밥 (12P)",
+    "priceKo": "32,000원",
+    "name": {
+     "en": "Lunch: Special sushi (12 pcs)",
+     "ja": "ランチ：特上寿司（12貫）",
+     "zh": "午餐：特选寿司（12贯）"
+    },
+    "roman": "reonchi : teuk chobap (12P)",
+    "kana": "ロンチ : トゥク チョバプ (12ピ)",
+    "counter": "개"
+   },
+   {
+    "ko": "디너 오마카세",
+    "priceKo": "45,000원",
+    "name": {
+     "en": "Dinner omakase",
+     "ja": "ディナーおまかせ",
+     "zh": "晚餐主厨精选（Omakase）"
+    },
+    "roman": "dineo omakase",
+    "kana": "ディノ オマカセ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/26626881",
+  "priceDate": "2026-10",
+  "snsKo": "블로그 리뷰 158건, '대전 동구 초밥 맛집' 후기(2026-11~12)",
+  "snsUrl": "https://blog.naver.com/tngml96/224486211887",
+  "noteKo": "월요일 휴무, 11:30~21:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "panam-shop3",
+  "stationId": "panam",
+  "kind": "cafe",
+  "nameKo": "이든베이커리카페",
+  "address": "대전 동구 옥천로176번길 2 1-2층",
+  "lat": 36.31695,
+  "lng": 127.45966,
+  "routeM": 85,
+  "nearKo": "판암역 1번 출구 옆 골목 (대전밀면 본점 근처)",
+  "name": {
+   "en": "Eden Bakery Cafe",
+   "ja": "Eden Bakery Cafe",
+   "zh": "Eden Bakery Cafe"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노 (HOT)",
+    "priceKo": "2,500원",
+    "name": {
+     "en": "Americano (hot)",
+     "ja": "アメリカーノ（ホット）",
+     "zh": "美式咖啡（热）"
+    },
+    "roman": "amerikano (HOT)",
+    "kana": "アメリカノ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼 (HOT)",
+    "priceKo": "3,300원",
+    "name": {
+     "en": "Café latte (hot)",
+     "ja": "カフェラテ（ホット）",
+     "zh": "拿铁（热）"
+    },
+    "roman": "kape latte (HOT)",
+    "kana": "カペ ラテ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "바닐라라떼 (HOT)",
+    "priceKo": "3,800원",
+    "name": {
+     "en": "Vanilla latte (hot)",
+     "ja": "バニララテ（ホット）",
+     "zh": "香草拿铁（热）"
+    },
+    "roman": "banilla latte (HOT)",
+    "kana": "バニルラ ラテ (ハッ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/714151642",
+  "priceDate": "2026-10",
+  "snsKo": "블로그 리뷰 2건, 카카오맵 평점 4.0(2명) — 100m 안 비체인 카페가 거의 없어 채택",
+  "snsUrl": "https://blog.naver.com/cherish136/224232341349",
+  "noteKo": "일요일 휴무, 08:00~22:00 (카카오맵). SNS 근거 약함, 빵 가격 미확인",
+  "verified": false
+ },
+ {
+  "id": "panam-shop4",
+  "stationId": "panam",
+  "kind": "cafe",
+  "nameKo": "착한빵집",
+  "address": "대전 동구 옥천로 169 르네블루 B동 지하1층 L131호",
+  "lat": 36.31752,
+  "lng": 127.45955,
+  "routeM": 95,
+  "nearKo": "판암역 출구 앞 르네블루 상가 지하",
+  "name": {
+   "en": "Chakhan Ppangjip",
+   "ja": "チャカン パンチプ",
+   "zh": "Chakhan Ppangjip 面包店"
+  },
+  "menus": [
+   {
+    "ko": "빵(전 품목)",
+    "priceKo": "1,000원",
+    "name": {
+     "en": "Bread (all items)",
+     "ja": "パン（全品）",
+     "zh": "面包（全部品类）"
+    },
+    "roman": "ppang (jeon pummok)",
+    "kana": "パン (チョン プムモク)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/528362678",
+  "priceDate": "2025-12",
+  "snsKo": "블로그 리뷰 3건, '1000원 수제빵' 후기(2025-09~2026-07)",
+  "snsUrl": "https://blog.naver.com/smarkshark/224359616011",
+  "noteKo": "매일 09:30~21:30 (카카오맵). 빵집(테이크아웃). 블로그에 '대전판암점' 표기가 있어 다점포 브랜드일 가능성",
+  "verified": false
+ },
+ {
+  "id": "seodaejeon-shop2",
+  "stationId": "seodaejeon",
+  "kind": "food",
+  "nameKo": "옛날전주식당",
+  "address": "대전 중구 보문산공원로 488 1층",
+  "lat": 36.31241,
+  "lng": 127.42136,
+  "routeM": 96,
+  "nearKo": "보문산 입구(반찬식당 옆)",
+  "name": {
+   "en": "Yennal Jeonju Sikdang",
+   "ja": "イェンナル チョンジュ食堂",
+   "zh": "Yennal Jeonju Sikdang"
+  },
+  "menus": [
+   {
+    "ko": "보리밥",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Barley rice with side dishes (boribap)",
+     "ja": "麦ご飯（ポリバプ）",
+     "zh": "大麦拌饭"
+    },
+    "roman": "boribap",
+    "kana": "ポリバプ",
+    "counter": "개"
+   },
+   {
+    "ko": "두부두루치기",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Spicy stir-braised tofu (dubu duruchigi)",
+     "ja": "豆腐トゥルチギ（ピリ辛炒め煮）",
+     "zh": "辣炒豆腐"
+    },
+    "roman": "dubu duruchigi",
+    "kana": "トゥブ トゥルチギ",
+    "counter": "인분"
+   },
+   {
+    "ko": "파전",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Green onion pancake (pajeon)",
+     "ja": "ネギチヂミ（パジョン）",
+     "zh": "葱饼"
+    },
+    "roman": "pajeon",
+    "kana": "パジョン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/16124927",
+  "priceDate": "2024-04",
+  "snsKo": "블로그 리뷰 9건, '보문산 보리밥 맛집' 후기(2025-08)",
+  "snsUrl": "https://blog.naver.com/d_deee/223962687131",
+  "noteKo": "매일 11:30~16:00 (카카오맵). 메뉴 가격 갱신이 2024-04로 오래됨, SNS 규모 작음",
+  "verified": false
+ },
+ {
+  "id": "seodaejeon-shop3",
+  "stationId": "seodaejeon",
+  "kind": "cafe",
+  "nameKo": "반찬호떡",
+  "address": "대전 중구 보문산공원로 484 1층",
+  "lat": 36.31212,
+  "lng": 127.42117,
+  "routeM": 71,
+  "nearKo": "보문산 입구(반찬식당 1층)",
+  "name": {
+   "en": "Banchan Hotteok",
+   "ja": "パンチャン ホットク",
+   "zh": "Banchan Hotteok 糖饼"
+  },
+  "menus": [
+   {
+    "ko": "씨앗호떡",
+    "priceKo": "2,000원",
+    "name": {
+     "en": "Seed-filled hotteok (sweet pancake with nuts & seeds)",
+     "ja": "シアッホットク（ナッツ・種入り）",
+     "zh": "坚果籽糖饼"
+    },
+    "roman": "ssiat hotteok",
+    "kana": "シアッ ホットク",
+    "counter": "개"
+   },
+   {
+    "ko": "치즈호떡",
+    "priceKo": "3,000원",
+    "name": {
+     "en": "Cheese hotteok (sweet pancake)",
+     "ja": "チーズホットク",
+     "zh": "芝士糖饼"
+    },
+    "roman": "chijeu hotteok",
+    "kana": "チジュ ホットク",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1956723694",
+  "priceDate": "2026-11",
+  "snsKo": "블로그 리뷰 174건, 카카오맵 평점 4.4(36명), '보문산 호떡 맛집' 후기",
+  "snsUrl": "https://blog.naver.com/qloiiolp/224505032044",
+  "noteKo": "월요일 휴무, 11:00~18:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop1",
+  "stationId": "yongmun",
+  "kind": "food",
+  "nameKo": "팔복집 용문본점",
+  "address": "대전 서구 도산로369번길 11 1층",
+  "lat": 36.33769,
+  "lng": 127.39149,
+  "routeM": 68,
+  "nearKo": "용문역 2번 출구에서 남서쪽으로 가는 길 초입",
+  "name": {
+   "en": "Palbokjip (Yongmun Main Store)",
+   "ja": "パルボクチプ 龍門本店",
+   "zh": "Palbokjip Yongmun总店"
+  },
+  "menus": [
+   {
+    "ko": "순대국밥",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Korean blood sausage soup with rice (sundae gukbap)",
+     "ja": "スンデクッパ",
+     "zh": "米肠汤饭"
+    },
+    "roman": "sundae gukbap",
+    "kana": "スンデ クッパプ",
+    "counter": "개"
+   },
+   {
+    "ko": "얼큰순대국밥",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Spicy sundae gukbap (blood sausage soup with rice)",
+     "ja": "辛口スンデクッパ",
+     "zh": "辣味米肠汤饭"
+    },
+    "roman": "eolkeun sundae gukbap",
+    "kana": "オルクン スンデ クッパプ",
+    "counter": "개"
+   },
+   {
+    "ko": "오징어직화구이",
+    "priceKo": "11,000원",
+    "name": {
+     "en": "Fire-grilled squid",
+     "ja": "イカの直火焼き",
+     "zh": "直火烤鱿鱼"
+    },
+    "roman": "ojingeo jikhwa gui",
+    "kana": "オジンオ チクァ クイ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1524578690",
+  "priceDate": "2026-06",
+  "snsKo": "블로그 리뷰 174건, 카카오맵 평점 4.2(13명), 용문동 순대국밥 후기 다수(2026-12)",
+  "snsUrl": "https://blog.naver.com/dnrzm/224506993484",
+  "noteKo": "일요일 휴무, 11:00~21:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop2",
+  "stationId": "yongmun",
+  "kind": "food",
+  "nameKo": "비래등",
+  "address": "대전 서구 괴정로 168 107~109호",
+  "lat": 36.33397,
+  "lng": 127.38925,
+  "routeM": 7,
+  "nearKo": "경로 남쪽 구간(괴정로) 바로 옆",
+  "name": {
+   "en": "Biraedeung",
+   "ja": "ピレドゥン",
+   "zh": "Biraedeung"
+  },
+  "menus": [
+   {
+    "ko": "해물 짬뽕 or 밥",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Seafood jjamppong (spicy noodle soup) or rice version",
+     "ja": "海鮮チャンポン（麺またはご飯）",
+     "zh": "海鲜炒码面或炒码饭"
+    },
+    "roman": "haemul jjamppong or bap",
+    "kana": "ヘムル チャムポン オア パプ",
+    "counter": "개"
+   },
+   {
+    "ko": "짜장면",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Jajangmyeon (black bean noodles)",
+     "ja": "ジャージャー麺（チャジャンミョン）",
+     "zh": "炸酱面"
+    },
+    "roman": "jjajangmyeon",
+    "kana": "チャジャンミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "탕수육 (소)",
+    "priceKo": "25,000원",
+    "name": {
+     "en": "Sweet and sour pork (small)",
+     "ja": "酢豚（タンスユク・小）",
+     "zh": "糖醋肉（小）"
+    },
+    "roman": "tangsuyuk (so)",
+    "kana": "タンスユク (ソ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1420159814",
+  "priceDate": "2026-09",
+  "snsKo": "블로그 리뷰 105건, 카카오맵 평점 4.3(28명), '하루 150인분 한정 탕수육' 웨이팅 후기",
+  "snsUrl": "https://blog.naver.com/mint_-10/224490327557",
+  "noteKo": "점심만 11:00~14:00, 일요일 휴무 (카카오맵). 웨이팅",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop3",
+  "stationId": "yongmun",
+  "kind": "food",
+  "nameKo": "맛짱수제족발 용문점",
+  "address": "대전 서구 도산로 378 1층",
+  "lat": 36.33779,
+  "lng": 127.39289,
+  "routeM": 22,
+  "nearKo": "용문역 2번 출구 바로 옆",
+  "name": {
+   "en": "Matjjang Handmade Jokbal (Yongmun)",
+   "ja": "マッチャン手作りチョッパル 龍門店",
+   "zh": "Matjjang Jokbal 手工猪蹄 Yongmun店"
+  },
+  "menus": [
+   {
+    "ko": "족발정식",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Braised pork trotters set meal (jokbal)",
+     "ja": "チョッパル（豚足）定食",
+     "zh": "猪蹄套餐"
+    },
+    "roman": "jokbal jeongsik",
+    "kana": "チョッパル チョンシク",
+    "counter": "개"
+   },
+   {
+    "ko": "보쌈정식",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Boiled pork wrap set meal (bossam)",
+     "ja": "ポッサム定食",
+     "zh": "菜包肉套餐"
+    },
+    "roman": "bossam jeongsik",
+    "kana": "ポッサム チョンシク",
+    "counter": "개"
+   },
+   {
+    "ko": "왕족발 (대)",
+    "priceKo": "29,000원",
+    "name": {
+     "en": "King-size pork trotters (large)",
+     "ja": "王チョッパル（大）",
+     "zh": "大猪蹄（大份）"
+    },
+    "roman": "wangjokbal (dae)",
+    "kana": "ワンジョッパル (テ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1495516882",
+  "priceDate": "2026-07",
+  "snsKo": "블로그 리뷰 96건, '8000원 족발·보쌈 정식' 가성비 후기(2026-12)",
+  "snsUrl": "https://blog.naver.com/newlife_27/224506835030",
+  "noteKo": "매일 10:00~22:00 (카카오맵). '용문점' 표기, 지점 여러 곳일 수 있음",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop4",
+  "stationId": "yongmun",
+  "kind": "cafe",
+  "nameKo": "아닛또케이크",
+  "address": "대전 서구 용문로 95 1층",
+  "lat": 36.33563,
+  "lng": 127.39247,
+  "routeM": 77,
+  "nearKo": "용문역~괴정로 사이 경로 옆",
+  "name": {
+   "en": "Anitto Cake",
+   "ja": "アニット Cake",
+   "zh": "Anitto Cake"
+  },
+  "menus": [
+   {
+    "ko": "레터링·생화 주문케이크",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Custom cake with lettering & fresh flowers (pre-order)",
+     "ja": "文字入れ・生花オーダーケーキ（要予約）",
+     "zh": "定制蛋糕（写字·鲜花，需预订）"
+    },
+    "roman": "reteoring saenghwa jumun keikeu",
+    "kana": "レトリン センファ チュムン ケイク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/2064068577",
+  "priceDate": null,
+  "snsKo": "블로그 리뷰 32건, 카카오맵 평점 4.4(7명), 용문역 근처 주문제작 케이크 후기",
+  "snsUrl": "https://blog.naver.com/ddooya0/224501758412",
+  "noteKo": "매일 10:00~19:00 (카카오맵). 케이크 전문점(좌석 카페 아님), 메뉴 가격 정보 없음",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop5",
+  "stationId": "yongmun",
+  "kind": "cafe",
+  "nameKo": "페이드인에스프레소바",
+  "address": "대전 서구 계룡로636번길 33 1층",
+  "lat": 36.33767,
+  "lng": 127.39125,
+  "routeM": 85,
+  "nearKo": "용문역 2번 출구 남서쪽 골목",
+  "name": {
+   "en": "Fade In Espresso Bar",
+   "ja": "Fade In Espresso Bar",
+   "zh": "Fade In Espresso Bar"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,000원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "말차 올리브유 라떼",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Matcha olive oil latte",
+     "ja": "抹茶オリーブオイルラテ",
+     "zh": "抹茶橄榄油拿铁"
+    },
+    "roman": "malcha ollibeuyu latte",
+    "kana": "マルチャ オルリブユ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "수제바닐라빈 라떼",
+    "priceKo": "5,500원",
+    "name": {
+     "en": "House-made vanilla bean latte",
+     "ja": "自家製バニラビーンズラテ",
+     "zh": "自制香草荚拿铁"
+    },
+    "roman": "suje banillabin latte",
+    "kana": "スジェ バニルラビン ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1620597605",
+  "priceDate": "2026-12",
+  "snsKo": "블로그 리뷰 11건, '용문역 근처 신상 카페' 후기(2026-11)",
+  "snsUrl": "https://blog.naver.com/hansg9444/224478369809",
+  "noteKo": "월요일 휴무, 09:00~19:00 (카카오맵). SNS 규모 작음",
+  "verified": false
+ },
+ {
+  "id": "yongmun-shop6",
+  "stationId": "yongmun",
+  "kind": "cafe",
+  "nameKo": "포레원커피",
+  "address": "대전 서구 도산로 322 1층",
+  "lat": 36.33434,
+  "lng": 127.38849,
+  "routeM": 70,
+  "nearKo": "경로 남쪽 구간(도산로) 옆",
+  "name": {
+   "en": "Foreone Coffee",
+   "ja": "Foreone Coffee",
+   "zh": "Foreone Coffee"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Café latte",
+     "ja": "カフェラテ",
+     "zh": "拿铁"
+    },
+    "roman": "kape latte",
+    "kana": "カペ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1717770471",
+  "priceDate": "2026-01",
+  "snsKo": "블로그 리뷰 5건, '용문역 인근 초코모찌·버터떡' 후기(2026)",
+  "snsUrl": "https://blog.naver.com/anssu0830/224269760216",
+  "noteKo": "매일 10:00~22:00 (카카오맵). 카카오맵 메뉴에 가격 표기 없음, SNS 규모 작음",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop3",
+  "stationId": "cityhall",
+  "kind": "food",
+  "nameKo": "불타는쪽갈비 본점",
+  "address": "대전 서구 둔지로 36 1층 110호",
+  "lat": 36.35272,
+  "lng": 127.37689,
+  "routeM": 82,
+  "nearKo": "갤러리아 타임월드 북서쪽",
+  "name": {
+   "en": "Bultaneun Jjokgalbi (Main Store)",
+   "ja": "プルタヌン チョッカルビ 本店",
+   "zh": "Bultaneun Jjokgalbi 总店"
+  },
+  "menus": [
+   {
+    "ko": "무한리필 ( 치즈 + 숯불 쪽갈비 )",
+    "priceKo": "31,900원",
+    "name": {
+     "en": "All-you-can-eat (cheese + charcoal-grilled pork ribs)",
+     "ja": "食べ放題（チーズ＋炭火豚スペアリブ）",
+     "zh": "无限续（芝士＋炭烤猪小排）"
+    },
+    "roman": "muhan ripil (chijeu + sutbul jjokgalbi)",
+    "kana": "ムハン リピル (チジュ + スップル チョッカルビ)",
+    "counter": "인분"
+   },
+   {
+    "ko": "숯불 쪽갈비 350g",
+    "priceKo": "18,500원",
+    "name": {
+     "en": "Charcoal-grilled pork baby back ribs 350g",
+     "ja": "炭火豚スペアリブ 350g",
+     "zh": "炭烤猪小排 350g"
+    },
+    "roman": "sutbul jjokgalbi 350g",
+    "kana": "スップル チョッカルビ 350g",
+    "counter": "개"
+   },
+   {
+    "ko": "물총탕",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Clam soup (mulchongtang)",
+     "ja": "貝のスープ（ムルチョンタン）",
+     "zh": "蛤蜊汤"
+    },
+    "roman": "mulchongtang",
+    "kana": "ムルチョンタン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/19738455",
+  "priceDate": "2026-11",
+  "snsKo": "블로그 리뷰 1,470건, 카카오맵 평점 4.8(485명), 2025 트렌드랭킹 대전 TOP 100, 매장 메뉴에 '유퀴즈 출연' 표기",
+  "snsUrl": "https://blog.naver.com/jasjas33/224510965944",
+  "noteKo": "매일 12:00~22:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop4",
+  "stationId": "cityhall",
+  "kind": "food",
+  "nameKo": "몽상",
+  "address": "대전 서구 둔산로31번길 10-35 1층 102호",
+  "lat": 36.35324,
+  "lng": 127.37824,
+  "routeM": 75,
+  "nearKo": "갤러리아 타임월드 북쪽 골목",
+  "name": {
+   "en": "Mongsang",
+   "ja": "モンサン",
+   "zh": "Mongsang"
+  },
+  "menus": [
+   {
+    "ko": "직화 사쿠라 부타동",
+    "priceKo": "12,900원",
+    "name": {
+     "en": "Flame-grilled sakura pork rice bowl (butadon)",
+     "ja": "直火さくら豚丼",
+     "zh": "直火樱花猪肉盖饭"
+    },
+    "roman": "jikhwa sakura butadong",
+    "kana": "チクァ サクラ プタドン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/390523477",
+  "priceDate": "2026-06",
+  "snsKo": "블로그 리뷰 510건, '홋카이도 가정식 덮밥' 후기 다수(2026-11)",
+  "snsUrl": "https://blog.naver.com/mirmoong/224494842784",
+  "noteKo": "매일 11:20~20:30, 설·추석 당일 휴무 (카카오맵). 카카오맵 가격은 1개 메뉴만 있음",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop5",
+  "stationId": "cityhall",
+  "kind": "food",
+  "nameKo": "세서미하우스",
+  "address": "대전 서구 둔산로74번길 12 화신빌딩 104호",
+  "lat": 36.35078,
+  "lng": 127.38155,
+  "routeM": 47,
+  "nearKo": "시청에서 타임월드 가는 둔산 거리",
+  "name": {
+   "en": "Sesame House",
+   "ja": "Sesame House",
+   "zh": "Sesame House"
+  },
+  "menus": [
+   {
+    "ko": "세서미카레",
+    "priceKo": "10,500원",
+    "name": {
+     "en": "Sesame curry",
+     "ja": "セサミカレー",
+     "zh": "芝麻咖喱"
+    },
+    "roman": "seseomi kare",
+    "kana": "セソミ カレ",
+    "counter": "개"
+   },
+   {
+    "ko": "연어메밀몰",
+    "priceKo": "13,000원",
+    "name": {
+     "en": "Salmon buckwheat noodle dish (memil mol)",
+     "ja": "サーモン蕎麦（メミルモル）",
+     "zh": "三文鱼荞麦面"
+    },
+    "roman": "yeoneo memilmol",
+    "kana": "ヨノ メミルモル",
+    "counter": "개"
+   },
+   {
+    "ko": "참깨아이스크림",
+    "priceKo": "6,600원",
+    "name": {
+     "en": "Sesame ice cream",
+     "ja": "ごまアイスクリーム",
+     "zh": "芝麻冰淇淋"
+    },
+    "roman": "chamkkae aiseukeurim",
+    "kana": "チャムケ アイスクリム",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/736533878",
+  "priceDate": "2024-07",
+  "snsKo": "블로그 리뷰 455건, 카카오맵 평점 4.4(49명), 2025 트렌드랭킹 대전 TOP 100",
+  "snsUrl": "https://blog.naver.com/mallorcaa/224508202708",
+  "noteKo": "매일 11:00~21:00 (카카오맵). 메뉴 가격 갱신 2024-07로 오래됨",
+  "verified": false
+ },
+ {
+  "id": "cityhall-shop6",
+  "stationId": "cityhall",
+  "kind": "cafe",
+  "nameKo": "홀리크로스",
+  "address": "대전 서구 둔산로 25 6층",
+  "lat": 36.35208,
+  "lng": 127.3769,
+  "routeM": 55,
+  "nearKo": "갤러리아 타임월드 서쪽 건물 6층",
+  "name": {
+   "en": "Holy Cross",
+   "ja": "Holy Cross",
+   "zh": "Holy Cross"
+  },
+  "menus": [
+   {
+    "ko": "카페 아메리카노 (HOT) (REGULAR)",
+    "priceKo": "2,700원",
+    "name": {
+     "en": "Caffè Americano (hot, regular)",
+     "ja": "カフェ・アメリカーノ（ホット・レギュラー）",
+     "zh": "美式咖啡（热，中杯）"
+    },
+    "roman": "kape amerikano (HOT) (REGULAR)",
+    "kana": "カペ アメリカノ (ハッ) (レギュルロ)",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼 (HOT) (REGULAR)",
+    "priceKo": "3,400원",
+    "name": {
+     "en": "Café latte (hot, regular)",
+     "ja": "カフェラテ（ホット・レギュラー）",
+     "zh": "拿铁（热，中杯）"
+    },
+    "roman": "kape latte (HOT) (REGULAR)",
+    "kana": "カペ ラテ (ハッ) (レギュルロ)",
+    "counter": "개"
+   },
+   {
+    "ko": "에스프레소 (DOUBLE)",
+    "priceKo": "3,200원",
+    "name": {
+     "en": "Espresso (double)",
+     "ja": "エスプレッソ（ダブル）",
+     "zh": "浓缩咖啡（双份）"
+    },
+    "roman": "eseupeureso (DOUBLE)",
+    "kana": "エスプレソ (トブル)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/9648677",
+  "priceDate": "2022-03",
+  "snsKo": "블로그 리뷰 230건, 카카오맵 평점 4.6(129명), 2024·2025 트렌드랭킹 대전 TOP 100, 대형 크리스마스트리 카페",
+  "snsUrl": "https://blog.naver.com/kindaming/224504506118",
+  "noteKo": "12:00~22:00(주말 늦게 오픈) (카카오맵). 메뉴 가격이 2022-03 정보라 현재와 다를 가능성 큼",
+  "verified": false
+ },
+ {
+  "id": "govcomplex-shop1",
+  "stationId": "govcomplex",
+  "kind": "food",
+  "nameKo": "공주칼국수 쭈꾸미구이 대전둔산점",
+  "address": "대전 서구 청사로 228 청사오피스텔 1층",
+  "lat": 36.35947,
+  "lng": 127.38909,
+  "routeM": 71,
+  "nearKo": "정부청사 동쪽, 수목원 가는 경로 옆",
+  "name": {
+   "en": "Gongju Kalguksu Jjukkumi-gui (Daejeon Dunsan)",
+   "ja": "公州カルグクス チュックミ焼き 大田屯山店",
+   "zh": "Gongju Kalguksu Jjukkumi-gui 大田屯山店"
+  },
+  "menus": [
+   {
+    "ko": "공칼",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Gongkal (Gongju-style knife-cut noodle soup)",
+     "ja": "コンカル（公州カルグクス）",
+     "zh": "公州刀切面（Gongkal）"
+    },
+    "roman": "gongkal",
+    "kana": "コンカル",
+    "counter": "개"
+   },
+   {
+    "ko": "쭈꾸미볶음 (2인이상)",
+    "priceKo": "11,000원",
+    "name": {
+     "en": "Spicy stir-fried webfoot octopus (min. 2 servings)",
+     "ja": "イイダコ炒め（2人前から）",
+     "zh": "辣炒小章鱼（2人份起）"
+    },
+    "roman": "jjukkumi bokkeum (2in isang)",
+    "kana": "チュックミ ポックム (2イン イサン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "두부두루치기(2인)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Spicy stir-braised tofu (for 2)",
+     "ja": "豆腐トゥルチギ（2人前）",
+     "zh": "辣炒豆腐（2人份）"
+    },
+    "roman": "dubu duruchigi (2in)",
+    "kana": "トゥブ トゥルチギ (2イン)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/823638581",
+  "priceDate": "2026-06",
+  "snsKo": "블로그 리뷰 39건, 카카오맵 평점 4.4(12명), '정부청사역 쭈꾸미볶음 맛집' 점심 후기",
+  "snsUrl": "https://blog.naver.com/hkplayground/224488314474",
+  "noteKo": "일요일 휴무, 11:00~21:30 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "govcomplex-shop2",
+  "stationId": "govcomplex",
+  "kind": "food",
+  "nameKo": "시온성",
+  "address": "대전 서구 청사로 228 1층 104호",
+  "lat": 36.35944,
+  "lng": 127.3891,
+  "routeM": 75,
+  "nearKo": "정부청사 동쪽 청사오피스텔 1층",
+  "name": {
+   "en": "Sionseong",
+   "ja": "シオンソン",
+   "zh": "Sionseong"
+  },
+  "menus": [
+   {
+    "ko": "짜장면",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Jajangmyeon (black bean noodles)",
+     "ja": "ジャージャー麺（チャジャンミョン）",
+     "zh": "炸酱面"
+    },
+    "roman": "jjajangmyeon",
+    "kana": "チャジャンミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "짬뽕",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Jjamppong (spicy seafood noodle soup)",
+     "ja": "チャンポン（辛口海鮮麺）",
+     "zh": "炒码面（辣海鲜面）"
+    },
+    "roman": "jjamppong",
+    "kana": "チャムポン",
+    "counter": "개"
+   },
+   {
+    "ko": "등심탕수육 (소)",
+    "priceKo": "17,000원",
+    "name": {
+     "en": "Sweet and sour pork loin (small)",
+     "ja": "ロース酢豚（小）",
+     "zh": "里脊糖醋肉（小）"
+    },
+    "roman": "deungsim tangsuyuk (so)",
+    "kana": "トゥンシム タンスユク (ソ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1633607115",
+  "priceDate": "2026-10",
+  "snsKo": "블로그 리뷰 7건, 카카오맵 평점 4.2(9명), 둔산동 짬뽕 후기",
+  "snsUrl": "https://blog.naver.com/hkplayground/224491355210",
+  "noteKo": "매일 09:40~20:30 (카카오맵). SNS 규모 작음",
+  "verified": false
+ },
+ {
+  "id": "govcomplex-shop3",
+  "stationId": "govcomplex",
+  "kind": "cafe",
+  "nameKo": "무제카페",
+  "address": "대전 서구 둔산대로 155 대전시립미술관 2층",
+  "lat": 36.36705,
+  "lng": 127.38573,
+  "routeM": 50,
+  "nearKo": "대전시립미술관 안 2층",
+  "name": {
+   "en": "Muje Cafe",
+   "ja": "ムジェ Cafe",
+   "zh": "Muje Cafe"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노(HOT)",
+    "priceKo": "3,500원",
+    "name": {
+     "en": "Americano (hot)",
+     "ja": "アメリカーノ（ホット）",
+     "zh": "美式咖啡（热）"
+    },
+    "roman": "amerikano (HOT)",
+    "kana": "アメリカノ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼(HOT)",
+    "priceKo": "4,000원",
+    "name": {
+     "en": "Café latte (hot)",
+     "ja": "カフェラテ（ホット）",
+     "zh": "拿铁（热）"
+    },
+    "roman": "kape latte (HOT)",
+    "kana": "カペ ラテ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "바닐라라떼(HOT)",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Vanilla latte (hot)",
+     "ja": "バニララテ（ホット）",
+     "zh": "香草拿铁（热）"
+    },
+    "roman": "banilla latte (HOT)",
+    "kana": "バニルラ ラテ (ハッ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1765042391",
+  "priceDate": "2026-10",
+  "snsKo": "블로그 리뷰 12건, '시립미술관 카페 무제' 후기(2025-11~2026-04)",
+  "snsUrl": "https://blog.naver.com/start_dk/224238710606",
+  "noteKo": "월요일 휴무, 10:00~18:00 (카카오맵, 미술관 운영과 같음). 카카오맵 평점 2.5(2명)",
+  "verified": false
+ },
+ {
+  "id": "govcomplex-shop4",
+  "stationId": "govcomplex",
+  "kind": "cafe",
+  "nameKo": "카페프레생제르베",
+  "address": "대전 서구 둔산대로 157 1층",
+  "lat": 36.36692,
+  "lng": 127.38706,
+  "routeM": 57,
+  "nearKo": "이응노미술관 1층 (시립미술관 옆)",
+  "name": {
+   "en": "Café Pré Saint-Gervais",
+   "ja": "Café Pré Saint-Gervais",
+   "zh": "Café Pré Saint-Gervais"
+  },
+  "menus": [
+   {
+    "ko": "군상 돌체라떼",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Gunsang dolce latte (house signature)",
+     "ja": "グンサン ドルチェラテ（看板）",
+     "zh": "Gunsang 甜蜜拿铁（招牌）"
+    },
+    "roman": "gunsang dolche latte",
+    "kana": "クンサン トルチェ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼",
+    "priceKo": "4,000원",
+    "name": {
+     "en": "Café latte",
+     "ja": "カフェラテ",
+     "zh": "拿铁"
+    },
+    "roman": "kape latte",
+    "kana": "カペ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/27454421",
+  "priceDate": "2025-02",
+  "snsKo": "블로그 리뷰 4건, '이응노미술관 카페' 후기(2025-06, 2026-07)",
+  "snsUrl": "https://blog.naver.com/angaebi123/224340056686",
+  "noteKo": "월요일 휴무, 10:00~18:00 (카카오맵). SNS 규모 작음",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop1",
+  "stationId": "junggu",
+  "kind": "food",
+  "nameKo": "바로그집 대전중앙로지하상가점",
+  "address": "대전 중구 중앙로 지하 145 대전중앙로지하상가 C나 61~63호",
+  "lat": 36.32695,
+  "lng": 127.42194,
+  "routeM": 26,
+  "nearKo": "중앙로 지하상가 (경로 지상 구간 바로 아래)",
+  "name": {
+   "en": "Barogeujip (Daejeon Jungang-ro Underground Shopping Center)",
+   "ja": "パログチプ 大田中央路地下商店街店",
+   "zh": "Barogeujip 大田中央路地下商街店"
+  },
+  "menus": [
+   {
+    "ko": "모듬떡볶이",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Assorted tteokbokki (spicy rice cakes)",
+     "ja": "盛り合わせトッポッキ",
+     "zh": "什锦炒年糕"
+    },
+    "roman": "modeum tteokbokki",
+    "kana": "モドゥム トッポッキ",
+    "counter": "개"
+   },
+   {
+    "ko": "바로김밥",
+    "priceKo": "4,000원",
+    "name": {
+     "en": "Baro gimbap (house rice roll)",
+     "ja": "バロキンパ（看板のり巻き）",
+     "zh": "招牌紫菜包饭"
+    },
+    "roman": "baro gimbap",
+    "kana": "パロ キムパプ",
+    "counter": "개"
+   },
+   {
+    "ko": "쫄면",
+    "priceKo": "7,500원",
+    "name": {
+     "en": "Jjolmyeon (spicy chewy cold noodles)",
+     "ja": "チョルミョン（ピリ辛混ぜ麺）",
+     "zh": "辣拌筋道冷面"
+    },
+    "roman": "jjolmyeon",
+    "kana": "チョルミョン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1637533717",
+  "priceDate": "2026-06",
+  "snsKo": "블로그 리뷰 1,149건, 2024·2025 트렌드랭킹 대전 TOP 100, '대전 3대 떡볶이' 후기",
+  "snsUrl": "https://blog.naver.com/deardream15/224507303432",
+  "noteKo": "화요일 휴무, 11:00~20:00 (카카오맵). 대전 지역 다점포 브랜드, 지하상가 안이라 출입구 확인 필요",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop2",
+  "stationId": "junggu",
+  "kind": "food",
+  "nameKo": "복수분식 대흥본점",
+  "address": "대전 중구 중교로 27 1층",
+  "lat": 36.32509,
+  "lng": 127.42282,
+  "routeM": 48,
+  "nearKo": "대흥동 중교로 경로 옆",
+  "name": {
+   "en": "Boksu Bunsik (Daeheung Main Store)",
+   "ja": "ポクス粉食 テフン本店",
+   "zh": "Boksu Bunsik Daeheung总店"
+  },
+  "menus": [
+   {
+    "ko": "얼큰이 칼국수",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Spicy knife-cut noodle soup (eolkeuni kalguksu)",
+     "ja": "辛口カルグクス（オルクニ）",
+     "zh": "辣味刀切面"
+    },
+    "roman": "eolkeuni kalguksu",
+    "kana": "オルクニ カルグクス",
+    "counter": "개"
+   },
+   {
+    "ko": "두부두루치기 (2인분)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Spicy stir-braised tofu (2 servings)",
+     "ja": "豆腐トゥルチギ（2人前）",
+     "zh": "辣炒豆腐（2人份）"
+    },
+    "roman": "dubu duruchigi (2inbun)",
+    "kana": "トゥブ トゥルチギ (2インブン)",
+    "counter": "개"
+   },
+   {
+    "ko": "수육",
+    "priceKo": "23,000원",
+    "name": {
+     "en": "Boiled sliced meat (suyuk)",
+     "ja": "ゆで肉（スユク）",
+     "zh": "白切肉"
+    },
+    "roman": "suyuk",
+    "kana": "スユク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/21624907",
+  "priceDate": "2024-05",
+  "snsKo": "블로그 리뷰 454건, 2024·2025 트렌드랭킹 대전 TOP 100, 블로그에 '이영자도 반한 40년 전통' 언급",
+  "snsUrl": "https://blog.naver.com/moonjh6735/224505190256",
+  "noteKo": "월요일 휴무, 10:30~20:00 (카카오맵). 메뉴 가격 갱신 2024-05로 오래됨",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop3",
+  "stationId": "junggu",
+  "kind": "food",
+  "nameKo": "일오삼수제돈까스",
+  "address": "대전 중구 보문로 264 1층",
+  "lat": 36.32615,
+  "lng": 127.42214,
+  "routeM": 15,
+  "nearKo": "보문로 경로 옆",
+  "name": {
+   "en": "153 Handmade Donkatsu",
+   "ja": "イルオサム 手作りトンカツ",
+   "zh": "153 手工炸猪排"
+  },
+  "menus": [
+   {
+    "ko": "무한리필 대인",
+    "priceKo": "9,900원",
+    "name": {
+     "en": "All-you-can-eat pork cutlet (adult)",
+     "ja": "トンカツ食べ放題（大人）",
+     "zh": "炸猪排无限续（成人）"
+    },
+    "roman": "muhan ripil daein",
+    "kana": "ムハン リピル テイン",
+    "counter": "개"
+   },
+   {
+    "ko": "무한리필 초등",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "All-you-can-eat pork cutlet (elementary school child)",
+     "ja": "トンカツ食べ放題（小学生）",
+     "zh": "炸猪排无限续（小学生）"
+    },
+    "roman": "muhan ripil chodeung",
+    "kana": "ムハン リピル チョドゥン",
+    "counter": "개"
+   },
+   {
+    "ko": "무한리필 소인",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "All-you-can-eat pork cutlet (young child)",
+     "ja": "トンカツ食べ放題（幼児）",
+     "zh": "炸猪排无限续（儿童）"
+    },
+    "roman": "muhan ripil soin",
+    "kana": "ムハン リピル ソイン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/298353225",
+  "priceDate": "2026-05",
+  "snsKo": "블로그 리뷰 195건, 카카오맵 평점 4.3(41명), '9,900원 돈까스 무한리필' 후기",
+  "snsUrl": "https://blog.naver.com/onelove0201/224506335196",
+  "noteKo": "매일 10:50~19:00 (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop4",
+  "stationId": "junggu",
+  "kind": "cafe",
+  "nameKo": "로로네베이커리",
+  "address": "대전 중구 중교로 30 승촌빌딩 1층 101호",
+  "lat": 36.32491,
+  "lng": 127.42326,
+  "routeM": 81,
+  "nearKo": "대흥동 중교로 경로 옆 (복수분식 맞은편)",
+  "name": {
+   "en": "Rorone Bakery",
+   "ja": "ロロネ Bakery",
+   "zh": "Rorone Bakery"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "아인슈페너",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "Einspänner (cream-topped coffee)",
+     "ja": "アインシュペナー",
+     "zh": "维也纳咖啡（奶油咖啡）"
+    },
+    "roman": "ainsyupeneo",
+    "kana": "アインシュペノ",
+    "counter": "개"
+   },
+   {
+    "ko": "헤이즐넛 크림라떼",
+    "priceKo": "5,000원",
+    "name": {
+     "en": "Hazelnut cream latte",
+     "ja": "ヘーゼルナッツクリームラテ",
+     "zh": "榛子奶油拿铁"
+    },
+    "roman": "heijeulleot keurim latte",
+    "kana": "ヘイジュルロッ クリム ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/885751001",
+  "priceDate": "2026-10",
+  "snsKo": "블로그 리뷰 291건, 카카오맵 평점 4.4(51명), 2025 트렌드랭킹 대전 TOP 100, 리본 페이스트리 웨이팅 후기",
+  "snsUrl": "https://blog.naver.com/chabeardi/224502835799",
+  "noteKo": "09:00~19:30(주말 10:00~19:00) (카카오맵). 빵 가격 미확인",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop5",
+  "stationId": "junggu",
+  "kind": "cafe",
+  "nameKo": "소설",
+  "address": "대전 중구 보문로205번길 6 1-2층",
+  "lat": 36.32107,
+  "lng": 127.4234,
+  "routeM": 42,
+  "nearKo": "경로 남쪽 끝(충무체육관 방향) 주택가",
+  "name": {
+   "en": "Soseol",
+   "ja": "ソソル",
+   "zh": "Soseol"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "소설애플티",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Soseol apple tea (house signature)",
+     "ja": "ソソル アップルティー（看板）",
+     "zh": "Soseol 苹果茶（招牌）"
+    },
+    "roman": "soseol aepeul ti",
+    "kana": "ソソル エプル ティ",
+    "counter": "개"
+   },
+   {
+    "ko": "휘낭시에",
+    "priceKo": "3,500원",
+    "name": {
+     "en": "Financier",
+     "ja": "フィナンシェ",
+     "zh": "费南雪"
+    },
+    "roman": "hwinangsie",
+    "kana": "フィナンシエ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1967320527",
+  "priceDate": "2026-07",
+  "snsKo": "블로그 리뷰 280건, 카카오맵 평점 4.9(49명), 주택개조 디저트카페 후기",
+  "snsUrl": "https://blog.naver.com/kkoyoarchive/224510372745",
+  "noteKo": "월·목 휴무, 10:30~19:00(주말 12:00 오픈) (카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "junggu-shop6",
+  "stationId": "junggu",
+  "kind": "cafe",
+  "nameKo": "융프라우",
+  "address": "대전 중구 보문로260번길 13 1층",
+  "lat": 36.32607,
+  "lng": 127.42273,
+  "routeM": 64,
+  "nearKo": "보문로 경로 옆 골목",
+  "name": {
+   "en": "Jungfrau",
+   "ja": "ユングフラウ",
+   "zh": "Jungfrau"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "아인슈페너",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Einspänner (cream-topped coffee)",
+     "ja": "アインシュペナー",
+     "zh": "维也纳咖啡（奶油咖啡）"
+    },
+    "roman": "ainsyupeneo",
+    "kana": "アインシュペノ",
+    "counter": "개"
+   },
+   {
+    "ko": "호지라떼",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Hojicha latte",
+     "ja": "ほうじ茶ラテ",
+     "zh": "焙茶拿铁"
+    },
+    "roman": "hoji latte",
+    "kana": "ホジ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1343433228",
+  "priceDate": "2026-08",
+  "snsKo": "블로그 리뷰 279건, 카카오맵 평점 4.6(20명), 대흥동 카페 겸 칵테일바 후기",
+  "snsUrl": "https://blog.naver.com/dy-0824/224507688705",
+  "noteKo": "월요일 휴무, 12:00~24:00 (카카오맵). 밤에는 바 분위기",
+  "verified": false
+ },
+ {
+  "id": "galma-shop1",
+  "stationId": "galma",
+  "kind": "food",
+  "nameKo": "바삭공장",
+  "address": "대전 서구 한밭대로656번길 10 향기빌라 1층",
+  "lat": 36.35723,
+  "lng": 127.37161,
+  "routeM": 97,
+  "nearKo": "갈마역 출구 옆 골목(한밭대로656번길)",
+  "name": {
+   "en": "Basak Gongjang",
+   "ja": "パサッ コンジャン",
+   "zh": "Basak Gongjang 炸猪排"
+  },
+  "menus": [
+   {
+    "ko": "히레카츠(안심)",
+    "priceKo": "12,800원",
+    "name": {
+     "en": "Hire katsu (pork tenderloin cutlet)",
+     "ja": "ヒレカツ",
+     "zh": "炸猪里脊排（菲力）"
+    },
+    "roman": "hirekacheu (ansim)",
+    "kana": "ヒレカチュ (アンシム)",
+    "counter": "개"
+   },
+   {
+    "ko": "로스카츠(등심)",
+    "priceKo": "12,800원",
+    "name": {
+     "en": "Rosu katsu (pork loin cutlet)",
+     "ja": "ロースカツ",
+     "zh": "炸猪大排（里脊）"
+    },
+    "roman": "roseukacheu (deungsim)",
+    "kana": "ロスカチュ (トゥンシム)",
+    "counter": "개"
+   },
+   {
+    "ko": "치치카츠(치즈치킨카츠)",
+    "priceKo": "13,800원",
+    "name": {
+     "en": "Chichi katsu (cheese chicken cutlet)",
+     "ja": "チチカツ（チーズチキンカツ）",
+     "zh": "芝士炸鸡排"
+    },
+    "roman": "chichikacheu (chijeu chikin kacheu)",
+    "kana": "チチカチュ (チジュ チキン カチュ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/586113134",
+  "priceDate": "2026-11",
+  "snsKo": "갈마역 돈카츠집, 블로그 후기 77건·카카오 평점 4.2(126명)",
+  "snsUrl": "https://blog.naver.com/lil_taco/224478150315",
+  "noteKo": "매일 10:00~20:00(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "galma-shop2",
+  "stationId": "galma",
+  "kind": "cafe",
+  "nameKo": "멜로",
+  "address": "대전 서구 갈마역로25번길 67 아인하우스 1층 102호",
+  "lat": 36.35371,
+  "lng": 127.37148,
+  "routeM": 100,
+  "nearKo": "경로 남쪽 끝 갈마역로25번길",
+  "name": {
+   "en": "Mello",
+   "ja": "メロ",
+   "zh": "Mello"
+  },
+  "menus": [
+   {
+    "ko": "고양이푸딩",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Cat-shaped pudding",
+     "ja": "猫プリン",
+     "zh": "猫咪布丁"
+    },
+    "roman": "goyangi puding",
+    "kana": "コヤンイ プディン",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "말차라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Matcha latte",
+     "ja": "抹茶ラテ",
+     "zh": "抹茶拿铁"
+    },
+    "roman": "malcha latte",
+    "kana": "マルチャ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/72576261",
+  "priceDate": "2026-12",
+  "snsKo": "갈마동 디저트 감성 카페, 블로그 후기 97건",
+  "snsUrl": "https://blog.naver.com/senzho/224474814740",
+  "noteKo": "화요일 휴무, 12:00~19:00(카카오맵). 경로에서 딱 100m. 아메리카노·말차라떼는 2026-02 정보",
+  "verified": false
+ },
+ {
+  "id": "galma-shop3",
+  "stationId": "galma",
+  "kind": "cafe",
+  "nameKo": "커닝 갈마점",
+  "address": "대전 서구 갈마역로25번길 73 1층",
+  "lat": 36.35393,
+  "lng": 127.37146,
+  "routeM": 95,
+  "nearKo": "경로 남쪽 끝 갈마역로25번길",
+  "name": {
+   "en": "Cunning (Galma)",
+   "ja": "カニング カルマ店",
+   "zh": "Cunning Galma店"
+  },
+  "menus": [
+   {
+    "ko": "흑임자갸토",
+    "priceKo": "7,500원",
+    "name": {
+     "en": "Black sesame gâteau",
+     "ja": "黒ごまガトー",
+     "zh": "黑芝麻蛋糕"
+    },
+    "roman": "heugimja gyato",
+    "kana": "フギムジャ ギャト",
+    "counter": "개"
+   },
+   {
+    "ko": "초코갸또",
+    "priceKo": "7,500원",
+    "name": {
+     "en": "Chocolate gâteau",
+     "ja": "ショコラガトー",
+     "zh": "巧克力蛋糕"
+    },
+    "roman": "choko gyatto",
+    "kana": "チョコ ギャット",
+    "counter": "개"
+   },
+   {
+    "ko": "크렘브륄레 치즈케이크",
+    "priceKo": "7,500원",
+    "name": {
+     "en": "Crème brûlée cheesecake",
+     "ja": "クレームブリュレ チーズケーキ",
+     "zh": "焦糖布丁芝士蛋糕"
+    },
+    "roman": "keuremburyulle chijeu keikeu",
+    "kana": "クレムブリュルレ チジュ ケイク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1968940126",
+  "priceDate": "2026-12",
+  "snsKo": "대전 조각케이크 카페 '커닝'의 갈마점(대흥·은행에도 매장), 블로그 후기 12건",
+  "snsUrl": "https://blog.naver.com/hermes6363/224490729920",
+  "noteKo": "카카오 평점 2.2(51명)로 낮음. 일요일 휴무로 보임(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop4",
+  "stationId": "gapcheon",
+  "kind": "food",
+  "nameKo": "일호황소곱창",
+  "address": "대전 유성구 문화원로 150 1층 110호",
+  "lat": 36.3579,
+  "lng": 127.35218,
+  "routeM": 25,
+  "nearKo": "갑천근린공원 서쪽 문화원로",
+  "name": {
+   "en": "Ilho Hwangso Gopchang",
+   "ja": "イルホ ファンソ コプチャン",
+   "zh": "Ilho Hwangso Gopchang 烤牛肠"
+  },
+  "menus": [
+   {
+    "ko": "황소모듬(200g)",
+    "priceKo": "19,000원",
+    "name": {
+     "en": "Assorted beef offal for grilling (200g)",
+     "ja": "牛ホルモン盛り合わせ（200g）",
+     "zh": "什锦烤牛杂（200g）"
+    },
+    "roman": "hwangso modeum (200g)",
+    "kana": "ファンソ モドゥム (200g)",
+    "counter": "인분"
+   },
+   {
+    "ko": "황소곱창(200g)",
+    "priceKo": "19,000원",
+    "name": {
+     "en": "Grilled beef small intestine (gopchang, 200g)",
+     "ja": "牛コプチャン（小腸焼き・200g）",
+     "zh": "烤牛小肠（200g）"
+    },
+    "roman": "hwangso gopchang (200g)",
+    "kana": "ファンソ コプチャン (200g)",
+    "counter": "인분"
+   },
+   {
+    "ko": "한우내장탕",
+    "priceKo": "11,000원",
+    "name": {
+     "en": "Korean beef offal soup (naejangtang)",
+     "ja": "韓牛ホルモンスープ（ネジャンタン）",
+     "zh": "韩牛内脏汤"
+    },
+    "roman": "hanu naejangtang",
+    "kana": "ハヌ ネジャンタン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/756977095",
+  "priceDate": "2025-09",
+  "snsKo": "봉명동 곱창집, 블로그 후기 751건, 저녁 웨이팅 후기",
+  "snsUrl": "https://blog.naver.com/rhwuddl/224451301850",
+  "noteKo": "일요일은 17:00부터(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop5",
+  "stationId": "gapcheon",
+  "kind": "cafe",
+  "nameKo": "블레스롤 대전유성본점",
+  "address": "대전 유성구 한밭대로492번길 7 1-2층",
+  "lat": 36.35906,
+  "lng": 127.35349,
+  "routeM": 26,
+  "nearKo": "유림공원 가는 길(한밭대로492번길)",
+  "name": {
+   "en": "Bless Roll (Daejeon Yuseong Main Store)",
+   "ja": "Bless Roll 大田儒城本店",
+   "zh": "Bless Roll 大田儒城总店"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노(HOT)",
+    "priceKo": "4,700원",
+    "name": {
+     "en": "Americano (hot)",
+     "ja": "アメリカーノ（ホット）",
+     "zh": "美式咖啡（热）"
+    },
+    "roman": "amerikano (HOT)",
+    "kana": "アメリカノ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "카푸치노(HOT)",
+    "priceKo": "4,800원",
+    "name": {
+     "en": "Cappuccino (hot)",
+     "ja": "カプチーノ（ホット）",
+     "zh": "卡布奇诺（热）"
+    },
+    "roman": "kapuchino (HOT)",
+    "kana": "カプチノ (ハッ)",
+    "counter": "개"
+   },
+   {
+    "ko": "오더쿠크림",
+    "priceKo": "4,900원",
+    "name": {
+     "en": "Oderku cream (house specialty)",
+     "ja": "オドクリーム（店オリジナル）",
+     "zh": "Oderku 奶油（招牌）"
+    },
+    "roman": "odeokukeurim",
+    "kana": "オドククリム",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/26784858",
+  "priceDate": "2026-04",
+  "snsKo": "대형 디저트 카페, 블로그 후기 188건",
+  "snsUrl": "https://blog.naver.com/moa9410/224479644922",
+  "noteKo": "매일 09:00~01:00. 카카오 평점 2.9(23명)로 낮음",
+  "verified": false
+ },
+ {
+  "id": "gapcheon-shop6",
+  "stationId": "gapcheon",
+  "kind": "cafe",
+  "nameKo": "인트라던",
+  "address": "대전 서구 월평로13번길 42 1층 101호",
+  "lat": 36.35688,
+  "lng": 127.35864,
+  "routeM": 34,
+  "nearKo": "갑천역→유림공원 경로 동쪽(월평로13번길)",
+  "name": {
+   "en": "Intradeon",
+   "ja": "イントラドン",
+   "zh": "Intradeon"
+  },
+  "menus": [
+   {
+    "ko": "아던커피",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Adeon coffee (house signature)",
+     "ja": "アドン コーヒー（看板）",
+     "zh": "Adeon 咖啡（招牌）"
+    },
+    "roman": "adeon keopi",
+    "kana": "アドン コピ",
+    "counter": "개"
+   },
+   {
+    "ko": "판나코타",
+    "priceKo": "6,800원",
+    "name": {
+     "en": "Panna cotta",
+     "ja": "パンナコッタ",
+     "zh": "意式奶冻"
+    },
+    "roman": "pannakota",
+    "kana": "パンナコタ",
+    "counter": "개"
+   },
+   {
+    "ko": "고구마 케익",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Sweet potato cake",
+     "ja": "さつまいもケーキ",
+     "zh": "红薯蛋糕"
+    },
+    "roman": "goguma keik",
+    "kana": "コグマ ケイク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://blog.naver.com/dbsgml0941/224507641138",
+  "priceDate": "2026-12",
+  "snsKo": "월평동 디저트 카페, 블로그 후기 117건",
+  "snsUrl": "https://blog.naver.com/byuli55/224508206199",
+  "noteKo": "매일 11:00~21:00, 애견동반(블로그)",
+  "verified": false
+ },
+ {
+  "id": "yuseongspa-shop3",
+  "stationId": "yuseongspa",
+  "kind": "food",
+  "nameKo": "제주똥돼지오겹살",
+  "address": "대전 유성구 온천로 64 1층",
+  "lat": 36.35478,
+  "lng": 127.34484,
+  "routeM": 34,
+  "nearKo": "유성온천역→족욕체험장 가는 온천로",
+  "name": {
+   "en": "Jeju Ttongdwaeji Ogyeopsal",
+   "ja": "チェジュ トンドェジ オギョプサル",
+   "zh": "Jeju Ttongdwaeji 济州黑猪五花肉"
+  },
+  "menus": [
+   {
+    "ko": "제주오겹살(160g)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Jeju pork belly with skin (ogyeopsal, 160g)",
+     "ja": "済州オギョプサル（皮付き豚バラ・160g）",
+     "zh": "济州带皮五花肉（160g）"
+    },
+    "roman": "jeju ogyeopsal (160g)",
+    "kana": "チェジュ オギョプサル (160g)",
+    "counter": "인분"
+   },
+   {
+    "ko": "제주생목살(160g)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Jeju fresh pork collar (moksal, 160g)",
+     "ja": "済州生豚肩ロース（モクサル・160g）",
+     "zh": "济州鲜猪梅花肉（160g）"
+    },
+    "roman": "jeju saengmoksal (160g)",
+    "kana": "チェジュ センモクサル (160g)",
+    "counter": "인분"
+   },
+   {
+    "ko": "제주항정살(160g)",
+    "priceKo": "17,000원",
+    "name": {
+     "en": "Jeju pork jowl (hangjeongsal, 160g)",
+     "ja": "済州豚トロ（ハンジョンサル・160g）",
+     "zh": "济州松板肉（160g）"
+    },
+    "roman": "jeju hangjeongsal (160g)",
+    "kana": "チェジュ ハンジョンサル (160g)",
+    "counter": "인분"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/27530966",
+  "priceDate": "2026-12",
+  "snsKo": "블로그 후기 741건(원고료 지원 글 일부 포함)",
+  "snsUrl": "https://blog.naver.com/oepedr2345/224480991322",
+  "noteKo": "14:30~24:00(카카오맵). 카카오 평점 3.1(31명)",
+  "verified": false
+ },
+ {
+  "id": "yuseongspa-shop4",
+  "stationId": "yuseongspa",
+  "kind": "food",
+  "nameKo": "육향정 정육식당 대전봉명점",
+  "address": "대전 유성구 계룡로105번길 28 1-2층",
+  "lat": 36.35464,
+  "lng": 127.34314,
+  "routeM": 59,
+  "nearKo": "유성온천역 출구 앞 계룡로105번길",
+  "name": {
+   "en": "Yukhyangjeong Butcher Restaurant (Daejeon Bongmyeong)",
+   "ja": "ユッキャンジョン 精肉食堂 大田ポンミョン店",
+   "zh": "Yukhyangjeong 精肉食堂 大田Bongmyeong店"
+  },
+  "menus": [
+   {
+    "ko": "점심특선",
+    "priceKo": "17,000원",
+    "name": {
+     "en": "Lunch special",
+     "ja": "ランチ特選",
+     "zh": "午餐特选"
+    },
+    "roman": "jeomsim teukseon",
+    "kana": "チョムシム トゥクソン",
+    "counter": "개"
+   },
+   {
+    "ko": "1++ 한우 안창살",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "1++ grade Korean beef skirt (anchangsal)",
+     "ja": "1++ 韓牛ハラミ（アンチャンサル）",
+     "zh": "1++ 韩牛横膈膜肉"
+    },
+    "roman": "1++ hanu anchangsal",
+    "kana": "1++ ハヌ アンチャンサル",
+    "counter": "인분"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/2053034200",
+  "priceDate": "2026-12",
+  "snsKo": "봉명동 한우 정육식당, 블로그 후기 503건·카카오 평점 4.5",
+  "snsUrl": "https://blog.naver.com/haejun131/224507607221",
+  "noteKo": "매일 11:30~23:30(카카오맵). '대전봉명점'이라는 지점명이 있으나 체인 규모는 확인하지 못함",
+  "verified": false
+ },
+ {
+  "id": "yuseongspa-shop5",
+  "stationId": "yuseongspa",
+  "kind": "cafe",
+  "nameKo": "카페1983",
+  "address": "대전 유성구 온천로 45 1층 122~123호",
+  "lat": 36.35582,
+  "lng": 127.34302,
+  "routeM": 68,
+  "nearKo": "유성온천역 7번 출구 근처 온천로(푸르지오시티 1층)",
+  "name": {
+   "en": "Cafe 1983",
+   "ja": "Cafe 1983",
+   "zh": "Cafe 1983"
+  },
+  "menus": [
+   {
+    "ko": "클래식아인슈페너",
+    "priceKo": "5,800원",
+    "name": {
+     "en": "Classic Einspänner (cream-topped coffee)",
+     "ja": "クラシック アインシュペナー",
+     "zh": "经典维也纳咖啡"
+    },
+    "roman": "keullaesik ainsyupeneo",
+    "kana": "クルレシク アインシュペノ",
+    "counter": "개"
+   },
+   {
+    "ko": "쑥라떼",
+    "priceKo": "5,800원",
+    "name": {
+     "en": "Mugwort latte",
+     "ja": "ヨモギラテ",
+     "zh": "艾草拿铁"
+    },
+    "roman": "ssuk latte",
+    "kana": "スク ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "83슈페너",
+    "priceKo": "6,300원",
+    "name": {
+     "en": "83 Spänner (house cream-topped coffee)",
+     "ja": "83シュペナー（看板）",
+     "zh": "83 维也纳咖啡（招牌）"
+    },
+    "roman": "83 syupeneo",
+    "kana": "83 シュペノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1627254164",
+  "priceDate": "2026-12",
+  "snsKo": "'유성온천역 카페' 후기, 카카오 평점 4.8·블로그 후기 49건",
+  "snsUrl": "https://blog.naver.com/moon_jelly_/224454609910",
+  "noteKo": "일요일 휴무(카카오맵). 83슈페너는 2025-06 정보",
+  "verified": false
+ },
+ {
+  "id": "guam-shop2",
+  "stationId": "guam",
+  "kind": "food",
+  "nameKo": "시골막국수 유성점",
+  "address": "대전 유성구 유성대로 711 1층",
+  "lat": 36.35723,
+  "lng": 127.33113,
+  "routeM": 25,
+  "nearKo": "구암역 1번 출구 앞 유성대로",
+  "name": {
+   "en": "Sigol Makguksu (Yuseong)",
+   "ja": "シゴル マックッス 儒城店",
+   "zh": "Sigol Makguksu 荞麦冷面 儒城店"
+  },
+  "menus": [
+   {
+    "ko": "물막국수(보통)",
+    "priceKo": "9,500원",
+    "name": {
+     "en": "Cold buckwheat noodles in broth (regular)",
+     "ja": "水マックッス（そば冷麺・普通）",
+     "zh": "汤荞麦冷面（普通）"
+    },
+    "roman": "mul makguksu (botong)",
+    "kana": "ムル マックッス (ポトン)",
+    "counter": "개"
+   },
+   {
+    "ko": "비빔막국수(보통)",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Spicy mixed buckwheat noodles (regular)",
+     "ja": "ビビンマックッス（混ぜそば・普通）",
+     "zh": "拌荞麦冷面（普通）"
+    },
+    "roman": "bibim makguksu (botong)",
+    "kana": "ピビム マックッス (ポトン)",
+    "counter": "개"
+   },
+   {
+    "ko": "메밀왕만두",
+    "priceKo": "7,000원",
+    "name": {
+     "en": "Large buckwheat dumplings",
+     "ja": "そば粉の大きいマンドゥ",
+     "zh": "荞麦大饺子"
+    },
+    "roman": "memil wangmandu",
+    "kana": "メミル ワンマンドゥ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/802204708",
+  "priceDate": "2026-10",
+  "snsKo": "구암동 막국수 단골집 후기, 블로그 후기 66건·카카오 평점 4.2",
+  "snsUrl": "https://blog.naver.com/mc_mingami/224444498274",
+  "noteKo": "월요일 휴무(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "guam-shop3",
+  "stationId": "guam",
+  "kind": "food",
+  "nameKo": "한우리육개장&설렁탕",
+  "address": "대전 유성구 계룡로 16 1층",
+  "lat": 36.35598,
+  "lng": 127.33279,
+  "routeM": 25,
+  "nearKo": "구암역→유성시장 가는 계룡로",
+  "name": {
+   "en": "Hanuri Yukgaejang & Seolleongtang",
+   "ja": "ハヌリ ユッケジャン＆ソルロンタン",
+   "zh": "Hanuri 辣牛肉汤&雪浓汤"
+  },
+  "menus": [
+   {
+    "ko": "한우육개장",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Spicy Korean beef soup (yukgaejang)",
+     "ja": "韓牛ユッケジャン",
+     "zh": "韩牛辣牛肉汤"
+    },
+    "roman": "hanu yukgaejang",
+    "kana": "ハヌ ユッケジャン",
+    "counter": "개"
+   },
+   {
+    "ko": "한우설렁탕",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Korean beef bone soup (seolleongtang)",
+     "ja": "韓牛ソルロンタン",
+     "zh": "韩牛雪浓汤"
+    },
+    "roman": "hanu seolleongtang",
+    "kana": "ハヌ ソルロンタン",
+    "counter": "개"
+   },
+   {
+    "ko": "특설렁탕",
+    "priceKo": "14,000원",
+    "name": {
+     "en": "Special seolleongtang (beef bone soup)",
+     "ja": "特ソルロンタン",
+     "zh": "特级雪浓汤"
+    },
+    "roman": "teuk seolleongtang",
+    "kana": "トゥク ソルロンタン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/743230145",
+  "priceDate": "2026-10",
+  "snsKo": "구암동 설렁탕·육개장 후기, 블로그 후기 54건",
+  "snsUrl": "https://blog.naver.com/randomplacephoto/224472885208",
+  "noteKo": "매일 10:00~21:00(카카오맵). 설렁탕은 2026-03 정보",
+  "verified": false
+ },
+ {
+  "id": "guam-shop4",
+  "stationId": "guam",
+  "kind": "food",
+  "nameKo": "이룸한식뷔페돈까스",
+  "address": "대전 유성구 유성대로 721 1층",
+  "lat": 36.35826,
+  "lng": 127.33206,
+  "routeM": 26,
+  "nearKo": "구암역 북쪽 유성대로(유성복합터미널 쪽)",
+  "name": {
+   "en": "Irum Korean Buffet & Donkatsu",
+   "ja": "イルム 韓食ビュッフェ＆トンカツ",
+   "zh": "Irum 韩式自助·炸猪排"
+  },
+  "menus": [
+   {
+    "ko": "이룸 한식뷔페",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Irum Korean buffet",
+     "ja": "イルム 韓国料理ビュッフェ",
+     "zh": "Irum 韩式自助餐"
+    },
+    "roman": "irum hansik bwipe",
+    "kana": "イルム ハンシク プィペ",
+    "counter": "개"
+   },
+   {
+    "ko": "한식뷔페+돈가스",
+    "priceKo": "11,900원",
+    "name": {
+     "en": "Korean buffet + pork cutlet",
+     "ja": "韓国料理ビュッフェ＋トンカツ",
+     "zh": "韩式自助餐＋炸猪排"
+    },
+    "roman": "hansik bwipe + dongaseu",
+    "kana": "ハンシク プィペ + トンガス",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1658619134",
+  "priceDate": "2026-02",
+  "snsKo": "'유성터미널 근처 가성비 로컬 뷔페' 후기, 블로그 후기 10건",
+  "snsUrl": "https://blog.naver.com/oreomatchahunter/224402041960",
+  "noteKo": "점심만 11:00~15:00, 일요일 휴무(카카오맵). 후기 적음",
+  "verified": false
+ },
+ {
+  "id": "guam-shop5",
+  "stationId": "guam",
+  "kind": "cafe",
+  "nameKo": "오트카페",
+  "address": "대전 유성구 계룡로16번길 6",
+  "lat": 36.35601,
+  "lng": 127.33242,
+  "routeM": 31,
+  "nearKo": "구암역 남쪽 계룡로16번길",
+  "name": {
+   "en": "Oat Cafe",
+   "ja": "Oat Cafe",
+   "zh": "Oat Cafe"
+  },
+  "menus": [
+   {
+    "ko": "오트라떼",
+    "priceKo": "6,000원",
+    "name": {
+     "en": "Oat latte",
+     "ja": "オーツラテ",
+     "zh": "燕麦拿铁"
+    },
+    "roman": "oteu latte",
+    "kana": "オトゥ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "바닐라오트라떼",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Vanilla oat latte",
+     "ja": "バニラオーツラテ",
+     "zh": "香草燕麦拿铁"
+    },
+    "roman": "banilla oteu latte",
+    "kana": "バニルラ オトゥ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,500원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/603636157",
+  "priceDate": "2026-11",
+  "snsKo": "구암역 노트북 카페 후기, 블로그 후기 10건",
+  "snsUrl": "https://blog.naver.com/duoong/224494451361",
+  "noteKo": "매일 12:00~22:00(카카오맵). 후기 적음",
+  "verified": false
+ },
+ {
+  "id": "cemetery-shop2",
+  "stationId": "cemetery",
+  "kind": "food",
+  "nameKo": "천년솥뚜껑매운탕바베큐",
+  "address": "대전 유성구 현충원로455번길 10-9",
+  "lat": 36.35982,
+  "lng": 127.32189,
+  "routeM": 58,
+  "nearKo": "현충원역 출구 옆",
+  "name": {
+   "en": "Cheonnyeon Sotttukkeong Maeuntang BBQ",
+   "ja": "チョンニョン ソットゥッコン メウンタン BBQ",
+   "zh": "Cheonnyeon Sotttukkeong 辣鱼汤·烧烤"
+  },
+  "menus": [
+   {
+    "ko": "메기매운탕(1인)",
+    "priceKo": "13,000원",
+    "name": {
+     "en": "Spicy catfish stew (1 serving)",
+     "ja": "ナマズのメウンタン（辛い鍋・1人前）",
+     "zh": "辣炖鲶鱼汤（1人份）"
+    },
+    "roman": "megi maeuntang (1in)",
+    "kana": "メギ メウンタン (1イン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "민물새우탕(1인)",
+    "priceKo": "13,000원",
+    "name": {
+     "en": "Freshwater shrimp stew (1 serving)",
+     "ja": "川エビ鍋（1人前）",
+     "zh": "淡水虾汤（1人份）"
+    },
+    "roman": "minmul saeutang (1in)",
+    "kana": "ミンムル セウタン (1イン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "바베큐 반판(600g)",
+    "priceKo": "45,000원",
+    "name": {
+     "en": "Barbecue half platter (600g)",
+     "ja": "バーベキュー ハーフ（600g）",
+     "zh": "烧烤半份（600g）"
+    },
+    "roman": "babekyu banpan (600g)",
+    "kana": "パベキュ パンパン (600g)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/2019517057",
+  "priceDate": "2026-02",
+  "snsKo": "메기매운탕·참나무 바베큐 후기, 블로그 후기 31건",
+  "snsUrl": "https://blog.naver.com/boardkat863/224512122771",
+  "noteKo": "월요일 휴무로 보임(카카오맵). 바베큐는 수량 예약(블로그)",
+  "verified": false
+ },
+ {
+  "id": "cemetery-shop3",
+  "stationId": "cemetery",
+  "kind": "cafe",
+  "nameKo": "라이크마인디드",
+  "address": "대전 유성구 현충원로 451-20 상가 1층",
+  "lat": 36.36025,
+  "lng": 127.32119,
+  "routeM": 97,
+  "nearKo": "현충원역 출구 옆 상가",
+  "name": {
+   "en": "Like Minded",
+   "ja": "Like Minded",
+   "zh": "Like Minded"
+  },
+  "menus": [
+   {
+    "ko": "구운채소플레이트",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "Roasted vegetable plate",
+     "ja": "焼き野菜プレート",
+     "zh": "烤蔬菜拼盘"
+    },
+    "roman": "guun chaeso peulleiteu",
+    "kana": "クウン チェソ プルレイトゥ",
+    "counter": "개"
+   },
+   {
+    "ko": "바베큐버섯 베이글 샌드위치",
+    "priceKo": "가격 미확인",
+    "name": {
+     "en": "BBQ mushroom bagel sandwich",
+     "ja": "BBQきのこベーグルサンド",
+     "zh": "烧烤蘑菇贝果三明治"
+    },
+    "roman": "babekyu beoseot beigeul saendeuwichi",
+    "kana": "パベキュ ポソッ ペイグル センドゥウィチ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/283903880",
+  "priceDate": null,
+  "snsKo": "비건 메뉴 카페, 카카오 평점 4.7(7명), 2026-07 카카오 리뷰 있음",
+  "snsUrl": "https://place.map.kakao.com/283903880",
+  "noteKo": "블로그 후기 없음(인기 근거 약함). 일요일 휴무(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "daedong-shop1",
+  "stationId": "daedong",
+  "kind": "food",
+  "nameKo": "나도야막창구이",
+  "address": "대전 동구 계족로140번길 178 1층",
+  "lat": 36.32811,
+  "lng": 127.45398,
+  "routeM": 38,
+  "nearKo": "용운로 쪽 계족로140번길 (경로 동쪽 구간)",
+  "name": {
+   "en": "Nadoya Makchang-gui",
+   "ja": "ナドヤ マクチャン焼き",
+   "zh": "Nadoya Makchang-gui 烤肠"
+  },
+  "menus": [
+   {
+    "ko": "고소한 막창구이(1인분)(2인분이상)",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Savory grilled makchang (intestine) (per serving, min. 2)",
+     "ja": "香ばしいマクチャン焼き（1人前・2人前から）",
+     "zh": "香烤大肠（1人份，2人份起）"
+    },
+    "roman": "gosohan makchang gui (1inbun)(2inbun isang)",
+    "kana": "コソハン マクチャン クイ (1インブン)(2インブン イサン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "매콤한 양념막창(1인분)(2인분이상)",
+    "priceKo": "12,500원",
+    "name": {
+     "en": "Spicy marinated makchang (intestine) (per serving, min. 2)",
+     "ja": "ピリ辛味付けマクチャン（1人前・2人前から）",
+     "zh": "香辣调味大肠（1人份，2人份起）"
+    },
+    "roman": "maekomhan yangnyeom makchang (1inbun)(2inbun isang)",
+    "kana": "メコマン ヤンニョム マクチャン (1インブン)(2インブン イサン)",
+    "counter": "인분"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/11912007",
+  "priceDate": "2026-06",
+  "snsKo": "카카오맵 블로그 후기 119건(최근 2026-11), 카카오 리뷰 28건·평점 4.8(최근 2026-12)",
+  "snsUrl": "https://place.map.kakao.com/11912007",
+  "noteKo": "2009년부터 운영 노포(블로그). 17:30~02:00 영업(카카오맵)",
+  "verified": false
+ },
+ {
+  "id": "daedong-shop2",
+  "stationId": "daedong",
+  "kind": "food",
+  "nameKo": "얼큰이손칼국수",
+  "address": "대전 동구 용운로 97 1층",
+  "lat": 36.32767,
+  "lng": 127.45313,
+  "routeM": 12,
+  "nearKo": "용운로 97, 경로 동쪽 구간 바로 옆",
+  "name": {
+   "en": "Eolkeuni Son-kalguksu",
+   "ja": "オルクニ 手打ちカルグクス",
+   "zh": "Eolkeuni Son-kalguksu 手擀刀切面"
+  },
+  "menus": [
+   {
+    "ko": "얼큰이칼국수",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Spicy knife-cut noodle soup (eolkeuni kalguksu)",
+     "ja": "辛口カルグクス（オルクニ）",
+     "zh": "辣味刀切面"
+    },
+    "roman": "eolkeuni kalguksu",
+    "kana": "オルクニ カルグクス",
+    "counter": "개"
+   },
+   {
+    "ko": "순한맛칼국수",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Mild knife-cut noodle soup",
+     "ja": "マイルドカルグクス（辛くない）",
+     "zh": "不辣刀切面"
+    },
+    "roman": "sunhanmat kalguksu",
+    "kana": "スナンマッ カルグクス",
+    "counter": "개"
+   },
+   {
+    "ko": "오징어두부두루치기 (小)",
+    "priceKo": "30,000원",
+    "name": {
+     "en": "Spicy stir-braised squid & tofu (small)",
+     "ja": "イカと豆腐のトゥルチギ（小）",
+     "zh": "辣炒鱿鱼豆腐（小）"
+    },
+    "roman": "ojingeo dubu duruchigi (so)",
+    "kana": "オジンオ トゥブ トゥルチギ (ソ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/10567247",
+  "priceDate": "2026-09",
+  "snsKo": "카카오맵 블로그 후기 45건(최근 2026-11), 카카오 리뷰 27건·평점 3.9(최근 2026-01)",
+  "snsUrl": "https://place.map.kakao.com/10567247",
+  "noteKo": null,
+  "verified": false
+ },
+ {
+  "id": "daedong-shop3",
+  "stationId": "daedong",
+  "kind": "food",
+  "nameKo": "효순식당",
+  "address": "대전 동구 용운로 16",
+  "lat": 36.32852,
+  "lng": 127.44474,
+  "routeM": 17,
+  "nearKo": "대동오거리~용운로 초입",
+  "name": {
+   "en": "Hyosun Sikdang",
+   "ja": "ヒョスン食堂",
+   "zh": "Hyosun Sikdang"
+  },
+  "menus": [
+   {
+    "ko": "우거지탕",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Dried cabbage leaf soup (ugeojitang)",
+     "ja": "ウゴジタン（干し白菜葉のスープ）",
+     "zh": "干白菜叶汤"
+    },
+    "roman": "ugeojitang",
+    "kana": "ウゴジタン",
+    "counter": "개"
+   },
+   {
+    "ko": "뼈해장국",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Pork bone soup (ppyeo haejangguk)",
+     "ja": "豚骨ヘジャンクク",
+     "zh": "猪骨醒酒汤"
+    },
+    "roman": "ppyeo haejangguk",
+    "kana": "ピョ ヘジャンクク",
+    "counter": "개"
+   },
+   {
+    "ko": "[점심특선]소파불고기+공기밥",
+    "priceKo": "13,000원",
+    "name": {
+     "en": "[Lunch special] Beef & green onion bulgogi + rice",
+     "ja": "［ランチ特選］牛ネギプルコギ＋ご飯",
+     "zh": "【午餐特选】葱香牛肉烤肉＋米饭"
+    },
+    "roman": "jeomsim teukseon sopa bulgogi + gonggibap",
+    "kana": "チョムシム トゥクソン ソパ プルゴギ + コンギバプ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1721441495",
+  "priceDate": "2023-01~2026-06",
+  "snsKo": "카카오맵 블로그 후기 22건(최근 2026-11), 카카오 리뷰 12건·평점 4.5(최근 2025-09)",
+  "snsUrl": "https://place.map.kakao.com/1721441495",
+  "noteKo": "일부 메뉴 가격은 2023~2024 갱신분",
+  "verified": false
+ },
+ {
+  "id": "daedong-shop4",
+  "stationId": "daedong",
+  "kind": "cafe",
+  "nameKo": "카페디귿",
+  "address": "대전 동구 동대전로 79 1층",
+  "lat": 36.32982,
+  "lng": 127.4429,
+  "routeM": 32,
+  "nearKo": "대동역 앞 동대전로 (출발 직후)",
+  "name": {
+   "en": "Cafe Digeut",
+   "ja": "Cafe ディグッ",
+   "zh": "Cafe Digeut"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "2,800원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "코라떼",
+    "priceKo": "5,300원",
+    "name": {
+     "en": "Ko latte (house signature)",
+     "ja": "コラテ（看板）",
+     "zh": "Ko 拿铁（招牌）"
+    },
+    "roman": "ko latte",
+    "kana": "コ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "엑설런트라떼",
+    "priceKo": "5,500원",
+    "name": {
+     "en": "Excellent latte (house signature)",
+     "ja": "エクセレントラテ（看板）",
+     "zh": "Excellent 拿铁（招牌）"
+    },
+    "roman": "ekseolleonteu latte",
+    "kana": "エクソルロントゥ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/576625599",
+  "priceDate": "2026-04",
+  "snsKo": "카카오맵 블로그 후기 28건(최근 2026-12)",
+  "snsUrl": "https://place.map.kakao.com/576625599",
+  "noteKo": "카카오 별점 리뷰 없음, 블로그 후기 28건",
+  "verified": false
+ },
+ {
+  "id": "daedong-shop5",
+  "stationId": "daedong",
+  "kind": "cafe",
+  "nameKo": "호야빙",
+  "address": "대전 동구 용운로 85 1층",
+  "lat": 36.32742,
+  "lng": 127.45188,
+  "routeM": 17,
+  "nearKo": "용운로 85, 경로 동쪽 구간",
+  "name": {
+   "en": "Hoyabing",
+   "ja": "ホヤビン",
+   "zh": "Hoyabing 刨冰"
+  },
+  "menus": [
+   {
+    "ko": "생딸기 눈꽃빙수",
+    "priceKo": "14,000원",
+    "name": {
+     "en": "Fresh strawberry snowflake bingsu (shaved ice)",
+     "ja": "生いちごの雪花かき氷",
+     "zh": "鲜草莓雪花冰"
+    },
+    "roman": "saengttalgi nunkkot bingsu",
+    "kana": "センタルギ ヌンコッ ピンス",
+    "counter": "개"
+   },
+   {
+    "ko": "애플망고 눈꽃빙수",
+    "priceKo": "13,000원",
+    "name": {
+     "en": "Apple mango snowflake bingsu (shaved ice)",
+     "ja": "アップルマンゴー雪花かき氷",
+     "zh": "苹果芒果雪花冰"
+    },
+    "roman": "aepeul manggo nunkkot bingsu",
+    "kana": "エプル マンゴ ヌンコッ ピンス",
+    "counter": "개"
+   },
+   {
+    "ko": "바나나 생과일쥬스",
+    "priceKo": "5,500원",
+    "name": {
+     "en": "Fresh banana juice",
+     "ja": "生バナナジュース",
+     "zh": "鲜香蕉汁"
+    },
+    "roman": "banana saenggwail jyuseu",
+    "kana": "バナナ センクァイル ジュス",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/716047750",
+  "priceDate": "2024-08",
+  "snsKo": "카카오맵 블로그 후기 14건(최근 2026-08), 카카오 리뷰 4건·평점 5.0(최근 2023-11)",
+  "snsUrl": "https://place.map.kakao.com/716047750",
+  "noteKo": "빙수·생과일주스 디저트카페. 메뉴 가격 2024-08~2025-04 갱신분",
+  "verified": false
+ },
+ {
+  "id": "daedong-shop6",
+  "stationId": "daedong",
+  "kind": "cafe",
+  "nameKo": "내가아는카페",
+  "address": "대전 동구 용운로 117 1층",
+  "lat": 36.32811,
+  "lng": 127.45566,
+  "routeM": 26,
+  "nearKo": "용운로 117, 경로 끝 부근",
+  "name": {
+   "en": "Naega Aneun Cafe",
+   "ja": "ネガ アヌン Cafe",
+   "zh": "Naega Aneun Cafe"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,900원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "아인슈페너",
+    "priceKo": "5,700원",
+    "name": {
+     "en": "Einspänner (cream-topped coffee)",
+     "ja": "アインシュペナー",
+     "zh": "维也纳咖啡（奶油咖啡）"
+    },
+    "roman": "ainsyupeneo",
+    "kana": "アインシュペノ",
+    "counter": "개"
+   },
+   {
+    "ko": "치즈케이크",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Cheesecake",
+     "ja": "チーズケーキ",
+     "zh": "芝士蛋糕"
+    },
+    "roman": "chijeu keikeu",
+    "kana": "チジュ ケイク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1414682059",
+  "priceDate": "2023-12~2026-06",
+  "snsKo": "카카오맵 블로그 후기 1건(최근 2026-10)",
+  "snsUrl": "https://place.map.kakao.com/1414682059",
+  "noteKo": "블로그 후기 1건뿐 — 인기 근거 약함(100m 안 대안 없음)",
+  "verified": false
+ },
+ {
+  "id": "daejeon-shop2",
+  "stationId": "daejeon",
+  "kind": "food",
+  "nameKo": "치앙마이방콕",
+  "address": "대전 동구 철갑3길 8 1층",
+  "lat": 36.33415,
+  "lng": 127.43775,
+  "routeM": 39,
+  "nearKo": "소제동 철갑3길 (카페거리 입구)",
+  "name": {
+   "en": "Chiang Mai Bangkok",
+   "ja": "チェンマイ バンコク",
+   "zh": "Chiang Mai Bangkok 清迈曼谷"
+  },
+  "menus": [
+   {
+    "ko": "쉬림프 팟타이",
+    "priceKo": "19,000원",
+    "name": {
+     "en": "Shrimp pad thai",
+     "ja": "えびパッタイ",
+     "zh": "鲜虾泰式炒河粉"
+    },
+    "roman": "swirimpeu pattai",
+    "kana": "シュィリムプ パッタイ",
+    "counter": "개"
+   },
+   {
+    "ko": "푸팟퐁커리",
+    "priceKo": "38,000원",
+    "name": {
+     "en": "Pu pad pong curry (stir-fried crab curry)",
+     "ja": "プーパッポンカリー（蟹カレー炒め）",
+     "zh": "咖喱炒蟹"
+    },
+    "roman": "pupatpong keori",
+    "kana": "プパッポン コリ",
+    "counter": "개"
+   },
+   {
+    "ko": "마사만 포크 커리",
+    "priceKo": "28,000원",
+    "name": {
+     "en": "Massaman pork curry",
+     "ja": "マッサマンポークカレー",
+     "zh": "马沙文咖喱猪肉"
+    },
+    "roman": "masaman pokeu keori",
+    "kana": "マサマン ポク コリ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1073183836",
+  "priceDate": "2025-03~2026-02",
+  "snsKo": "카카오맵 블로그 후기 599건(최근 2026-12), 카카오 리뷰 601건·평점 4.6(최근 2025-09)",
+  "snsUrl": "https://place.map.kakao.com/1073183836",
+  "noteKo": "대나무숲 정원 태국음식점, 웨이팅 잦음",
+  "verified": false
+ },
+ {
+  "id": "daejeon-shop3",
+  "stationId": "daejeon",
+  "kind": "food",
+  "nameKo": "한밭대가",
+  "address": "대전 동구 동광장로 45 1층",
+  "lat": 36.33213,
+  "lng": 127.43763,
+  "routeM": 81,
+  "nearKo": "대전역 동광장 앞 동광장로",
+  "name": {
+   "en": "Hanbat Daega",
+   "ja": "ハンバッ テガ",
+   "zh": "Hanbat Daega"
+  },
+  "menus": [
+   {
+    "ko": "얼큰닭칼국수",
+    "priceKo": "15,000원",
+    "name": {
+     "en": "Spicy chicken knife-cut noodle soup",
+     "ja": "辛口鶏カルグクス",
+     "zh": "辣味鸡肉刀切面"
+    },
+    "roman": "eolkeun dak kalguksu",
+    "kana": "オルクン タッ カルグクス",
+    "counter": "개"
+   },
+   {
+    "ko": "무뼈매운붉닭발",
+    "priceKo": "30,000원",
+    "name": {
+     "en": "Boneless fiery spicy chicken feet",
+     "ja": "骨なし激辛タッパル（鶏足）",
+     "zh": "无骨辣鸡爪"
+    },
+    "roman": "muppyeo maeun bukdakbal",
+    "kana": "ムッピョ メウン プクタッパル",
+    "counter": "개"
+   },
+   {
+    "ko": "녹두삼계탕",
+    "priceKo": "17,000원",
+    "name": {
+     "en": "Mung bean ginseng chicken soup (samgyetang)",
+     "ja": "緑豆サムゲタン",
+     "zh": "绿豆参鸡汤"
+    },
+    "roman": "nokdu samgyetang",
+    "kana": "ノクトゥ サムゲタン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1600552894",
+  "priceDate": "2026-06~2026-10",
+  "snsKo": "카카오맵 블로그 후기 395건(최근 2026-11), 카카오 리뷰 24건·평점 3.8(최근 2023-08)",
+  "snsUrl": "https://place.map.kakao.com/1600552894",
+  "noteKo": null,
+  "verified": false
+ },
+ {
+  "id": "daejeon-shop4",
+  "stationId": "daejeon",
+  "kind": "food",
+  "nameKo": "동북아",
+  "address": "대전 동구 철갑길 45 1층",
+  "lat": 36.3348,
+  "lng": 127.43779,
+  "routeM": 7,
+  "nearKo": "소제동 철갑길 (카페거리 안)",
+  "name": {
+   "en": "Dongbuka",
+   "ja": "トンブガ",
+   "zh": "Dongbuka"
+  },
+  "menus": [
+   {
+    "ko": "동북아 덮밥(품절)",
+    "priceKo": "10,000원",
+    "name": {
+     "en": "Dongbuka house rice bowl (sold out)",
+     "ja": "トンブガ丼（品切れ）",
+     "zh": "Dongbuka 盖饭（售罄）"
+    },
+    "roman": "dongbuga deopbap (pumjeol)",
+    "kana": "トンブガ トッパプ (プムジョル)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/2136688103",
+  "priceDate": "2026-11",
+  "snsKo": "카카오맵 블로그 후기 130건(최근 2026-10), 카카오 리뷰 63건·평점 4.0(최근 2026-09)",
+  "snsUrl": "https://place.map.kakao.com/2136688103",
+  "noteKo": "대만풍 중식. 카카오맵에 가격 있는 메뉴가 1개뿐",
+  "verified": false
+ },
+ {
+  "id": "daejeon-shop5",
+  "stationId": "daejeon",
+  "kind": "cafe",
+  "nameKo": "온감",
+  "address": "대전 동구 철갑길 3 1층",
+  "lat": 36.33525,
+  "lng": 127.43882,
+  "routeM": 14,
+  "nearKo": "소제동 철갑길 3 (카페거리 안)",
+  "name": {
+   "en": "Ongam",
+   "ja": "オンガム",
+   "zh": "Ongam"
+  },
+  "menus": [
+   {
+    "ko": "꿈돌이 쿠키",
+    "priceKo": "3,000원",
+    "name": {
+     "en": "Kkumdori cookie (Daejeon mascot)",
+     "ja": "クムドリ クッキー（大田のマスコット）",
+     "zh": "Kkumdori 饼干（大田吉祥物）"
+    },
+    "roman": "kkumdori kuki",
+    "kana": "クムドリ クキ",
+    "counter": "개"
+   },
+   {
+    "ko": "토마토 그라니따",
+    "priceKo": "6,500원",
+    "name": {
+     "en": "Tomato granita",
+     "ja": "トマトグラニータ",
+     "zh": "番茄冰沙"
+    },
+    "roman": "tomato geuranitta",
+    "kana": "トマト クラニッタ",
+    "counter": "개"
+   },
+   {
+    "ko": "오미자 에이드",
+    "priceKo": "6,800원",
+    "name": {
+     "en": "Omija ade (five-flavor berry soda)",
+     "ja": "オミジャエード（五味子ソーダ）",
+     "zh": "五味子气泡饮"
+    },
+    "roman": "omija eideu",
+    "kana": "オミジャ エイドゥ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1441225932",
+  "priceDate": "2026-03~2026-04",
+  "snsKo": "카카오맵 블로그 후기 128건(최근 2026-07), 카카오 리뷰 20건·평점 4.6(최근 2024-07)",
+  "snsUrl": "https://place.map.kakao.com/1441225932",
+  "noteKo": null,
+  "verified": false
+ },
+ {
+  "id": "daejeon-shop6",
+  "stationId": "daejeon",
+  "kind": "cafe",
+  "nameKo": "킷사코오리",
+  "address": "대전 동구 철갑길 8 1층",
+  "lat": 36.33549,
+  "lng": 127.43863,
+  "routeM": 28,
+  "nearKo": "소제동 철갑길 8 (카페거리 안)",
+  "name": {
+   "en": "Kissa Koori",
+   "ja": "キッサコオリ",
+   "zh": "Kissa Koori"
+  },
+  "menus": [
+   {
+    "ko": "푸딩 빙수",
+    "priceKo": "17,900원",
+    "name": {
+     "en": "Pudding bingsu (shaved ice)",
+     "ja": "プリンかき氷",
+     "zh": "布丁刨冰"
+    },
+    "roman": "puding bingsu",
+    "kana": "プディン ピンス",
+    "counter": "개"
+   },
+   {
+    "ko": "말차 빙수",
+    "priceKo": "16,900원",
+    "name": {
+     "en": "Matcha bingsu (shaved ice)",
+     "ja": "抹茶かき氷",
+     "zh": "抹茶刨冰"
+    },
+    "roman": "malcha bingsu",
+    "kana": "マルチャ ピンス",
+    "counter": "개"
+   },
+   {
+    "ko": "핸드드립",
+    "priceKo": "5,500원",
+    "name": {
+     "en": "Hand-drip coffee",
+     "ja": "ハンドドリップコーヒー",
+     "zh": "手冲咖啡"
+    },
+    "roman": "haendeudeurip",
+    "kana": "ヘンドゥドゥリプ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/123112162",
+  "priceDate": "2025-06~2026-06",
+  "snsKo": "카카오맵 블로그 후기 100건(최근 2026-11)",
+  "snsUrl": "https://place.map.kakao.com/123112162",
+  "noteKo": "일본풍 빙수·푸딩 카페, 이용 1시간 제한 후기(뽈레)",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop4",
+  "stationId": "jungangno",
+  "kind": "food",
+  "nameKo": "공주얼큰이칼국수쭈꾸미",
+  "address": "대전 중구 중교로73번길 33 1층",
+  "lat": 36.32796,
+  "lng": 127.42682,
+  "routeM": 66,
+  "nearKo": "으능정이 문화의거리 인근 중교로73번길",
+  "name": {
+   "en": "Gongju Eolkeuni Kalguksu Jjukkumi",
+   "ja": "公州 オルクニ カルグクス チュックミ",
+   "zh": "Gongju Eolkeuni Kalguksu Jjukkumi"
+  },
+  "menus": [
+   {
+    "ko": "쭈꾸미순한맛 (2인분)",
+    "priceKo": "19,000원",
+    "name": {
+     "en": "Mild stir-fried webfoot octopus (2 servings)",
+     "ja": "マイルドなイイダコ炒め（2人前）",
+     "zh": "不辣小章鱼（2人份）"
+    },
+    "roman": "jjukkumi sunhanmat (2inbun)",
+    "kana": "チュックミ スナンマッ (2インブン)",
+    "counter": "개"
+   },
+   {
+    "ko": "쭈꾸미순한맛 (3인분)",
+    "priceKo": "28,500원",
+    "name": {
+     "en": "Mild stir-fried webfoot octopus (3 servings)",
+     "ja": "マイルドなイイダコ炒め（3人前）",
+     "zh": "不辣小章鱼（3人份）"
+    },
+    "roman": "jjukkumi sunhanmat (3inbun)",
+    "kana": "チュックミ スナンマッ (3インブン)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/8658620",
+  "priceDate": "2026-09",
+  "snsKo": "카카오맵 블로그 후기 578건(최근 2026-12), 카카오 리뷰 113건·평점 3.2(최근 2026-01)",
+  "snsUrl": "https://place.map.kakao.com/8658620",
+  "noteKo": "철판쭈꾸미+칼국수. 카카오 별점 3.2",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop5",
+  "stationId": "jungangno",
+  "kind": "food",
+  "nameKo": "아저씨돈까스",
+  "address": "대전 중구 중앙로164번길 22-7 1층",
+  "lat": 36.32817,
+  "lng": 127.42795,
+  "routeM": 35,
+  "nearKo": "은행동 중앙로164번길 (으능정이 거리 옆)",
+  "name": {
+   "en": "Ajeossi Donkatsu",
+   "ja": "アジョシ トンカツ",
+   "zh": "Ajeossi Donkatsu 炸猪排"
+  },
+  "menus": [
+   {
+    "ko": "왕돈까스",
+    "priceKo": "9,500원",
+    "name": {
+     "en": "Giant pork cutlet (wang donkatsu)",
+     "ja": "特大トンカツ（ワントンカス）",
+     "zh": "超大炸猪排"
+    },
+    "roman": "wang donkkaseu",
+    "kana": "ワン トンカス",
+    "counter": "개"
+   },
+   {
+    "ko": "치즈돈까스",
+    "priceKo": "9,500원",
+    "name": {
+     "en": "Cheese pork cutlet",
+     "ja": "チーズトンカツ",
+     "zh": "芝士炸猪排"
+    },
+    "roman": "chijeu donkkaseu",
+    "kana": "チジュ トンカス",
+    "counter": "개"
+   },
+   {
+    "ko": "아저씨정식",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "Ajeossi set meal (house set)",
+     "ja": "アジョシ定食（店のセット）",
+     "zh": "大叔套餐（招牌）"
+    },
+    "roman": "ajeossi jeongsik",
+    "kana": "アジョシ チョンシク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/10594540",
+  "priceDate": "2026-09",
+  "snsKo": "카카오맵 블로그 후기 370건(최근 2026-12), 카카오 리뷰 118건·평점 3.3(최근 2026-12)",
+  "snsUrl": "https://place.map.kakao.com/10594540",
+  "noteKo": "경양식 돈까스 노포 분위기",
+  "verified": false
+ },
+ {
+  "id": "jungangno-shop6",
+  "stationId": "jungangno",
+  "kind": "cafe",
+  "nameKo": "한밭카페",
+  "address": "대전 중구 중앙로 137 3층",
+  "lat": 36.32852,
+  "lng": 127.42484,
+  "routeM": 90,
+  "nearKo": "중앙로 137 3층 (중앙로역 서쪽 출발 지점 부근)",
+  "name": {
+   "en": "Hanbat Cafe",
+   "ja": "ハンバッ Cafe",
+   "zh": "Hanbat Cafe"
+  },
+  "menus": [
+   {
+    "ko": "당일레터링케이크",
+    "priceKo": "14,000원",
+    "name": {
+     "en": "Same-day lettering cake",
+     "ja": "当日文字入れケーキ",
+     "zh": "当日定制写字蛋糕"
+    },
+    "roman": "dangil reteoring keikeu",
+    "kana": "タンイル レトリン ケイク",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/587264924",
+  "priceDate": "2024-10",
+  "snsKo": "카카오맵 블로그 후기 391건(최근 2026-12), 카카오 리뷰 84건·평점 4.7(최근 2026-09)",
+  "snsUrl": "https://place.map.kakao.com/587264924",
+  "noteKo": "카카오맵 가격 메뉴는 레터링케이크 1개(2024-10 갱신)",
+  "verified": false
+ },
+ {
+  "id": "worldcup-shop2",
+  "stationId": "worldcup",
+  "kind": "food",
+  "nameKo": "동신수산",
+  "address": "대전 유성구 노은동로75번길 12 1층",
+  "lat": 36.36743,
+  "lng": 127.32291,
+  "routeM": 90,
+  "nearKo": "노은동로75번길 (노은농수산물시장 쪽 경로 옆)",
+  "name": {
+   "en": "Dongsin Susan",
+   "ja": "トンシン水産",
+   "zh": "Dongsin Susan 水产"
+  },
+  "menus": [
+   {
+    "ko": "꽃게 왕새우 무한리필(일반)",
+    "priceKo": "41,000원",
+    "name": {
+     "en": "All-you-can-eat blue crab & king prawns (regular)",
+     "ja": "ワタリガニ・大エビ食べ放題（一般）",
+     "zh": "花蟹大虾无限续（普通）"
+    },
+    "roman": "kkotge wangsaeu muhan ripil (ilban)",
+    "kana": "コッケ ワンセウ ムハン リピル (イルバン)",
+    "counter": "개"
+   },
+   {
+    "ko": "모듬회B(1인)",
+    "priceKo": "52,000원",
+    "name": {
+     "en": "Assorted raw fish B (1 person)",
+     "ja": "刺身盛り合わせB（1人前）",
+     "zh": "什锦生鱼片B（1人份）"
+    },
+    "roman": "modeumhoe B (1in)",
+    "kana": "モドゥムフェ B (1イン)",
+    "counter": "인분"
+   },
+   {
+    "ko": "전복해신탕",
+    "priceKo": "150,000원",
+    "name": {
+     "en": "Abalone seafood hot pot (haesintang)",
+     "ja": "アワビのヘシンタン（海鮮鍋）",
+     "zh": "鲍鱼海神汤"
+    },
+    "roman": "jeonbok haesintang",
+    "kana": "チョンボク ヘシンタン",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/7839198",
+  "priceDate": "2026-11",
+  "snsKo": "카카오맵 블로그 후기 253건(최근 2026-12), 카카오 리뷰 76건·평점 4.2(최근 2026-05)",
+  "snsUrl": "https://place.map.kakao.com/7839198",
+  "noteKo": "꽃게·왕새우 무한리필",
+  "verified": false
+ },
+ {
+  "id": "worldcup-shop3",
+  "stationId": "worldcup",
+  "kind": "food",
+  "nameKo": "이화원",
+  "address": "대전 유성구 월드컵대로 32 대전월드컵경기장 2층",
+  "lat": 36.3661,
+  "lng": 127.32648,
+  "routeM": 28,
+  "nearKo": "대전월드컵경기장 2층 (경기장 둘레 경로)",
+  "name": {
+   "en": "Ihwawon",
+   "ja": "イファウォン",
+   "zh": "Ihwawon 中餐"
+  },
+  "menus": [
+   {
+    "ko": "자장면",
+    "priceKo": "9,000원",
+    "name": {
+     "en": "Jajangmyeon (black bean noodles)",
+     "ja": "ジャージャー麺（チャジャンミョン）",
+     "zh": "炸酱面"
+    },
+    "roman": "jajangmyeon",
+    "kana": "チャジャンミョン",
+    "counter": "개"
+   },
+   {
+    "ko": "해물짬뽕",
+    "priceKo": "12,000원",
+    "name": {
+     "en": "Seafood jjamppong (spicy noodle soup)",
+     "ja": "海鮮チャンポン",
+     "zh": "海鲜炒码面"
+    },
+    "roman": "haemul jjamppong",
+    "kana": "ヘムル チャムポン",
+    "counter": "개"
+   },
+   {
+    "ko": "탕수육 (대)",
+    "priceKo": "48,000원",
+    "name": {
+     "en": "Sweet and sour pork (large)",
+     "ja": "酢豚（タンスユク・大）",
+     "zh": "糖醋肉（大）"
+    },
+    "roman": "tangsuyuk (dae)",
+    "kana": "タンスユク (テ)",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/11275576",
+  "priceDate": "2026-07",
+  "snsKo": "카카오맵 블로그 후기 104건(최근 2026-12), 카카오 리뷰 28건·평점 3.2(최근 2026-09)",
+  "snsUrl": "https://place.map.kakao.com/11275576",
+  "noteKo": null,
+  "verified": false
+ },
+ {
+  "id": "worldcup-shop4",
+  "stationId": "worldcup",
+  "kind": "cafe",
+  "nameKo": "스모어사이트 노은점",
+  "address": "대전 유성구 노은서로76번길 77 1층 노은",
+  "lat": 36.36747,
+  "lng": 127.31721,
+  "routeM": 96,
+  "nearKo": "노은서로76번길 77 (경로 서쪽 끝, 월드컵경기장역 부근)",
+  "name": {
+   "en": "Smoresite (Noeun)",
+   "ja": "Smoresite ノウン店",
+   "zh": "Smoresite Noeun店"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "4,200원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   },
+   {
+    "ko": "더치바닐라라떼",
+    "priceKo": "5,800원",
+    "name": {
+     "en": "Dutch (cold drip) vanilla latte",
+     "ja": "ダッチバニララテ（水出し）",
+     "zh": "冰滴香草拿铁"
+    },
+    "roman": "deochi banilla latte",
+    "kana": "トチ バニルラ ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "카페라떼",
+    "priceKo": "4,800원",
+    "name": {
+     "en": "Café latte",
+     "ja": "カフェラテ",
+     "zh": "拿铁"
+    },
+    "roman": "kape latte",
+    "kana": "カペ ラテ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1106380782",
+  "priceDate": "2026-11",
+  "snsKo": "카카오맵 블로그 후기 17건(최근 2026-12), 카카오 리뷰 5건·평점 3.2(최근 2026-07)",
+  "snsUrl": "https://place.map.kakao.com/1106380782",
+  "noteKo": "대전 지역 브랜드(학하점·노은점 2곳). 경로까지 96m로 경계선",
+  "verified": false
+ },
+ {
+  "id": "worldcup-shop5",
+  "stationId": "worldcup",
+  "kind": "cafe",
+  "nameKo": "인스트로우커피",
+  "address": "대전 유성구 노은동로75번길 89 1층 106, 107호",
+  "lat": 36.36746,
+  "lng": 127.31862,
+  "routeM": 93,
+  "nearKo": "노은동로75번길 89 (경로 서쪽 구간)",
+  "name": {
+   "en": "Instraw Coffee",
+   "ja": "Instraw Coffee",
+   "zh": "Instraw Coffee"
+  },
+  "menus": [
+   {
+    "ko": "아메리카노",
+    "priceKo": "3,000원",
+    "name": {
+     "en": "Americano",
+     "ja": "アメリカーノ",
+     "zh": "美式咖啡"
+    },
+    "roman": "amerikano",
+    "kana": "アメリカノ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1884388098",
+  "priceDate": "2022-12",
+  "snsKo": "카카오맵 블로그 후기 2건(최근 2024-08), 카카오 리뷰 7건·평점 4.9(최근 2026-02)",
+  "snsUrl": "https://place.map.kakao.com/1884388098",
+  "noteKo": "블로그 후기 2건뿐·가격 2022-12 갱신 — 인기 근거 약함",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop5",
+  "stationId": "noeun",
+  "kind": "food",
+  "nameKo": "노은동원조진미오겹살",
+  "address": "대전 유성구 은구비남로33번길 47-22 동심연구소 1층 102~104호",
+  "lat": 36.37483,
+  "lng": 127.3189,
+  "routeM": 81,
+  "nearKo": "은구비남로33번길 (노은역 남쪽 먹자골목)",
+  "name": {
+   "en": "Noeun-dong Wonjo Jinmi Ogyeopsal",
+   "ja": "ノウンドン 元祖チンミ オギョプサル",
+   "zh": "Noeun-dong Wonjo Jinmi 五花肉"
+  },
+  "menus": [
+   {
+    "ko": "제일진미 오겹살(170g)",
+    "priceKo": "16,000원",
+    "name": {
+     "en": "House special pork belly with skin (ogyeopsal, 170g)",
+     "ja": "看板オギョプサル（皮付き豚バラ・170g）",
+     "zh": "招牌带皮五花肉（170g）"
+    },
+    "roman": "jeiljinmi ogyeopsal (170g)",
+    "kana": "チェイルジンミ オギョプサル (170g)",
+    "counter": "인분"
+   },
+   {
+    "ko": "숄더랙 (어깨살) (360g) 1",
+    "priceKo": "36,000원",
+    "name": {
+     "en": "Pork shoulder rack (360g)",
+     "ja": "ショルダーラック（肩肉・360g）",
+     "zh": "猪肩排（360g）"
+    },
+    "roman": "syoldeoraek (eokkaesal) (360g) 1",
+    "kana": "ショルドレク (オッケサル) (360g) 1",
+    "counter": "개"
+   },
+   {
+    "ko": "제주 해물 된장찌개",
+    "priceKo": "8,000원",
+    "name": {
+     "en": "Jeju seafood soybean paste stew (doenjang jjigae)",
+     "ja": "済州海鮮テンジャンチゲ",
+     "zh": "济州海鲜大酱汤"
+    },
+    "roman": "jeju haemul doenjang jjigae",
+    "kana": "チェジュ ヘムル テンジャン チゲ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1118441933",
+  "priceDate": "2025-04~2026-03",
+  "snsKo": "카카오맵 블로그 후기 114건(최근 2026-12), 카카오 리뷰 29건·평점 4.4(최근 2026-07)",
+  "snsUrl": "https://place.map.kakao.com/1118441933",
+  "noteKo": "직원이 구워주는 오겹살",
+  "verified": false
+ },
+ {
+  "id": "noeun-shop6",
+  "stationId": "noeun",
+  "kind": "cafe",
+  "nameKo": "시나피 브런치 로스터리",
+  "address": "대전 유성구 은구비서로24번길 45 1층",
+  "lat": 36.3746,
+  "lng": 127.32167,
+  "routeM": 27,
+  "nearKo": "은구비서로24번길 45 (은구비공원 쪽 경로 옆)",
+  "name": {
+   "en": "Sinapi Brunch Roastery",
+   "ja": "シナピ Brunch Roastery",
+   "zh": "Sinapi Brunch Roastery"
+  },
+  "menus": [
+   {
+    "ko": "시그니처 크림 라떼",
+    "priceKo": "8,500원",
+    "name": {
+     "en": "Signature cream latte",
+     "ja": "シグネチャークリームラテ",
+     "zh": "招牌奶油拿铁"
+    },
+    "roman": "sigeunicheo keurim latte",
+    "kana": "シグニチョ クリム ラテ",
+    "counter": "개"
+   },
+   {
+    "ko": "잠봉뵈르 샌드위치",
+    "priceKo": "9,500원",
+    "name": {
+     "en": "Jambon-beurre sandwich (ham & butter)",
+     "ja": "ジャンボンブールサンド（ハム＆バター）",
+     "zh": "火腿黄油三明治"
+    },
+    "roman": "jambong boereu saendeuwichi",
+    "kana": "チャムボン ブェル センドゥウィチ",
+    "counter": "개"
+   },
+   {
+    "ko": "시나피 시그니처 브런치",
+    "priceKo": "19,900원",
+    "name": {
+     "en": "Sinapi signature brunch",
+     "ja": "シナピ シグネチャーブランチ",
+     "zh": "Sinapi 招牌早午餐"
+    },
+    "roman": "sinapi sigeunicheo beureonchi",
+    "kana": "シナピ シグニチョ ブロンチ",
+    "counter": "개"
+   }
+  ],
+  "priceSource": "https://place.map.kakao.com/1252453159",
+  "priceDate": "2025-02~2026-12",
+  "snsKo": "카카오맵 블로그 후기 229건(최근 2026-12), 카카오 리뷰 24건·평점 3.8(최근 2025-05)",
+  "snsUrl": "https://place.map.kakao.com/1252453159",
+  "noteKo": "브런치 카페 겸 로스터리",
+  "verified": false
+ }
+]

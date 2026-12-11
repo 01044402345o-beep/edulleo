@@ -1,0 +1,111 @@
+/* V1 노선도 (chat-v2, task CV1.1): 세로 1줄, 역 줄 = 버튼(44px 이상) */
+.line1 {
+  display: grid;
+  gap: 8px;
+}
+.line1-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+.line1-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 52dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xl);
+  position: relative;
+}
+.line1-item {
+  position: relative;
+  display: grid;
+}
+/* 노선 세로선 */
+.line1-item::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: #8fbf9f;
+}
+.line1-item:first-child::before {
+  top: 24px;
+}
+.line1-item:last-child::before {
+  bottom: calc(100% - 24px);
+}
+.line1-st {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  width: 100%;
+  padding: 6px 12px 6px 16px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.line1-st:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: var(--r-md);
+}
+.line1-dot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid #17703d;
+  z-index: 1;
+}
+.line1-st--ride .line1-dot {
+  border-color: #c2410c;
+}
+.line1-st--none .line1-dot {
+  width: 16px;
+  height: 16px;
+  margin: 0 3px;
+  border: 3px solid #9aa3b2;
+}
+.line1-text {
+  display: grid;
+  min-width: 0;
+}
+.line1-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.line1-st--none .line1-name {
+  color: var(--mute);
+  font-weight: 600;
+}
+.line1-sub {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.3;
+}
+.line1-ride {
+  color: #b23a0a;
+  font-weight: 600;
+}
+.line1-gap {
+  position: relative;
+  padding: 0 0 2px 48px;
+  font-size: 13px;
+  color: var(--mute);
+  font-family: var(--num);
+}

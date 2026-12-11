@@ -1,0 +1,1080 @@
+{
+ "panam": {
+  "stationKo": "판암역",
+  "title": "세천 호숫가와 식장산 숲",
+  "theme": "숲·저수지",
+  "intro": "1호선 판암역에서 버스를 타고 식장산 아래 세천공원으로 가요. 저수지를 따라 숲을 천천히 걷고, 힘이 남으면 식장산 해돋이 전망대까지 올라가 볼 수 있어요.",
+  "stops": [
+   {
+    "name": "판암역",
+    "desc": "역 앞 버스 정류장에서 세천공원 방면 버스를 타요. 노선과 시간은 탑승 전에 대전 버스 정보로 확인해 주세요.",
+    "facts": []
+   },
+   {
+    "name": "세천공원",
+    "desc": "식장산 자락 울창한 숲속에 있는 공원이에요. 공원 안 세천저수지는 대청댐이 생기기 전 대전의 주요 상수원이었고, 봄에는 벚꽃과 진달래가 예뻐요.",
+    "facts": [
+     {
+      "text": "1986년 식장산 아래 세천 소류지 일대를 도시공원으로 조성",
+      "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=96b74a88-84a1-47b5-b8bc-4ab9d7845650"
+     },
+     {
+      "text": "토박이 식물 800여 종을 포함해 약 6천여 종의 식물이 자람",
+      "src": "https://www.donggu.go.kr/dg/tour/129/22/sights"
+     }
+    ]
+   },
+   {
+    "name": "식장산",
+    "desc": "대전에서 가장 크고 넓은 산으로, 정상 부근에서 일출·일몰과 시내 야경을 볼 수 있어요. 고산사, 개심사 같은 절도 산자락에 있어요.",
+    "facts": [
+     {
+      "text": "대전관광 '식장산 숲길': 세천공원 출발, 해돋이 전망대 반환, 왕복 약 8.0km·약 3시간",
+      "src": "https://daejeontour.co.kr/work_djt/41"
+     },
+     {
+      "text": "동구 안내 제1코스(세천공원주차장~독수리봉~전망대 순환) 약 9.2km·약 3시간 58분",
+      "src": "https://www.donggu.go.kr/dg/tour/129/22/sights"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "식장산 제1코스에는 밧줄을 잡고 오르는 구간이 있어요. 등산화를 신고 가세요.",
+    "src": "https://www.donggu.go.kr/dg/tour/129/22/sights"
+   },
+   {
+    "text": "식장산 등산은 선택이에요. 숲길 왕복만 3시간쯤 걸리니 해가 지기 전에 내려올 수 있게 출발하세요.",
+    "src": "https://daejeontour.co.kr/work_djt/41"
+   }
+  ],
+  "recommended": {
+   "text": "식장산 숲길(세천공원~해돋이 전망대 왕복) 약 8.0km, 약 3시간",
+   "src": "https://daejeontour.co.kr/work_djt/41"
+  },
+  "sources": [
+   "https://www.donggu.go.kr/dg/tour/129/22/sights",
+   "https://daejeontour.co.kr/work_djt/41",
+   "https://daejeontour.co.kr/sights_djt/107?sca=%EC%83%9D%ED%83%9C%ED%99%98%EA%B2%BD%EB%AA%85%EC%86%8C&page=1",
+   "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=96b74a88-84a1-47b5-b8bc-4ab9d7845650"
+  ],
+  "checked": "2026-12-11"
+ },
+ "daedong": {
+  "stationKo": "대동역",
+  "title": "풍차 언덕에서 보는 노을",
+  "theme": "일몰·언덕 마을",
+  "intro": "대동역에서 언덕길을 올라 풍차가 서 있는 대동하늘공원까지 걸어가요. 벽화가 그려진 골목을 지나 꼭대기에 서면 대전 원도심이 한눈에 보이고, 해 질 녘 풍경이 특히 좋아요.",
+  "stops": [
+   {
+    "name": "대동역",
+    "desc": "8번 출구로 나가서 언덕 쪽으로 걸어요. 공원까지 걸어서 약 20분이에요.",
+    "facts": [
+     {
+      "text": "대동역 8번 출구에서 대동하늘공원까지 도보 약 20분",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     }
+    ]
+   },
+   {
+    "name": "대동하늘공원",
+    "desc": "주민이 사는 언덕 마을 꼭대기에 만든 쉼터예요. 2008년 도시재생 사업으로 벽화와 조형물이 생겼고, 풍차 모양 전망대에서 도심 풍경과 야경을 볼 수 있어요.",
+    "facts": [
+     {
+      "text": "입장료 무료",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     },
+     {
+      "text": "2009년 12월 '대동마을쉼터사업'으로 조성",
+      "src": "https://www.donggu.go.kr/dg/tour/82/5/sights"
+     },
+     {
+      "text": "주소 동구 동대전로110번길 182, 문의 042-251-4756",
+      "src": "https://daejeontour.co.kr/sights_djt/65?sca=%EB%8C%80%ED%91%9C%EB%AA%85%EC%86%8C"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "오르막이 길어요. 올라갈 때나 내려올 때 한 번은 택시나 마을 중턱까지 가는 버스를 타는 것도 방법이에요. 대전역에서 택시로 약 7,000원이에요.",
+    "src": "https://daejeontour.co.kr/subway_djt/12"
+   },
+   {
+    "text": "40가구 남짓이 사는 오래된 주택가예요. 골목에서는 조용히 다녀 주세요.",
+    "src": "https://www.donggu.go.kr/dg/tour/82/5/sights"
+   },
+   {
+    "text": "버스는 102, 103, 311, 512, 603, 605, 608, 611, 619번이 공원 쪽으로 가요.",
+    "src": "https://www.donggu.go.kr/dg/tour/82/5/sights"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/65?sca=%EB%8C%80%ED%91%9C%EB%AA%85%EC%86%8C",
+   "https://daejeontour.co.kr/month_djt/1",
+   "https://www.donggu.go.kr/dg/tour/82/5/sights"
+  ],
+  "checked": "2026-12-11"
+ },
+ "daejeon": {
+  "stationKo": "대전역",
+  "title": "철도 마을 소제동 산책",
+  "theme": "철도 도시·옛 관사촌",
+  "intro": "기차역 뒤편 동광장으로 나가면 철도 직원들이 살던 옛 관사 마을 소제동이 나와요. 오래된 집을 고친 카페와 가게를 구경하며 한 바퀴 돌고 다시 역으로 돌아와요.",
+  "stops": [
+   {
+    "name": "대전역",
+    "desc": "지하철에서 나와 기차역 건물을 지나 동광장 방향으로 나가요. 대전역 3층에는 여행 안내를 받을 수 있는 '꿈돌이와 대전여행'이 있어요.",
+    "facts": [
+     {
+      "text": "대전역 3층 로비 '꿈돌이와 대전여행'에서 여행 안내와 무료 리플렛 제공",
+      "src": "https://daejeontour.co.kr/subway_djt/5"
+     }
+    ]
+   },
+   {
+    "name": "대전역 동광장",
+    "desc": "대전역 뒤쪽 광장이에요. 여기서 소제동 쪽으로 가는 길에 대전의 전통문화를 소개하는 작은 전시관 대전전통나래관이 있어요.",
+    "facts": [
+     {
+      "text": "대전전통나래관: 10:00~17:00, 매주 월요일 휴관, 관람 무료",
+      "src": "https://daejeontour.co.kr/subway_djt/6"
+     }
+    ]
+   },
+   {
+    "name": "소제동",
+    "desc": "1920년대에 생긴 철도 관사촌으로, 지금도 동관사 40여 채가 남아 있어요. 2017년부터 빈 관사를 카페와 식당으로 고치면서 '소제동 카페거리'로 알려졌어요.",
+    "facts": [
+     {
+      "text": "1920년대 형성된 철도 관사촌, 동관사 약 40여 채 남음",
+      "src": "https://daejeontour.co.kr/subway_djt/5"
+     },
+     {
+      "text": "문의 동구청 관광문화체육과 042-251-6676",
+      "src": "https://www.donggu.go.kr/dg/tour/103/14/sights"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "가게마다 영업시간이 달라요. 가고 싶은 곳은 미리 확인하세요.",
+    "src": "https://daejeontour.co.kr/subway_djt/5"
+   },
+   {
+    "text": "관사 건물 사이로 대동천이 흘러요. 하천을 따라 걸으면 옛 동네 분위기를 느낄 수 있어요.",
+    "src": "https://daejeontour.co.kr/subway_djt/5"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/5",
+   "https://daejeontour.co.kr/subway_djt/6",
+   "https://www.donggu.go.kr/dg/tour/103/14/sights"
+  ],
+  "checked": "2026-12-11"
+ },
+ "jungangno": {
+  "stationKo": "중앙로역",
+  "title": "으능정이에서 중앙시장까지",
+  "theme": "원도심·전통시장",
+  "intro": "대전 원도심 한가운데를 걸어요. 젊은 사람들이 모이는 으능정이 거리에서 대전천 목척교를 건너 큰 전통시장인 중앙시장을 구경하고 대전역에서 마무리해요.",
+  "stops": [
+   {
+    "name": "중앙로역",
+    "desc": "2번 출구로 나가요. 성심당 본점과 대전창작센터 방향이에요.",
+    "facts": [
+     {
+      "text": "2번 출구는 성심당 본점, 대전시립미술관 대전창작센터 방면",
+      "src": "https://daejeontour.co.kr/subway_djt/3"
+     }
+    ]
+   },
+   {
+    "name": "으능정이 거리",
+    "desc": "은행동에 있는 대전 원도심의 대표 거리예요. 거리 위에 긴 LED 지붕 '스카이로드'가 있어서 밤에는 영상쇼가 펼쳐져요.",
+    "facts": [
+     {
+      "text": "스카이로드 2013년 개장",
+      "src": "https://daejeontour.co.kr/sights_djt/73?page=4"
+     },
+     {
+      "text": "스카이로드 길이 214m",
+      "src": "https://daejeontour.co.kr/subway_djt/4"
+     }
+    ]
+   },
+   {
+    "name": "목척교",
+    "desc": "대전천 위에서 동구 중앙동과 중구 은행동을 잇는 다리예요. 독특한 모양 덕분에 저녁 조명이 켜지면 야경 명소가 돼요.",
+    "facts": [
+     {
+      "text": "1932년 콘크리트 다리로 바뀜",
+      "src": "https://daejeontour.co.kr/subway_djt/3"
+     },
+     {
+      "text": "남쪽 인도교 은행교에서 목척교를 바라보는 자리가 사진 명당",
+      "src": "https://daejeontour.co.kr/month_djt/1"
+     }
+    ]
+   },
+   {
+    "name": "중앙시장",
+    "desc": "대전역 앞에 생긴 장터에서 시작한, 100년 가까운 역사의 큰 전통시장이에요. 먹자골목, 순대 좌판 골목, 그릇 골목처럼 품목별 골목이 있어요.",
+    "facts": [
+     {
+      "text": "점포 2,500여 개, 17개 단위 시장",
+      "src": "https://daejeontour.co.kr/find_djt/1"
+     },
+     {
+      "text": "주소 동구 대전로 783, 문의 042-226-0319",
+      "src": "https://daejeontour.co.kr/find_djt/1"
+     }
+    ]
+   },
+   {
+    "name": "대전역",
+    "desc": "중앙시장에서 걸어서 5~10분이면 대전역이에요. 지하철 대전역에서 코스를 마쳐요.",
+    "facts": [
+     {
+      "text": "중앙시장은 대전역에서 도보 5~10분",
+      "src": "https://daejeontour.co.kr/find_djt/1"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "중앙시장은 가게마다 영업시간이 달라요. 꼭 가고 싶은 가게는 미리 확인하세요.",
+    "src": "https://daejeontour.co.kr/find_djt/1"
+   },
+   {
+    "text": "중앙로 지하상가가 대전역까지 이어져 있어서 덥거나 비 오는 날에는 지하로 걸어도 돼요.",
+    "src": "https://daejeontour.co.kr/subway_djt/4"
+   },
+   {
+    "text": "스카이로드 영상쇼는 밤에 열려요. 해 진 뒤에 지나가면 더 좋아요.",
+    "src": "https://daejeontour.co.kr/subway_djt/4"
+   }
+  ],
+  "recommended": {
+   "text": "비슷한 공식 도보길 '원도심 어울림길'(중구청~으능정이~은행교~중앙시장~대전역) 2.0km, 약 1시간",
+   "src": "https://daejeontour.co.kr/work_djt/37"
+  },
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/3",
+   "https://daejeontour.co.kr/subway_djt/4",
+   "https://daejeontour.co.kr/sights_djt/73?page=4",
+   "https://daejeontour.co.kr/month_djt/1",
+   "https://daejeontour.co.kr/find_djt/1",
+   "https://daejeontour.co.kr/work_djt/37"
+  ],
+  "checked": "2026-12-11"
+ },
+ "junggu": {
+  "stationKo": "중구청역",
+  "title": "옛 도청과 관사촌 산책",
+  "theme": "근대 건축",
+  "intro": "1930년대에 지은 옛 충남도청 건물에서 대전의 근현대사를 보고, 도지사와 공무원이 살던 관사 마을 테미오래로 걸어가요. 마지막에는 갤러리와 성당이 있는 대흥동 골목을 지나 역으로 돌아와요.",
+  "stops": [
+   {
+    "name": "중구청역",
+    "desc": "4번 출구로 나가면 대전근현대사전시관 쪽으로 이어져요.",
+    "facts": [
+     {
+      "text": "4번 출구는 대전근현대사전시관·선리단길 방면",
+      "src": "https://daejeontour.co.kr/subway_djt/7"
+     }
+    ]
+   },
+   {
+    "name": "대전근현대사전시관(옛 충남도청)",
+    "desc": "1932년에 지은 옛 충남도청 본관 1층에 있는 전시관이에요. 대전시립박물관이 운영하고, 건물 자체가 근대문화유산이에요.",
+    "facts": [
+     {
+      "text": "10:00~19:00(3~10월), 그 외 기간 18:00까지",
+      "src": "https://daejeontour.co.kr/subway_djt/3"
+     },
+     {
+      "text": "매주 월요일, 1월 1일, 설날·추석 당일 휴관, 관람 무료",
+      "src": "https://daejeontour.co.kr/subway_djt/3"
+     }
+    ]
+   },
+   {
+    "name": "테미오래(옛 관사촌)",
+    "desc": "충남도청이 대전으로 옮겨 온 뒤 지은 도지사 공관과 관사 마을을 문화공간으로 바꾼 곳이에요. 1, 2, 5, 6호 관사는 국가등록문화유산이에요.",
+    "facts": [
+     {
+      "text": "화~일 10:00~17:00(입장 마감 16:30), 매주 월요일 휴관(공휴일이면 다음 날)",
+      "src": "https://daejeontour.co.kr/subway_djt/7"
+     },
+     {
+      "text": "입장료 없음, 주소 중구 보문로205번길 13",
+      "src": "https://daejeontour.co.kr/subway_djt/7"
+     },
+     {
+      "text": "옛 충남도청에서 옛 관사촌까지 약 900m",
+      "src": "https://daejeontour.co.kr/work_djt/31?sca=%EA%B1%B7%EA%B3%A0%EC%8B%B6%EC%9D%80%EA%B8%B8"
+     }
+    ]
+   },
+   {
+    "name": "대흥동 원도심",
+    "desc": "소극장, 갤러리, 예술인 작업실이 모인 대전 문화예술의 중심 동네예요. 1937년에 지은 옛 대전여중 강당(대전갤러리)과 1960년대 대흥동성당 같은 옛 건물도 볼 수 있어요.",
+    "facts": [
+     {
+      "text": "옛 대전여중 대강당 1937년 준공, 현재 대전평생학습관 대전갤러리",
+      "src": "https://djjunggu.go.kr/tour/sub01_06_03.do"
+     },
+     {
+      "text": "대흥동성당은 1960년대 한국 모더니즘 성당 건축",
+      "src": "https://djjunggu.go.kr/tour/sub01_06_03.do"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "대전근현대사전시관과 테미오래는 모두 월요일에 쉬어요.",
+    "src": "https://daejeontour.co.kr/subway_djt/7"
+   },
+   {
+    "text": "매주 화요일 09:00~17:00에는 대전근현대사전시관에서 직거래 장터가 열려요.",
+    "src": "https://daejeontour.co.kr/subway_djt/8"
+   },
+   {
+    "text": "매년 4월 초에는 테미공원 일대에서 테미봄꽃축제가 열려요.",
+    "src": "https://www.djjunggu.go.kr/kr/sub05_04_04_01.do"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/3",
+   "https://daejeontour.co.kr/subway_djt/7",
+   "https://daejeontour.co.kr/subway_djt/8",
+   "https://daejeontour.co.kr/work_djt/31?sca=%EA%B1%B7%EA%B3%A0%EC%8B%B6%EC%9D%80%EA%B8%B8",
+   "https://djjunggu.go.kr/tour/sub01_06_03.do",
+   "https://www.djjunggu.go.kr/kr/sub05_04_04_01.do",
+   "https://temiorae.com/"
+  ],
+  "checked": "2026-12-11"
+ },
+ "seodaejeon": {
+  "stationKo": "서대전네거리역",
+  "title": "도서관이냐, 보문산이냐",
+  "theme": "도서관·산 (택일)",
+  "intro": "서대전네거리역에서 버스를 타고 두 곳 중 한 곳을 골라 가요. 조용히 쉬고 싶으면 큰 공공도서관인 한밭도서관, 걷고 싶으면 대전 시내가 내려다보이는 보문산으로 가세요.",
+  "stops": [
+   {
+    "name": "서대전네거리역",
+    "desc": "역 앞 버스 정류장에서 한밭도서관이나 보문산 방면 버스를 타요.",
+    "facts": []
+   },
+   {
+    "name": "한밭도서관",
+    "desc": "대전시가 운영하는 큰 공공도서관이에요. 자료실과 열람실이 있어서 여행 중에 쉬어 가기 좋아요.",
+    "facts": [
+     {
+      "text": "일반자료실 1·2 평일 09:00~22:00, 주말 09:00~18:00 / 그 외 자료실 09:00~18:00",
+      "src": "https://www.daejeon.go.kr/hanbatlibrary/index.do"
+     },
+     {
+      "text": "매주 월요일, 1월 1일, 설날·추석 당일 휴관",
+      "src": "https://www.daejeon.go.kr/hanbatlibrary/index.do"
+     },
+     {
+      "text": "주소 중구 서문로 10(문화동), 대표전화 042-270-7420",
+      "src": "https://www.daejeon.go.kr/hanbatlibrary/index.do"
+     }
+    ]
+   },
+   {
+    "name": "보문산공원",
+    "desc": "대전 도심 남쪽에 있는 높이 457.6m의 산이에요. 백제 산성을 복원한 보문산성과 전망대가 있고, 전망대에서는 대전 시내와 야경이 보여요.",
+    "facts": [
+     {
+      "text": "보문산성: 1992년 백제 산성 중 전국 최초로 복원, 둘레 280m",
+      "src": "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3"
+     },
+     {
+      "text": "가장 많이 쓰는 등산로는 야외음악당~시루봉 '시루봉길', 무수동길 약 1시간 30분",
+      "src": "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3"
+     },
+     {
+      "text": "주소 중구 보문산공원로 446",
+      "src": "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "한밭도서관 정문 앞 정류장에는 311, 317, 618번 버스가 서요.",
+    "src": "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6174"
+   },
+   {
+    "text": "보문산공원 정류장은 802번, 보문오거리 정류장은 108·119·313·618·619·620번 버스로 갈 수 있어요.",
+    "src": "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3"
+   },
+   {
+    "text": "한밭도서관은 월요일에 쉬어요. 일요일을 뺀 공휴일에는 열람실만 09:00~18:00에 열어요.",
+    "src": "https://www.daejeon.go.kr/hanbatlibrary/index.do"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://www.daejeon.go.kr/hanbatlibrary/index.do",
+   "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6174",
+   "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3",
+   "https://daejeontour.co.kr/sights_djt/109?sca=%EC%83%9D%ED%83%9C%ED%99%98%EA%B2%BD%EB%AA%85%EC%86%8C&page=1"
+  ],
+  "checked": "2026-12-11"
+ },
+ "yongmun": {
+  "stationKo": "용문역",
+  "title": "막창 골목 한민시장",
+  "theme": "전통시장",
+  "intro": "용문역 가까이에 있는 동네 전통시장 한민시장을 구경해요. 채소, 생선부터 옷과 생활용품까지 팔고, 시장 안 막창 골목이 유명해요.",
+  "stops": [
+   {
+    "name": "용문역",
+    "desc": "2번 출구로 나가서 한민시장 쪽으로 걸어요.",
+    "facts": []
+   },
+   {
+    "name": "한민시장",
+    "desc": "1981년에 문을 연 서구 괴정동의 전통시장이에요. 240여 개 가게가 먹거리, 채소, 생선, 고기, 옷, 생활용품을 팔고, 시장 안 막창 골목이 명물이에요.",
+    "facts": [
+     {
+      "text": "1981년 개설, 약 240여 개 상점",
+      "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5e807448-11d7-4970-8038-59127e75f4d1"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "지하철 용문역에서 가까워서 짧게 다녀오기 좋아요.",
+    "src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5e807448-11d7-4970-8038-59127e75f4d1"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5e807448-11d7-4970-8038-59127e75f4d1"
+  ],
+  "checked": "2026-12-11"
+ },
+ "cityhall": {
+  "stationKo": "시청역",
+  "title": "시청 앞 보라매 산책",
+  "theme": "신도심·공원",
+  "intro": "1990년대에 새로 만든 도심 둔산을 걸어요. 대전시청 광장에서 시작해 옛 공군 부지에 만든 길쭉한 보라매공원을 따라 걷고, 백화점이 있는 거리를 지나 역으로 돌아와요.",
+  "stops": [
+   {
+    "name": "시청역",
+    "desc": "2번 출구로 나가 대전시청 쪽으로 걸어요.",
+    "facts": []
+   },
+   {
+    "name": "대전시청",
+    "desc": "2000년에 문을 연 둔산 신청사예요. 울타리가 없어서 시청광장과 잔디광장을 언제든 지나갈 수 있어요.",
+    "facts": [
+     {
+      "text": "1999년 11월 준공, 2000년 1월 개청, 지하 2층·지상 21층",
+      "src": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1847"
+     },
+     {
+      "text": "울타리 없이 24시간 개방",
+      "src": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1847"
+     }
+    ]
+   },
+   {
+    "name": "보라매공원",
+    "desc": "서구청 앞에서 시청을 지나 탄방역까지 길게 이어진 도심 공원이에요. 예전 공군 시설 자리라서 한쪽에 모형 전투기가 남아 있고, '대전 걷고 싶은 길 12선'에 뽑혔어요.",
+    "facts": [
+     {
+      "text": "주소 서구 둔산북로90번길 60, 문의 서구청 문화체육과 042-288-2743",
+      "src": "https://www.seogu.go.kr/prog/tursm/tour/sub02_06/03/view.do?tursmNo=28"
+     }
+    ]
+   },
+   {
+    "name": "둔산 거리(타임월드 일대)",
+    "desc": "갤러리아 타임월드 백화점을 중심으로 가게가 모인 둔산의 번화가예요. 구경을 마치면 시청역으로 돌아가요.",
+    "facts": [
+     {
+      "text": "갤러리아 타임월드점 10:30~20:00(금·토·일 20:30까지), 서구 대덕대로 211",
+      "src": "https://daejeontour.co.kr/shop_djt/2"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "보라매공원에서는 서구힐링 아트페스티벌과 보라매 크리스마스트리 축제가 열려요. 일정은 서구청에서 확인하세요.",
+    "src": "https://www.seogu.go.kr/prog/tursm/tour/sub02_06/03/view.do?tursmNo=28"
+   },
+   {
+    "text": "시청 광장에서는 행사가 열리는 날이 있어요. 행사 중에는 안내에 따라 지나가 주세요.",
+    "src": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1847"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1847",
+   "https://www.seogu.go.kr/prog/tursm/tour/sub02_06/03/view.do?tursmNo=28",
+   "https://daejeontour.co.kr/shop_djt/2"
+  ],
+  "checked": "2026-12-11"
+ },
+ "govcomplex": {
+  "stationKo": "정부청사역",
+  "title": "수목원 지나 미술관까지",
+  "theme": "정원·미술관",
+  "intro": "정부청사역에서 걸어서 도심 속 큰 수목원인 한밭수목원으로 가요. 숲과 정원을 천천히 걷고, 바로 옆 대전시립미술관에서 전시를 보며 마무리해요.",
+  "stops": [
+   {
+    "name": "정부청사역",
+    "desc": "3번 출구로 나가 둔산경찰서 쪽으로 간 뒤 오른쪽으로 꺾어 15~20분쯤 걸어요. 정부청사 북문 맞은편이 수목원이에요.",
+    "facts": [
+     {
+      "text": "3번 출구에서 둔산경찰서 방향 우회전 후 도보 15~20분",
+      "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8026"
+     }
+    ]
+   },
+   {
+    "name": "한밭수목원",
+    "desc": "동원, 서원, 열대식물원으로 나뉜 도심 속 수목원이에요. 입장료 없이 계절마다 다른 숲과 꽃을 볼 수 있어요.",
+    "facts": [
+     {
+      "text": "입장 무료",
+      "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024"
+     },
+     {
+      "text": "동원·서원 4~10월 05:00~21:00, 11~3월 07:00~19:00 / 열대식물원 09:00~18:00",
+      "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024"
+     },
+     {
+      "text": "동원·열대식물원 매주 월요일, 서원 매주 화요일 휴원(공휴일이면 개원)",
+      "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024"
+     }
+    ]
+   },
+   {
+    "name": "대전시립미술관",
+    "desc": "한밭수목원 바로 옆, 정부청사 북문 맞은편에 있는 시립미술관이에요. 국내외 작품 전시가 열려요.",
+    "facts": [
+     {
+      "text": "3~10월 10:00~19:00, 11~2월 10:00~18:00 (마감 30분 전까지 입장)",
+      "src": "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079"
+     },
+     {
+      "text": "매주 월요일(공휴일이면 다음 날), 1월 1일, 설날·추석 당일 휴관",
+      "src": "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079"
+     },
+     {
+      "text": "일반 전시 어른 500원, 청소년·어린이 300원, 65세 이상·6세 이하 무료",
+      "src": "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "월요일에는 수목원 동원과 미술관이 쉬어요. 화요일에는 수목원 서원이 쉬어요.",
+    "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024"
+   },
+   {
+    "text": "수목원에는 자전거, 킥보드, 인라인을 타거나 가지고 들어갈 수 없어요. 꽃과 열매를 따지 말고 정해진 길로만 다녀 주세요.",
+    "src": "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024"
+   },
+   {
+    "text": "미술관은 매월 마지막 수요일에 늦게까지 열고(3~10월 21:00, 11~2월 20:00), '문화가 있는 날'에는 무료예요.",
+    "src": "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024",
+   "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8026",
+   "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079",
+   "https://daejeontour.co.kr/subway_djt/10"
+  ],
+  "checked": "2026-12-11"
+ },
+ "galma": {
+  "stationKo": "갈마역",
+  "title": "목마른 말의 동네, 갈마동",
+  "theme": "동네 골목·생활 상권",
+  "intro": "갈마역 1번 출구로 나와 갈마동 골목을 천천히 한 바퀴 돌아보는 짧은 코스예요. 갈마동은 '목마른 말이 물을 마시는 모양'의 명당이 있었다는 이야기에서 이름이 붙은 동네예요. 오래된 주택가와 새 건물이 섞인 골목에서 동네 가게를 구경해 보세요.",
+  "stops": [
+   {
+    "name": "갈마역",
+    "desc": "1번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "갈마동 골목",
+    "desc": "서구청은 갈마동 이름이 '갈마음수형(渴馬飮水形)', 곧 목마른 말이 물을 마시는 모양의 명당자리에서 왔다고 소개해요. 단독주택과 아파트·빌라가 함께 있는 주거 동네라 골목마다 작은 가게들이 자리해요.",
+    "facts": [
+     {
+      "text": "동 이름 유래: 갈마음수형(渴馬飮水形) 명당자리에서 유래 (서구 갈마1동 소개)",
+      "src": "https://www.seogu.go.kr/kor/sub05_05_14_01.do"
+     },
+     {
+      "text": "1963년 대전시 편입 → 1988년 서구 갈마동 → 1998년 갈마1·2동으로 나뉨",
+      "src": "https://www.seogu.go.kr/kor/sub05_05_14_01.do"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "갈마역 1번 출구 쪽에 올림픽기념 국민생활관(수영장·체육관, 서구 신갈마로230번길 77)이 있어요. 길을 찾을 때 기준점으로 삼기 좋아요.",
+    "src": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4796"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://www.seogu.go.kr/kor/sub05_05_14_01.do",
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4796"
+  ],
+  "checked": "2026-12-11"
+ },
+ "wolpyeong": {
+  "stationKo": "월평역",
+  "title": "도솔산 숲과 갑천 습지길",
+  "theme": "습지·생태 산책",
+  "intro": "월평역에서 버스로 월평공원 습지길 들머리까지 간 뒤, 숲길을 지나 갑천 물가로 내려가는 코스예요. 월평공원은 갑천과 도솔산 사이에 있어 숲과 물가 생태계를 함께 만날 수 있어요. 2023년 국가습지보호지역으로 지정된 갑천습지 구간도 지나요.",
+  "stops": [
+   {
+    "name": "월평역",
+    "desc": "역 앞 버스 정류장에서 버스를 타요.",
+    "facts": []
+   },
+   {
+    "name": "월평공원 습지길",
+    "desc": "도솔체육관에서 시작해 내원사를 지나 갑천 오른쪽 물가로 이어지는 산책길이에요. 대전시는 이 길을 '걷고 싶은 길 12선'으로 꼽았어요.",
+    "facts": [
+     {
+      "text": "코스: 도솔체육관 → 내원사 → 갑천 우안 → 입의부락 입구, 4.0km",
+      "src": "https://daejeontour.co.kr/work_djt/29"
+     },
+     {
+      "text": "들머리(도솔체육관): 서구 배재로197번길 41",
+      "src": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+     },
+     {
+      "text": "월평공원 면적 약 3.99㎢, 서구 도안동·월평동·정림동 등 5개 동에 걸쳐 있음",
+      "src": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+     }
+    ]
+   },
+   {
+    "name": "갑천 생태 구간",
+    "desc": "월평공원 일대 갑천은 하천 퇴적층이 잘 발달해 자연 그대로의 모습이 남아 있고, 멸종위기종을 포함한 여러 생물이 살아요.",
+    "facts": [
+     {
+      "text": "2023년 월평공원 일대 갑천습지 구간이 국가습지보호지역으로 지정됨",
+      "src": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "습지길은 도솔체육관(서구 배재로197번길 41)에서 출발해요. 버스에서 내린 뒤 이곳을 목표로 걸어가세요.",
+    "src": "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+   },
+   {
+    "text": "숲길과 물가길이 이어지는 4km 길이라 편한 신발을 신고 오세요.",
+    "src": "https://daejeontour.co.kr/work_djt/29"
+   }
+  ],
+  "recommended": {
+   "text": "월평공원 습지길(도솔체육관 → 내원사 → 갑천 우안 → 입의부락 입구) 4.0km, 약 1시간 20분",
+   "src": "https://daejeontour.co.kr/work_djt/29"
+  },
+  "sources": [
+   "https://daejeontour.co.kr/work_djt/29",
+   "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+  ],
+  "checked": "2026-12-11"
+ },
+ "gapcheon": {
+  "stationKo": "갑천역",
+  "title": "갑천 물길 따라 유림공원",
+  "theme": "하천 산책·도심 정원",
+  "intro": "갑천역에서 나와 갑천변 공원을 따라 걷다가 유림공원에 들르는 코스예요. 유림공원은 한반도 모양 호수와 사계절 꽃길이 있는 유성의 대표 공원이에요. 해 질 무렵 물가를 걸으며 쉬어 가기 좋아요.",
+  "stops": [
+   {
+    "name": "갑천역",
+    "desc": "3번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "갑천근린공원",
+    "desc": "갑천변을 따라 이어지는 공원이에요. 유림공원·유성천 자전거길과 이어져 있어 함께 걷기 좋아요.",
+    "facts": [
+     {
+      "text": "유림공원은 유성천 자전거길, 갑천근린공원과 연결됨",
+      "src": "https://daejeontour.co.kr/subway_djt/11"
+     }
+    ]
+   },
+   {
+    "name": "유림공원",
+    "desc": "계룡건설 창업주가 조성해 기증한 공원으로, 한반도 모양 인공호수 '반도지'와 물레방아, 정자, 잔디광장이 있어요. 가을에는 유성국화축제가 열려요.",
+    "facts": [
+     {
+      "text": "주소: 유성구 어은로 27",
+      "src": "https://daejeontour.co.kr/sights_djt/63"
+     },
+     {
+      "text": "이용시간 09:00~24:00, 연중무휴",
+      "src": "https://daejeontour.co.kr/sights_djt/63"
+     },
+     {
+      "text": "2007년 10월부터 조성해 기증, 수목 6만4천여 그루·초본 13만5천여 그루",
+      "src": "https://daejeontour.co.kr/sights_djt/63"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "유성구는 갑천역을 유림공원으로 가는 지하철역으로 안내해요.",
+    "src": "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+   },
+   {
+    "text": "가을에는 유림공원에서 유성국화축제가 열려 공원이 꽃으로 가득해요. 축제 기간엔 사람이 많아요.",
+    "src": "https://daejeontour.co.kr/subway_djt/11"
+   },
+   {
+    "text": "유림공원 산책로는 흙길이라 맨발로 걷거나 자전거를 타는 사람도 있어요. 서로 비켜 가며 걸어요.",
+    "src": "https://daejeontour.co.kr/sights_djt/63"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/11",
+   "https://daejeontour.co.kr/sights_djt/63",
+   "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+  ],
+  "checked": "2026-12-11"
+ },
+ "yuseongspa": {
+  "stationKo": "유성온천역",
+  "title": "유성온천 족욕 산책",
+  "theme": "온천·족욕",
+  "intro": "유성온천역 7번 출구에서 몇 분만 걸으면 온천문화공원이 나와요. 공원 안 노천 족욕장에서 천연 온천수에 무료로 발을 담글 수 있어요. 학이 상처를 씻었다는 전설이 내려오는 오래된 온천 마을을 가볍게 돌아봐요.",
+  "stops": [
+   {
+    "name": "유성온천역",
+    "desc": "7번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "온천문화공원",
+    "desc": "온천로를 따라 길게 이어진 공원으로, 족욕장·쉼터·산책로가 모여 있어요. 유성온천은 국내 온천지구 가운데 가장 오래된 곳으로 소개돼요.",
+    "facts": [
+     {
+      "text": "유성온천역 7번 출구에서 걸어서 약 3분",
+      "src": "https://daejeontour.co.kr/subway_djt/11"
+     },
+     {
+      "text": "유성온천: 약알칼리성 단순천, 부존량·사용량 전국 최대 규모",
+      "src": "https://daejeontour.co.kr/sights_djt/72"
+     }
+    ]
+   },
+   {
+    "name": "유성온천 족욕장",
+    "desc": "공원 한가운데 있는 노천 족욕체험장이에요. 땅속 200m에서 끌어올린 천연 온천수를 누구나 무료로 쓸 수 있고, 걸어서 3분 거리에 사상체질별 탕이 있는 한방족욕장도 있어요.",
+    "facts": [
+     {
+      "text": "족욕체험장 07:00~22:00, 연중무휴, 무료",
+      "src": "https://www.yuseong.go.kr/tour/sub01_02.do"
+     },
+     {
+      "text": "한방족욕장 08:00~22:00, 연중무휴, 무료",
+      "src": "https://www.yuseong.go.kr/tour/sub01_03.do"
+     },
+     {
+      "text": "온수 39~42℃, 100% 천연온천수 / 주소: 유성구 봉명동 574(유성온천공원 내)",
+      "src": "https://www.yuseong.go.kr/tour/sub01_02.do"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "족욕 전에 세족장에서 발을 먼저 씻고 들어가요.",
+    "src": "https://daejeontour.co.kr/subway_djt/11"
+   },
+   {
+    "text": "족욕체험장은 07~22시, 한방족욕장은 08~22시에 열어요. 늦은 저녁에도 이용할 수 있어요.",
+    "src": "https://www.yuseong.go.kr/tour/sub01_02.do"
+   },
+   {
+    "text": "유성구는 족욕체험장이 유성온천역 7·8번 출구에서 약 600m 거리라고 안내해요.",
+    "src": "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=15"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/11",
+   "https://daejeontour.co.kr/sights_djt/72",
+   "https://www.yuseong.go.kr/tour/sub01_02.do",
+   "https://www.yuseong.go.kr/tour/sub01_03.do",
+   "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=15"
+  ],
+  "checked": "2026-12-11"
+ },
+ "guam": {
+  "stationKo": "구암역",
+  "title": "백 년 장터 유성 오일장",
+  "theme": "오일장·전통시장",
+  "intro": "구암역 1번 출구에서 걸어서 유성시장에 가는 코스예요. 4와 9로 끝나는 날에는 백 년 넘은 유성 오일장이 열려 활기가 넘쳐요. 장 구경 뒤에는 유성천 물가를 따라 걸어 돌아와요.",
+  "stops": [
+   {
+    "name": "구암역",
+    "desc": "1번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "유성시장",
+    "desc": "장대동 일대에 서는 유성 오일장은 1916년 정기시장으로 개설된 기록이 있는 오래된 장이에요. 장날에는 채소·어류·옷·그릇과 먹거리가 길게 펼쳐지고, 1919년 3·1 만세운동이 벌어진 곳이기도 해요.",
+    "facts": [
+     {
+      "text": "오일장: 매월 4·9로 끝나는 날(4·9·14·19·24·29일)",
+      "src": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardSeq=2735&boardGubun=itsdj01"
+     },
+     {
+      "text": "구암역 1번 출구에서 약 400m / 주소: 유성구 유성대로730번길 24",
+      "src": "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=13"
+     },
+     {
+      "text": "1916년 10월 15일 정기시장 개설 기록",
+      "src": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardSeq=2735&boardGubun=itsdj01"
+     }
+    ]
+   },
+   {
+    "name": "유성천",
+    "desc": "유성 시내를 흐르는 하천이에요. 둑길이 유성 족욕체험장길의 한 구간으로 이어져 산책하기 좋아요.",
+    "facts": [
+     {
+      "text": "유성 족욕체험장길 코스에 '유성천 둑길' 구간 포함",
+      "src": "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "장이 서는 날(4·9로 끝나는 날)에 맞춰 가면 가장 활기찬 모습을 볼 수 있어요.",
+    "src": "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=13"
+   },
+   {
+    "text": "장터 입구에는 가축, 안쪽으로 들어가며 어류·채소·옷·그릇 좌판이 차례로 펼쳐져요.",
+    "src": "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=13"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardSeq=2735&boardGubun=itsdj01",
+   "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=13",
+   "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+  ],
+  "checked": "2026-12-11"
+ },
+ "cemetery": {
+  "stationKo": "현충원역",
+  "title": "현충원 가는 고요한 길",
+  "theme": "추모·예절",
+  "intro": "현충원역 2번 출구에서 무료 셔틀 '보훈모시미'를 타고 국립대전현충원에 가요. 나라를 위해 희생한 분들이 잠든 곳이라 조용히 예를 갖춰 돌아봐요. 현충탑 앞 연못과 숲길도 차분하게 걷기 좋아요.",
+  "stops": [
+   {
+    "name": "현충원역",
+    "desc": "2번 출구 앞 21번 승강장에서 무료 셔틀(보훈모시미)을 타요.",
+    "facts": [
+     {
+      "text": "보훈모시미 09:05~17:00(현충원역 운행 종료), 30분 간격, 무료, 365일 운행",
+      "src": "https://www.dnc.go.kr/web/portal/vehicle/list"
+     }
+    ]
+   },
+   {
+    "name": "국립대전현충원 현충탑",
+    "desc": "국립대전현충원은 서울에 이어 두 번째로 만들어진 국립묘지예요. 현충탑과 호국분수탑, 현충지 연못이 있고, 둘레 숲길도 잘 가꿔져 있어요.",
+    "facts": [
+     {
+      "text": "개방시간: 하절기 06:00~18:00 / 동절기 07:00~18:00, 무료",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     },
+     {
+      "text": "주소: 유성구 현충원로 251 / 문의 042-718-7114",
+      "src": "https://daejeontour.co.kr/sights_djt/118"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "셔틀은 원내 1~20번 승강장을 돌아요. 내린 승강장에서 다시 타면 돼요.",
+    "src": "https://www.dnc.go.kr/web/portal/vehicle/list"
+   },
+   {
+    "text": "현충일에는 셔틀이 07:00~14:00 월드컵경기장역 7번 출구, 14:00~17:00 현충원역 2번 출구에서 다녀요.",
+    "src": "https://www.dnc.go.kr/web/portal/vehicle/list"
+   }
+  ],
+  "recommended": {
+   "text": "현충원 산책길(정문 → 홍살문 → 호국분수탑 → 현충탑 → 보훈산책로 → 정문) 3.5km, 약 1시간 10분",
+   "src": "https://daejeontour.co.kr/work_djt/33"
+  },
+  "sources": [
+   "https://www.dnc.go.kr/web/portal/vehicle/list",
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/118",
+   "https://daejeontour.co.kr/work_djt/33"
+  ],
+  "checked": "2026-12-11"
+ },
+ "worldcup": {
+  "stationKo": "월드컵경기장역",
+  "title": "월드컵경기장과 어린이회관",
+  "theme": "축구·어린이 체험",
+  "intro": "2002 월드컵 경기가 열렸던 대전월드컵경기장을 둘러보고, 경기장 안 어린이회관에서 놀다 오는 코스예요. 어린이회관은 13세 이하 아이들을 위한 체험 공간이라 가족 나들이에 좋아요. 경기가 있는 날은 사람이 많으니 일정을 먼저 확인하세요.",
+  "stops": [
+   {
+    "name": "월드컵경기장역",
+    "desc": "7번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "대전월드컵경기장",
+    "desc": "2002년 FIFA 월드컵 16강 대한민국-이탈리아 경기가 열린 축구 전용 경기장이에요. 지금은 대전하나시티즌의 홈구장이에요.",
+    "facts": [
+     {
+      "text": "2001년 9월 13일 준공, 수용인원 40,903석",
+      "src": "https://daejeontour.co.kr/sights_djt/105"
+     },
+     {
+      "text": "주소: 유성구 월드컵대로 32 / 문의 042-824-2002",
+      "src": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2504"
+     }
+    ]
+   },
+   {
+    "name": "대전어린이회관",
+    "desc": "월드컵경기장 동관 1층에 있는 어린이 복합문화시설이에요. 체험숲, 사계절상상놀이터, 어린이 뮤지컬 등을 운영해요.",
+    "facts": [
+     {
+      "text": "운영시간 10:00~18:00 (프로그램은 17:30까지)",
+      "src": "https://www.djkids.or.kr/content.do?key=m2009104011511"
+     },
+     {
+      "text": "휴관: 매주 월요일, 1월 1일, 설날·추석",
+      "src": "https://www.djkids.or.kr/index.do"
+     },
+     {
+      "text": "체험숲 회차: 10:00~12:00 / 13:00~15:00 / 15:30~17:30",
+      "src": "https://www.djkids.or.kr/content.do?key=m2009104011511"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "어린이회관 체험은 회차별 예약제예요. 누리집에서 미리 예약하세요.",
+    "src": "https://www.djkids.or.kr/index.do"
+   },
+   {
+    "text": "실내 체험시설은 아이를 동반해야 들어갈 수 있고, 체험숲·놀이터는 보호자가 함께 들어가야 해요.",
+    "src": "https://www.djkids.or.kr/content.do?key=m2009104011511"
+   },
+   {
+    "text": "어린이회관은 월요일에 쉬어요.",
+    "src": "https://www.djkids.or.kr/index.do"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/sights_djt/105",
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2504",
+   "https://www.djkids.or.kr/content.do?key=m2009104011511",
+   "https://www.djkids.or.kr/index.do"
+  ],
+  "checked": "2026-12-11"
+ },
+ "noeun": {
+  "stationKo": "노은역",
+  "title": "노은 선사 유적 산책",
+  "theme": "선사 유적·공원",
+  "intro": "노은역 4번 출구에서 걸어서 은구비공원과 대전선사박물관을 돌아보는 코스예요. 이 일대는 택지를 개발할 때 구석기부터 원삼국시대까지의 유적이 나온 곳이에요. 넓은 잔디밭과 움집 체험장이 있어 아이와 함께 걷기 좋아요.",
+  "stops": [
+   {
+    "name": "노은역",
+    "desc": "4번 출구로 나와요.",
+    "facts": []
+   },
+   {
+    "name": "은구비공원",
+    "desc": "아파트 단지 사이의 넓은 잔디 공원이에요. 산책로에 선사시대 움집·집터와 발굴 체험장이 있어요.",
+    "facts": [
+     {
+      "text": "상시 무료 이용 / 노은역 4번 출구에서 걸어서 약 10분",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     },
+     {
+      "text": "주소: 유성구 노은동로 166",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     }
+    ]
+   },
+   {
+    "name": "대전선사박물관",
+    "desc": "1997년 발굴된 노은동 유적지 안에 있는 박물관이에요. 구석기부터 철기시대까지 대전의 선사 문화를 5개 전시실과 야외 체험장에서 보여줘요.",
+    "facts": [
+     {
+      "text": "관람시간: 하절기 10:00~19:00 / 동절기 10:00~18:00, 무료",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     },
+     {
+      "text": "휴관: 월요일, 1월 1일, 명절 당일",
+      "src": "https://daejeontour.co.kr/subway_djt/12"
+     },
+     {
+      "text": "주소: 유성구 노은동로 126 / 문의 042-270-8640",
+      "src": "https://daejeontour.co.kr/sights_djt/36"
+     }
+    ]
+   }
+  ],
+  "tips": [
+   {
+    "text": "대전선사박물관은 월요일에 쉬어요. 공원은 언제나 무료로 이용할 수 있어요.",
+    "src": "https://daejeontour.co.kr/subway_djt/12"
+   },
+   {
+    "text": "겨울철(동절기)엔 박물관이 18시에 닫아요. 오후 늦게 가면 공원보다 박물관을 먼저 들러요.",
+    "src": "https://daejeontour.co.kr/subway_djt/12"
+   }
+  ],
+  "recommended": null,
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/36"
+  ],
+  "checked": "2026-12-11"
+ }
+}

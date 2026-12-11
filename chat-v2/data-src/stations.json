@@ -1,0 +1,28 @@
+{
+ "_note": "역 이름: 한국어·영어는 대전교통공사 표기 기준, 일본어·중국어는 번역 초안(검수 전). 순서는 판암→반석.",
+ "stations": [
+  {"id":"panam","ko":"판암","en":"Panam","ja":"パンアム","zh":"板岩"},
+  {"id":"sinheung","ko":"신흥","en":"Sinheung","ja":"シンフン","zh":"新兴"},
+  {"id":"daedong","ko":"대동","en":"Daedong","ja":"テドン","zh":"大东"},
+  {"id":"daejeon","ko":"대전역","en":"Daejeon","ja":"テジョン駅","zh":"大田站"},
+  {"id":"jungangno","ko":"중앙로","en":"Jungang-ro","ja":"チュンアンノ","zh":"中央路"},
+  {"id":"junggu","ko":"중구청","en":"Jung-gu Office","ja":"中区庁","zh":"中区厅"},
+  {"id":"seodaejeon","ko":"서대전네거리","en":"Seodaejeon Negeori","ja":"ソデジョンネゴリ","zh":"西大田十字路口"},
+  {"id":"oryong","ko":"오룡","en":"Oryong","ja":"オリョン","zh":"五龙"},
+  {"id":"yongmun","ko":"용문","en":"Yongmun","ja":"ヨンムン","zh":"龙门"},
+  {"id":"tanbang","ko":"탄방","en":"Tanbang","ja":"タンバン","zh":"炭坊"},
+  {"id":"cityhall","ko":"시청","en":"City Hall","ja":"市庁","zh":"市厅"},
+  {"id":"govcomplex","ko":"정부청사","en":"Government Complex","ja":"政府庁舎","zh":"政府厅舍"},
+  {"id":"galma","ko":"갈마","en":"Galma","ja":"カルマ","zh":"渴马"},
+  {"id":"wolpyeong","ko":"월평","en":"Wolpyeong","ja":"ウォルピョン","zh":"月坪"},
+  {"id":"gapcheon","ko":"갑천","en":"Gapcheon","ja":"カプチョン","zh":"甲川"},
+  {"id":"yuseongspa","ko":"유성온천","en":"Yuseong Spa","ja":"儒城温泉","zh":"儒城温泉"},
+  {"id":"guam","ko":"구암","en":"Guam","ja":"クアム","zh":"九岩"},
+  {"id":"cemetery","ko":"현충원","en":"National Cemetery","ja":"顕忠院","zh":"显忠院"},
+  {"id":"worldcup","ko":"월드컵경기장","en":"World Cup Stadium","ja":"ワールドカップ競技場","zh":"世界杯体育场"},
+  {"id":"noeun","ko":"노은","en":"Noeun","ja":"ノウン","zh":"老隐"},
+  {"id":"jijok","ko":"지족","en":"Jijok","ja":"チジョク","zh":"智足"},
+  {"id":"banseok","ko":"반석","en":"Banseok","ja":"パンソク","zh":"盘石"}
+ ],
+ "segmentSec": {"source":"대전교통공사 사이버스테이션 역간 소요시간 조회 (https://www.djtc.kr/kor/cyberStation.do?menuIdx=28)","checked":"2026-12-11"}
+}

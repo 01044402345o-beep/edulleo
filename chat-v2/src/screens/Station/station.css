@@ -1,0 +1,102 @@
+/* C3 코스 노선 가로 그림 (task CH3.2) */
+.route-strip {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  padding: 14px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xl);
+}
+.route-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+.route-nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+/* 정류장을 잇는 선 */
+.route-nodes::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.route-node {
+  position: relative;
+  /* 보통은 40px, 글자를 크게 키워 자리가 모자라면 함께 줄어듦(넘치지 않게) */
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+.route-node.on {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+  transform: scale(1.15);
+}
+.route-now {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-deep);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-node {
+    transition: none;
+  }
+}
+
+/* V2 코스 카드 (chat-v2, task CV1.2) */
+.course-chips {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  color: var(--blue-deep);
+}
+.chip--ride {
+  background: #fde8dc;
+  color: #9a3412;
+}
+.course-meta,
+.course-rec {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.4;
+}

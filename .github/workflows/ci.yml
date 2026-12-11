@@ -80,3 +80,39 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  chat-v2:
+    name: chat-v2 · lint · typecheck · test · build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chat-v2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node (LTS 26)
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: chat-v2/package-lock.json
+
+      # chat-v2도 app/node_modules 없이 app/src만 읽습니다(chat/prd.md 7.1)
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit test
+        run: npm run test
+
+      - name: Shared packages single copy
+        run: npm run check:dupes
+
+      - name: Build
+        run: npm run build

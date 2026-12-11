@@ -1,0 +1,88 @@
+/* 코스·주변 가게 지도 (chat-v2 V3·V6) */
+.smap {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.smap-tiles {
+  height: min(42dvh, 320px);
+  min-height: 200px;
+  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+}
+.smap-sketch {
+  width: 100%;
+  height: auto;
+  max-height: min(42dvh, 320px);
+}
+.smap-note {
+  font-size: 14px;
+  color: var(--mute);
+}
+.smap-icon {
+  background: none;
+  border: 0;
+}
+.smap-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.smap-pin--stop.on {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+.smap-pin--food {
+  border-color: #c2410c;
+}
+.smap-pin--cafe {
+  border-color: #7c4a1e;
+}
+.smap-pin--start {
+  border-color: #17703d;
+}
+
+/* 확대·축소·출처 링크도 44×44px (CV1 r1 #8 — 공유 CSS의 보정은 .cmap에만 걸림) */
+.smap .leaflet-touch .leaflet-bar a,
+.smap .leaflet-bar a {
+  width: var(--touch);
+  height: var(--touch);
+  line-height: var(--touch);
+  font-size: 22px;
+}
+.smap .leaflet-control-attribution {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  margin: 0 14px 4px 0;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+}
+.smap .leaflet-control-attribution a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 4px;
+  color: var(--blue);
+  text-decoration: underline;
+}
+.smap .leaflet-control-attribution a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}

@@ -1,0 +1,49 @@
+/* V3 정류장 버튼 (chat C4 모양 그대로) */
+/* C4 정류장 버튼 2×2 (task CH3.3). 가로 스크롤 없이, 글자를 키우면 한 줄에 하나 */
+.stop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+}
+.stop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  min-width: 0;
+}
+.stop-no {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--tint);
+  color: var(--blue-deep);
+}
+.stop-btn.primary .stop-no {
+  background: var(--on-blue);
+  color: var(--blue);
+}
+.stop-text {
+  display: grid;
+  justify-items: start;
+  text-align: left;
+  min-width: 0;
+}
+.stop-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.stop-min {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}

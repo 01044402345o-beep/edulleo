@@ -1,0 +1,1855 @@
+{
+ "panam": {
+  "stationId": "panam",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.donggu.go.kr/dg/tour/129/22/sights",
+   "https://daejeontour.co.kr/work_djt/41",
+   "https://daejeontour.co.kr/sights_djt/107?sca=%EC%83%9D%ED%83%9C%ED%99%98%EA%B2%BD%EB%AA%85%EC%86%8C&page=1",
+   "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=96b74a88-84a1-47b5-b8bc-4ab9d7845650"
+  ],
+  "text": {
+   "ko": {
+    "title": "세천 호숫가와 식장산 숲",
+    "theme": "숲·저수지",
+    "intro": "1호선 판암역에서 버스를 타고 식장산 아래 세천공원으로 가요. 저수지를 따라 숲을 천천히 걷고, 힘이 남으면 식장산 해돋이 전망대까지 올라가 볼 수 있어요.",
+    "stops": [
+     {
+      "name": "판암역",
+      "desc": "역 앞 버스 정류장에서 세천공원 방면 버스를 타요. 노선과 시간은 탑승 전에 대전 버스 정보로 확인해 주세요."
+     },
+     {
+      "name": "세천공원",
+      "desc": "식장산 자락 울창한 숲속에 있는 공원이에요. 공원 안 세천저수지는 대청댐이 생기기 전 대전의 주요 상수원이었고, 봄에는 벚꽃과 진달래가 예뻐요."
+     },
+     {
+      "name": "식장산",
+      "desc": "대전에서 가장 크고 넓은 산으로, 정상 부근에서 일출·일몰과 시내 야경을 볼 수 있어요. 고산사, 개심사 같은 절도 산자락에 있어요."
+     }
+    ],
+    "tips": [
+     "식장산 제1코스에는 밧줄을 잡고 오르는 구간이 있어요. 등산화를 신고 가세요.",
+     "식장산 등산은 선택이에요. 숲길 왕복만 3시간쯤 걸리니 해가 지기 전에 내려올 수 있게 출발하세요."
+    ],
+    "recommended": "식장산 숲길(세천공원~해돋이 전망대 왕복) 약 8.0km, 약 3시간"
+   },
+   "en": {
+    "title": "Secheon Lakeside and Sikjangsan Forest",
+    "theme": "Forest & Reservoir",
+    "intro": "From Panam Station on Line 1, hop on a bus to Secheon Park below Sikjangsan Mountain. Stroll slowly through the forest along the reservoir, and if you still have energy, climb up to the Sikjangsan sunrise observatory.",
+    "stops": [
+     {
+      "name": "Panam Station",
+      "desc": "Catch a bus toward Secheon Park at the bus stop in front of the station. Check routes and times on Daejeon bus info before you board."
+     },
+     {
+      "name": "Secheon Park",
+      "desc": "A park tucked in the thick forest at the foot of Sikjangsan. Secheon Reservoir inside the park was Daejeon's main water source before Daecheong Dam was built, and it's lovely with cherry blossoms and azaleas in spring."
+     },
+     {
+      "name": "Sikjangsan Mountain",
+      "desc": "The biggest and widest mountain in Daejeon. Near the top you can see sunrise, sunset and the city's night view. Temples like Gosansa and Gaesimsa sit on its slopes."
+     }
+    ],
+    "tips": [
+     "Sikjangsan Course 1 has sections where you climb holding a rope. Wear hiking shoes.",
+     "Climbing Sikjangsan is optional. The forest trail round trip alone takes about 3 hours, so start early enough to come down before sunset."
+    ],
+    "recommended": "Sikjangsan Forest Trail (Secheon Park ~ sunrise observatory round trip): about 8.0km, about 3 hours"
+   },
+   "ja": {
+    "title": "セチョン湖畔とシクチャン山の森",
+    "theme": "森・貯水池",
+    "intro": "1号線パナム駅からバスに乗って、シクチャン山のふもとのセチョン公園へ行くよ。貯水池に沿って森をのんびり歩いて、元気が残っていたらシクチャン山の日の出展望台まで登ってみてね。",
+    "stops": [
+     {
+      "name": "パナム駅",
+      "desc": "駅前のバス停でセチョン公園方面のバスに乗るよ。路線と時間は、乗る前に大田のバス情報で確認してね。"
+     },
+     {
+      "name": "セチョン公園",
+      "desc": "シクチャン山のふもと、深い森の中にある公園だよ。園内のセチョン貯水池はテチョンダムができる前、大田のおもな水源だったんだ。春は桜とツツジがきれいだよ。"
+     },
+     {
+      "name": "シクチャン山",
+      "desc": "大田でいちばん大きくて広い山だよ。山頂付近からは日の出・日の入りと街の夜景が見えるよ。コサン寺やケシム寺といったお寺もふもとにあるよ。"
+     }
+    ],
+    "tips": [
+     "シクチャン山の第1コースには、ロープをつかんで登る区間があるよ。登山靴をはいて行ってね。",
+     "シクチャン山の登山は自由だよ。森の道の往復だけで3時間くらいかかるから、日が暮れる前に下りてこられるように出発してね。"
+    ],
+    "recommended": "シクチャン山森の道（セチョン公園〜日の出展望台 往復）約8.0km、約3時間"
+   },
+   "zh": {
+    "title": "世川湖畔与食藏山森林",
+    "theme": "森林·水库",
+    "intro": "从1号线板岩站坐公交车，前往食藏山脚下的世川公园。沿着水库在林中慢慢走，体力还够的话，可以爬到食藏山日出观景台看看。",
+    "stops": [
+     {
+      "name": "板岩站",
+      "desc": "在站前公交车站坐开往世川公园方向的公交车。上车前请用大田公交信息确认线路和时间。"
+     },
+     {
+      "name": "世川公园",
+      "desc": "位于食藏山脚茂密森林里的公园。园内的世川水库在大清坝建成之前是大田的主要水源，春天的樱花和杜鹃花很美。"
+     },
+     {
+      "name": "食藏山",
+      "desc": "大田最大、最宽广的山，在山顶附近可以看日出、日落和市区夜景。山脚还有高山寺、开心寺等寺庙。"
+     }
+    ],
+    "tips": [
+     "食藏山第1路线有需要抓着绳子攀爬的路段，请穿登山鞋。",
+     "爬食藏山可以自由选择。光是林间路往返就要3小时左右，请在天黑前能下山的时间出发。"
+    ],
+    "recommended": "食藏山林间路（世川公园~日出观景台往返）约8.0km，约3小时"
+   }
+  }
+ },
+ "daedong": {
+  "stationId": "daedong",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/65?sca=%EB%8C%80%ED%91%9C%EB%AA%85%EC%86%8C",
+   "https://daejeontour.co.kr/month_djt/1",
+   "https://www.donggu.go.kr/dg/tour/82/5/sights"
+  ],
+  "text": {
+   "ko": {
+    "title": "풍차 언덕에서 보는 노을",
+    "theme": "일몰·언덕 마을",
+    "intro": "대동역에서 언덕길을 올라 풍차가 서 있는 대동하늘공원까지 걸어가요. 벽화가 그려진 골목을 지나 꼭대기에 서면 대전 원도심이 한눈에 보이고, 해 질 녘 풍경이 특히 좋아요.",
+    "stops": [
+     {
+      "name": "대동역",
+      "desc": "8번 출구로 나가서 언덕 쪽으로 걸어요. 공원까지 걸어서 약 20분이에요."
+     },
+     {
+      "name": "대동하늘공원",
+      "desc": "주민이 사는 언덕 마을 꼭대기에 만든 쉼터예요. 2008년 도시재생 사업으로 벽화와 조형물이 생겼고, 풍차 모양 전망대에서 도심 풍경과 야경을 볼 수 있어요."
+     }
+    ],
+    "tips": [
+     "오르막이 길어요. 올라갈 때나 내려올 때 한 번은 택시나 마을 중턱까지 가는 버스를 타는 것도 방법이에요. 대전역에서 택시로 약 7,000원이에요.",
+     "40가구 남짓이 사는 오래된 주택가예요. 골목에서는 조용히 다녀 주세요.",
+     "버스는 102, 103, 311, 512, 603, 605, 608, 611, 619번이 공원 쪽으로 가요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Sunset from Windmill Hill",
+    "theme": "Sunset & Hillside Village",
+    "intro": "Walk uphill from Daedong Station to Daedong Sky Park, where a windmill stands. Pass alleys covered in murals, and from the top you can see all of old downtown Daejeon. It's especially pretty around sunset.",
+    "stops": [
+     {
+      "name": "Daedong Station",
+      "desc": "Take Exit 8 and walk toward the hill. It's about a 20-minute walk to the park."
+     },
+     {
+      "name": "Daedong Sky Park",
+      "desc": "A rest spot at the top of a hillside village where people live. Murals and sculptures came with a 2008 urban regeneration project, and from the windmill-shaped observatory you can see the city and its night view."
+     }
+    ],
+    "tips": [
+     "The uphill walk is long. Taking a taxi or a bus to the middle of the village one way is a good idea. A taxi from Daejeon Station costs about 7,000 won.",
+     "It's an old residential area with only about 40 households. Please keep quiet in the alleys.",
+     "Buses 102, 103, 311, 512, 603, 605, 608, 611 and 619 go toward the park."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "風車の丘から見る夕焼け",
+    "theme": "夕日・丘の上の村",
+    "intro": "テドン駅から坂道を上って、風車が立つテドン空の公園まで歩くよ。壁画が描かれた路地を抜けててっぺんに立つと、大田の旧市街がひと目で見渡せるんだ。夕暮れどきの景色が特におすすめだよ。",
+    "stops": [
+     {
+      "name": "テドン駅",
+      "desc": "8番出口を出て丘のほうへ歩いてね。公園まで歩いて約20分だよ。"
+     },
+     {
+      "name": "テドン空の公園",
+      "desc": "住民が暮らす丘の上の村のてっぺんに作られた休憩所だよ。2008年の都市再生事業で壁画やオブジェができて、風車の形をした展望台から街並みと夜景が見えるよ。"
+     }
+    ],
+    "tips": [
+     "上り坂が長いよ。行きか帰りのどちらかで、タクシーや村の中腹まで行くバスを使うのもいいね。大田駅からタクシーで約7,000ウォンだよ。",
+     "40世帯ほどが暮らす古い住宅街だよ。路地では静かに歩いてね。",
+     "102、103、311、512、603、605、608、611、619番のバスが公園方面へ行くよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "风车山丘看晚霞",
+    "theme": "日落·山坡村落",
+    "intro": "从大东站沿坡路往上，走到立着风车的大东天空公园。穿过画满壁画的小巷，站在山顶就能一览大田老城区，傍晚的景色尤其美。",
+    "stops": [
+     {
+      "name": "大东站",
+      "desc": "从8号出口出来往山坡方向走，步行到公园约20分钟。"
+     },
+     {
+      "name": "大东天空公园",
+      "desc": "建在居民生活的山坡村落顶端的休息处。2008年通过城市再生项目有了壁画和雕塑，在风车形状的观景台上可以看到城市风景和夜景。"
+     }
+    ],
+    "tips": [
+     "上坡路很长。上山或下山时可以坐一次出租车或开到半山腰的公交车。从大田站打车约7,000韩元。",
+     "这里是约40户人家居住的老住宅区，在小巷里请保持安静。",
+     "102、103、311、512、603、605、608、611、619路公交车开往公园方向。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "daejeon": {
+  "stationId": "daejeon",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/5",
+   "https://daejeontour.co.kr/subway_djt/6",
+   "https://www.donggu.go.kr/dg/tour/103/14/sights"
+  ],
+  "text": {
+   "ko": {
+    "title": "철도 마을 소제동 산책",
+    "theme": "철도 도시·옛 관사촌",
+    "intro": "기차역 뒤편 동광장으로 나가면 철도 직원들이 살던 옛 관사 마을 소제동이 나와요. 오래된 집을 고친 카페와 가게를 구경하며 한 바퀴 돌고 다시 역으로 돌아와요.",
+    "stops": [
+     {
+      "name": "대전역",
+      "desc": "지하철에서 나와 기차역 건물을 지나 동광장 방향으로 나가요. 대전역 3층에는 여행 안내를 받을 수 있는 '꿈돌이와 대전여행'이 있어요."
+     },
+     {
+      "name": "대전역 동광장",
+      "desc": "대전역 뒤쪽 광장이에요. 여기서 소제동 쪽으로 가는 길에 대전의 전통문화를 소개하는 작은 전시관 대전전통나래관이 있어요."
+     },
+     {
+      "name": "소제동",
+      "desc": "1920년대에 생긴 철도 관사촌으로, 지금도 동관사 40여 채가 남아 있어요. 2017년부터 빈 관사를 카페와 식당으로 고치면서 '소제동 카페거리'로 알려졌어요."
+     }
+    ],
+    "tips": [
+     "가게마다 영업시간이 달라요. 가고 싶은 곳은 미리 확인하세요.",
+     "관사 건물 사이로 대동천이 흘러요. 하천을 따라 걸으면 옛 동네 분위기를 느낄 수 있어요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Railway Village Walk in Sojedong",
+    "theme": "Railway Town & Old Staff Housing",
+    "intro": "Head out to the East Plaza behind the train station and you'll find Sojedong, the old village where railway workers lived. Look around cafés and shops in fixed-up old houses, loop around, and come back to the station.",
+    "stops": [
+     {
+      "name": "Daejeon Station",
+      "desc": "Leave the subway, pass through the train station building and head to the East Plaza. On the 3rd floor of Daejeon Station there's 'Kkumdori & Daejeon Travel', where you can get travel info."
+     },
+     {
+      "name": "Daejeon Station East Plaza",
+      "desc": "The plaza at the back of Daejeon Station. On the way to Sojedong there's Daejeon Traditional Narae Hall, a small exhibition hall about Daejeon's traditional culture."
+     },
+     {
+      "name": "Sojedong",
+      "desc": "A railway staff village built in the 1920s, with about 40 east-side staff houses still standing. Since 2017, empty houses have been turned into cafés and restaurants, and it became known as 'Sojedong Café Street'."
+     }
+    ],
+    "tips": [
+     "Each shop has different hours. Check ahead for places you want to visit.",
+     "Daedongcheon Stream flows between the old houses. Walk along it to feel the old neighborhood vibe."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "鉄道の村ソジェドン散歩",
+    "theme": "鉄道の街・旧官舎村",
+    "intro": "駅の裏の東広場へ出ると、鉄道員が住んでいた昔の官舎村ソジェドンがあるよ。古い家を改装したカフェやお店を見ながらぐるっと回って、また駅に戻ってこようね。",
+    "stops": [
+     {
+      "name": "大田駅",
+      "desc": "地下鉄を出たら、駅舎を通って東広場のほうへ出てね。大田駅3階には旅行案内をしてくれる「クムドリと大田旅行」があるよ。"
+     },
+     {
+      "name": "大田駅 東広場",
+      "desc": "大田駅の裏側にある広場だよ。ここからソジェドンへ向かう途中に、大田の伝統文化を紹介する小さな展示館「大田伝統ナレ館」があるよ。"
+     },
+     {
+      "name": "ソジェドン",
+      "desc": "1920年代にできた鉄道官舎村で、今も東官舎が40棟ほど残っているよ。2017年から空き官舎をカフェや食堂に改装して、「ソジェドン・カフェ通り」として知られるようになったんだ。"
+     }
+    ],
+    "tips": [
+     "お店ごとに営業時間が違うよ。行きたいところは事前に確認してね。",
+     "官舎の建物の間をテドン川が流れているよ。川沿いを歩くと、昔の町の雰囲気を感じられるよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "铁路村苏堤洞散步",
+    "theme": "铁路城市·旧官舍村",
+    "intro": "从火车站后面的东广场出去，就是铁路员工曾居住的旧官舍村苏堤洞。逛逛由老房子改造的咖啡馆和小店，绕一圈再回到车站。",
+    "stops": [
+     {
+      "name": "大田站",
+      "desc": "出地铁后穿过火车站大楼，往东广场方向出去。大田站3楼有提供旅游咨询的“梦多利与大田旅行”。"
+     },
+     {
+      "name": "大田站东广场",
+      "desc": "大田站后面的广场。从这里去苏堤洞的路上，有介绍大田传统文化的小展馆——大田传统纳莱馆。"
+     },
+     {
+      "name": "苏堤洞",
+      "desc": "形成于1920年代的铁路官舍村，至今仍保留着40多栋东官舍。从2017年起，空置的官舍被改造成咖啡馆和餐厅，以“苏堤洞咖啡街”闻名。"
+     }
+    ],
+    "tips": [
+     "每家店营业时间不同，想去的地方请提前确认。",
+     "大东川从官舍之间流过，沿着河边走能感受到老街区的氛围。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "jungangno": {
+  "stationId": "jungangno",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/3",
+   "https://daejeontour.co.kr/subway_djt/4",
+   "https://daejeontour.co.kr/sights_djt/73?page=4",
+   "https://daejeontour.co.kr/month_djt/1",
+   "https://daejeontour.co.kr/find_djt/1",
+   "https://daejeontour.co.kr/work_djt/37"
+  ],
+  "text": {
+   "ko": {
+    "title": "으능정이에서 중앙시장까지",
+    "theme": "원도심·전통시장",
+    "intro": "대전 원도심 한가운데를 걸어요. 젊은 사람들이 모이는 으능정이 거리에서 대전천 목척교를 건너 큰 전통시장인 중앙시장을 구경하고 대전역에서 마무리해요.",
+    "stops": [
+     {
+      "name": "중앙로역",
+      "desc": "2번 출구로 나가요. 성심당 본점과 대전창작센터 방향이에요."
+     },
+     {
+      "name": "으능정이 거리",
+      "desc": "은행동에 있는 대전 원도심의 대표 거리예요. 거리 위에 긴 LED 지붕 '스카이로드'가 있어서 밤에는 영상쇼가 펼쳐져요."
+     },
+     {
+      "name": "목척교",
+      "desc": "대전천 위에서 동구 중앙동과 중구 은행동을 잇는 다리예요. 독특한 모양 덕분에 저녁 조명이 켜지면 야경 명소가 돼요."
+     },
+     {
+      "name": "중앙시장",
+      "desc": "대전역 앞에 생긴 장터에서 시작한, 100년 가까운 역사의 큰 전통시장이에요. 먹자골목, 순대 좌판 골목, 그릇 골목처럼 품목별 골목이 있어요."
+     },
+     {
+      "name": "대전역",
+      "desc": "중앙시장에서 걸어서 5~10분이면 대전역이에요. 지하철 대전역에서 코스를 마쳐요."
+     }
+    ],
+    "tips": [
+     "중앙시장은 가게마다 영업시간이 달라요. 꼭 가고 싶은 가게는 미리 확인하세요.",
+     "중앙로 지하상가가 대전역까지 이어져 있어서 덥거나 비 오는 날에는 지하로 걸어도 돼요.",
+     "스카이로드 영상쇼는 밤에 열려요. 해 진 뒤에 지나가면 더 좋아요."
+    ],
+    "recommended": "비슷한 공식 도보길 '원도심 어울림길'(중구청~으능정이~은행교~중앙시장~대전역) 2.0km, 약 1시간"
+   },
+   "en": {
+    "title": "From Euneungjeongi to Jungang Market",
+    "theme": "Old Downtown & Traditional Market",
+    "intro": "Walk right through the heart of old downtown Daejeon. Start on Euneungjeongi Street where young people hang out, cross Mokcheokgyo Bridge over Daejeoncheon Stream, explore the big traditional Jungang Market, and finish at Daejeon Station.",
+    "stops": [
+     {
+      "name": "Jungangno Station",
+      "desc": "Take Exit 2. It's the way to Sungsimdang's main store and Daejeon Creative Center."
+     },
+     {
+      "name": "Euneungjeongi Street",
+      "desc": "Old downtown Daejeon's signature street, in Eunhaeng-dong. A long LED roof called 'Skyroad' covers the street, with video shows at night."
+     },
+     {
+      "name": "Mokcheokgyo Bridge",
+      "desc": "A bridge over Daejeoncheon Stream linking Jungang-dong in Dong-gu and Eunhaeng-dong in Jung-gu. Thanks to its unique shape, it becomes a night-view hotspot when the evening lights come on."
+     },
+     {
+      "name": "Jungang Market",
+      "desc": "A big traditional market with nearly 100 years of history, which began as a marketplace in front of Daejeon Station. It has alleys by item, like a food alley, a sundae stall alley and a tableware alley."
+     },
+     {
+      "name": "Daejeon Station",
+      "desc": "Daejeon Station is a 5~10 minute walk from Jungang Market. The course ends at the subway's Daejeon Station."
+     }
+    ],
+    "tips": [
+     "Shops in Jungang Market have different hours. Check ahead for any shop you really want to visit.",
+     "Jungang-ro Underground Shopping Center runs all the way to Daejeon Station, so on hot or rainy days you can walk underground.",
+     "The Skyroad video show runs at night. It's even better if you pass by after sunset."
+    ],
+    "recommended": "A similar official walking trail, the 'Old Downtown Eoullim Trail' (Jung-gu Office ~ Euneungjeongi ~ Eunhaenggyo ~ Jungang Market ~ Daejeon Station): 2.0km, about 1 hour"
+   },
+   "ja": {
+    "title": "ウヌンジョンイから中央市場まで",
+    "theme": "旧市街・伝統市場",
+    "intro": "大田の旧市街のど真ん中を歩くよ。若者が集まるウヌンジョンイ通りから、大田川のモクチョク橋を渡って、大きな伝統市場の中央市場を見て回り、大田駅でゴールだよ。",
+    "stops": [
+     {
+      "name": "中央路駅",
+      "desc": "2番出口から出てね。聖心堂（ソンシムダン）本店と大田創作センターの方向だよ。"
+     },
+     {
+      "name": "ウヌンジョンイ通り",
+      "desc": "ウネン洞にある、大田旧市街の代表的な通りだよ。通りの上に長いLED屋根「スカイロード」があって、夜には映像ショーが始まるよ。"
+     },
+     {
+      "name": "モクチョク橋",
+      "desc": "大田川の上で、東区の中央洞と中区のウネン洞を結ぶ橋だよ。ユニークな形だから、夕方にライトがつくと夜景スポットになるよ。"
+     },
+     {
+      "name": "中央市場",
+      "desc": "大田駅前にできた市場から始まった、100年近い歴史をもつ大きな伝統市場だよ。食べ物横丁、スンデ屋台横丁、食器横丁みたいに、品物ごとの路地があるよ。"
+     },
+     {
+      "name": "大田駅",
+      "desc": "中央市場から歩いて5~10分で大田駅だよ。地下鉄の大田駅でコースはおしまい。"
+     }
+    ],
+    "tips": [
+     "中央市場はお店ごとに営業時間が違うよ。絶対行きたいお店は事前に確認してね。",
+     "中央路地下商店街が大田駅までつながっているから、暑い日や雨の日は地下を歩いてもいいよ。",
+     "スカイロードの映像ショーは夜にやっているよ。日が暮れてから通るともっと楽しいよ。"
+    ],
+    "recommended": "よく似た公式散策路「旧市街オウルリム道」（中区庁〜ウヌンジョンイ〜ウネン橋〜中央市場〜大田駅）2.0km、約1時間"
+   },
+   "zh": {
+    "title": "从银杏亭街到中央市场",
+    "theme": "老城区·传统市场",
+    "intro": "漫步大田老城区的正中心。从年轻人聚集的银杏亭街出发，走过大田川上的木尺桥，逛逛大型传统市场中央市场，最后在大田站结束。",
+    "stops": [
+     {
+      "name": "中央路站",
+      "desc": "从2号出口出去，是圣心堂总店和大田创作中心方向。"
+     },
+     {
+      "name": "银杏亭街",
+      "desc": "位于银杏洞的大田老城区代表性街道。街道上方有长长的LED顶棚“天空之路”，晚上会上演影像秀。"
+     },
+     {
+      "name": "木尺桥",
+      "desc": "横跨大田川、连接东区中央洞和中区银杏洞的桥。造型独特，傍晚亮灯后就成了夜景名胜。"
+     },
+     {
+      "name": "中央市场",
+      "desc": "起源于大田站前的集市，有近100年历史的大型传统市场。有小吃街、血肠摊位街、餐具街等按商品划分的小巷。"
+     },
+     {
+      "name": "大田站",
+      "desc": "从中央市场步行5~10分钟就到大田站。路线在地铁大田站结束。"
+     }
+    ],
+    "tips": [
+     "中央市场每家店营业时间不同，一定要去的店请提前确认。",
+     "中央路地下商街一直连到大田站，炎热或下雨天可以走地下。",
+     "天空之路影像秀在晚上举行，天黑后经过会更好看。"
+    ],
+    "recommended": "类似的官方步道“老城区和谐路”（中区厅~银杏亭街~银杏桥~中央市场~大田站）2.0km，约1小时"
+   }
+  }
+ },
+ "junggu": {
+  "stationId": "junggu",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/3",
+   "https://daejeontour.co.kr/subway_djt/7",
+   "https://daejeontour.co.kr/subway_djt/8",
+   "https://daejeontour.co.kr/work_djt/31?sca=%EA%B1%B7%EA%B3%A0%EC%8B%B6%EC%9D%80%EA%B8%B8",
+   "https://djjunggu.go.kr/tour/sub01_06_03.do",
+   "https://www.djjunggu.go.kr/kr/sub05_04_04_01.do",
+   "https://temiorae.com/"
+  ],
+  "text": {
+   "ko": {
+    "title": "옛 도청과 관사촌 산책",
+    "theme": "근대 건축",
+    "intro": "1930년대에 지은 옛 충남도청 건물에서 대전의 근현대사를 보고, 도지사와 공무원이 살던 관사 마을 테미오래로 걸어가요. 마지막에는 갤러리와 성당이 있는 대흥동 골목을 지나 역으로 돌아와요.",
+    "stops": [
+     {
+      "name": "중구청역",
+      "desc": "4번 출구로 나가면 대전근현대사전시관 쪽으로 이어져요."
+     },
+     {
+      "name": "대전근현대사전시관(옛 충남도청)",
+      "desc": "1932년에 지은 옛 충남도청 본관 1층에 있는 전시관이에요. 대전시립박물관이 운영하고, 건물 자체가 근대문화유산이에요."
+     },
+     {
+      "name": "테미오래(옛 관사촌)",
+      "desc": "충남도청이 대전으로 옮겨 온 뒤 지은 도지사 공관과 관사 마을을 문화공간으로 바꾼 곳이에요. 1, 2, 5, 6호 관사는 국가등록문화유산이에요."
+     },
+     {
+      "name": "대흥동 원도심",
+      "desc": "소극장, 갤러리, 예술인 작업실이 모인 대전 문화예술의 중심 동네예요. 1937년에 지은 옛 대전여중 강당(대전갤러리)과 1960년대 대흥동성당 같은 옛 건물도 볼 수 있어요."
+     }
+    ],
+    "tips": [
+     "대전근현대사전시관과 테미오래는 모두 월요일에 쉬어요.",
+     "매주 화요일 09:00~17:00에는 대전근현대사전시관에서 직거래 장터가 열려요.",
+     "매년 4월 초에는 테미공원 일대에서 테미봄꽃축제가 열려요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Old Provincial Office and Staff Housing Walk",
+    "theme": "Modern Architecture",
+    "intro": "See Daejeon's modern history in the old South Chungcheong Provincial Office, built in the 1930s, then walk to Temi Orae, the village where the governor and officials lived. Finally, pass through the Daeheung-dong alleys with galleries and a cathedral and head back to the station.",
+    "stops": [
+     {
+      "name": "Jung-gu Office Station",
+      "desc": "Take Exit 4 toward the Daejeon Modern and Contemporary History Exhibition Hall."
+     },
+     {
+      "name": "Daejeon Modern and Contemporary History Exhibition Hall (Old South Chungcheong Provincial Office)",
+      "desc": "An exhibition hall on the 1st floor of the old provincial office's main building, built in 1932. It's run by Daejeon Museum, and the building itself is a modern cultural heritage."
+     },
+     {
+      "name": "Temi Orae (Old Staff Housing Village)",
+      "desc": "The governor's residence and officials' housing village, built after the provincial office moved to Daejeon, now turned into a cultural space. Residences No. 1, 2, 5 and 6 are National Registered Heritage."
+     },
+     {
+      "name": "Daeheung-dong Old Downtown",
+      "desc": "The heart of Daejeon's arts scene, full of small theaters, galleries and artists' studios. You can also see old buildings like the former Daejeon Girls' Middle School auditorium (Daejeon Gallery) from 1937 and Daeheung-dong Cathedral from the 1960s."
+     }
+    ],
+    "tips": [
+     "The Exhibition Hall and Temi Orae are both closed on Mondays.",
+     "Every Tuesday 09:00~17:00, a farmers' direct market opens at the Exhibition Hall.",
+     "Every year in early April, the Temi Spring Flower Festival takes place around Temi Park."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "旧道庁と官舎村さんぽ",
+    "theme": "近代建築",
+    "intro": "1930年代に建てられた旧忠清南道庁で大田の近現代史を見て、道知事や公務員が住んでいた官舎村テミオレへ歩くよ。最後はギャラリーや聖堂があるテフンドンの路地を通って、駅に戻ろうね。",
+    "stops": [
+     {
+      "name": "中区庁駅",
+      "desc": "4番出口を出ると、大田近現代史展示館のほうへつながっているよ。"
+     },
+     {
+      "name": "大田近現代史展示館（旧忠清南道庁）",
+      "desc": "1932年に建てられた旧忠清南道庁本館の1階にある展示館だよ。大田市立博物館が運営していて、建物そのものが近代文化遺産なんだ。"
+     },
+     {
+      "name": "テミオレ（旧官舎村）",
+      "desc": "忠清南道庁が大田に移ってきたあとに建てられた道知事公館と官舎村を、文化スペースに変えた場所だよ。1、2、5、6号官舎は国の登録文化遺産なんだ。"
+     },
+     {
+      "name": "テフンドン旧市街",
+      "desc": "小劇場、ギャラリー、アーティストのアトリエが集まる、大田の文化芸術の中心の町だよ。1937年に建てられた旧大田女子中学校の講堂（大田ギャラリー）や、1960年代のテフンドン聖堂みたいな古い建物も見られるよ。"
+     }
+    ],
+    "tips": [
+     "大田近現代史展示館とテミオレは、どちらも月曜日はお休みだよ。",
+     "毎週火曜日09:00~17:00には、大田近現代史展示館で産直市が開かれるよ。",
+     "毎年4月の初めには、テミ公園一帯でテミ春の花祭りが開かれるよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "旧道厅与官舍村散步",
+    "theme": "近代建筑",
+    "intro": "在建于1930年代的旧忠清南道厅了解大田近现代史，再走到道知事和公务员曾居住的官舍村“泰美奥莱”。最后穿过有画廊和教堂的大兴洞小巷，回到车站。",
+    "stops": [
+     {
+      "name": "中区厅站",
+      "desc": "从4号出口出去，就通往大田近现代史展示馆。"
+     },
+     {
+      "name": "大田近现代史展示馆（旧忠清南道厅）",
+      "desc": "位于1932年建成的旧忠清南道厅本馆1楼的展馆，由大田市立博物馆运营，建筑本身就是近代文化遗产。"
+     },
+     {
+      "name": "泰美奥莱（旧官舍村）",
+      "desc": "把忠清南道厅迁到大田后建造的道知事官邸和官舍村改造成的文化空间。1、2、5、6号官舍是国家登录文化遗产。"
+     },
+     {
+      "name": "大兴洞老城区",
+      "desc": "小剧场、画廊和艺术家工作室聚集的大田文化艺术中心街区。还可以看到1937年建成的旧大田女中礼堂（大田画廊）和1960年代的大兴洞天主堂等老建筑。"
+     }
+    ],
+    "tips": [
+     "大田近现代史展示馆和泰美奥莱都是周一休息。",
+     "每周二09:00~17:00，大田近现代史展示馆会举办产地直销集市。",
+     "每年4月初，泰美公园一带会举办泰美春花节。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "seodaejeon": {
+  "stationId": "seodaejeon",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.daejeon.go.kr/hanbatlibrary/index.do",
+   "https://www.daejeon.go.kr/hanbatlibrary/contentsHtmlView.do?menuSeq=6174",
+   "https://www.djjunggu.go.kr/prog/tursmCn/tour/sub03_01_03/view.do?cntNo=3",
+   "https://daejeontour.co.kr/sights_djt/109?sca=%EC%83%9D%ED%83%9C%ED%99%98%EA%B2%BD%EB%AA%85%EC%86%8C&page=1"
+  ],
+  "text": {
+   "ko": {
+    "title": "도서관이냐, 보문산이냐",
+    "theme": "도서관·산 (택일)",
+    "intro": "서대전네거리역에서 버스를 타고 두 곳 중 한 곳을 골라 가요. 조용히 쉬고 싶으면 큰 공공도서관인 한밭도서관, 걷고 싶으면 대전 시내가 내려다보이는 보문산으로 가세요.",
+    "stops": [
+     {
+      "name": "서대전네거리역",
+      "desc": "역 앞 버스 정류장에서 한밭도서관이나 보문산 방면 버스를 타요."
+     },
+     {
+      "name": "한밭도서관",
+      "desc": "대전시가 운영하는 큰 공공도서관이에요. 자료실과 열람실이 있어서 여행 중에 쉬어 가기 좋아요."
+     },
+     {
+      "name": "보문산공원",
+      "desc": "대전 도심 남쪽에 있는 높이 457.6m의 산이에요. 백제 산성을 복원한 보문산성과 전망대가 있고, 전망대에서는 대전 시내와 야경이 보여요."
+     }
+    ],
+    "tips": [
+     "한밭도서관 정문 앞 정류장에는 311, 317, 618번 버스가 서요.",
+     "보문산공원 정류장은 802번, 보문오거리 정류장은 108·119·313·618·619·620번 버스로 갈 수 있어요.",
+     "한밭도서관은 월요일에 쉬어요. 일요일을 뺀 공휴일에는 열람실만 09:00~18:00에 열어요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Library or Bomunsan?",
+    "theme": "Library & Mountain (Pick One)",
+    "intro": "From Seodaejeon Negeori Station, take a bus and pick one of two spots. For a quiet break, go to Hanbat Library, a big public library. If you want to walk, head to Bomunsan Mountain, which looks out over Daejeon.",
+    "stops": [
+     {
+      "name": "Seodaejeon Negeori Station",
+      "desc": "Catch a bus toward Hanbat Library or Bomunsan at the bus stop in front of the station."
+     },
+     {
+      "name": "Hanbat Library",
+      "desc": "A big public library run by Daejeon City. With resource rooms and reading rooms, it's a nice place to rest during your trip."
+     },
+     {
+      "name": "Bomunsan Park",
+      "desc": "A 457.6m mountain south of downtown Daejeon. It has Bomunsanseong, a restored Baekje fortress, and an observatory where you can see the city and its night view."
+     }
+    ],
+    "tips": [
+     "Buses 311, 317 and 618 stop in front of Hanbat Library's main gate.",
+     "Bus 802 goes to the Bomunsan Park stop, and buses 108, 119, 313, 618, 619 and 620 go to the Bomun Ogeori stop.",
+     "Hanbat Library is closed on Mondays. On public holidays other than Sundays, only the reading rooms open, 09:00~18:00."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "図書館にする？ポムン山にする？",
+    "theme": "図書館・山（どちらか）",
+    "intro": "西大田ネゴリ駅からバスに乗って、2か所のうち1か所を選んで行くよ。静かに休みたいなら大きな公共図書館のハンバッ図書館、歩きたいなら大田の街を見下ろせるポムン山へどうぞ。",
+    "stops": [
+     {
+      "name": "西大田ネゴリ駅",
+      "desc": "駅前のバス停で、ハンバッ図書館かポムン山方面のバスに乗ってね。"
+     },
+     {
+      "name": "ハンバッ図書館",
+      "desc": "大田市が運営する大きな公共図書館だよ。資料室や閲覧室があって、旅の途中のひと休みにぴったり。"
+     },
+     {
+      "name": "ポムン山公園",
+      "desc": "大田の都心の南にある高さ457.6mの山だよ。百済の山城を復元したポムン山城と展望台があって、展望台からは大田の街と夜景が見えるよ。"
+     }
+    ],
+    "tips": [
+     "ハンバッ図書館の正門前のバス停には、311、317、618番のバスが止まるよ。",
+     "ポムン山公園バス停へは802番、ポムン五叉路バス停へは108・119・313・618・619・620番のバスで行けるよ。",
+     "ハンバッ図書館は月曜日がお休みだよ。日曜日以外の祝日は、閲覧室だけ09:00~18:00に開いているよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "图书馆还是宝文山？",
+    "theme": "图书馆·山（二选一）",
+    "intro": "从西大田十字路口站坐公交车，在两个地方中选一个去。想安静休息就去大型公共图书馆韩巴图书馆，想走走就去能俯瞰大田市区的宝文山。",
+    "stops": [
+     {
+      "name": "西大田十字路口站",
+      "desc": "在站前公交车站坐开往韩巴图书馆或宝文山方向的公交车。"
+     },
+     {
+      "name": "韩巴图书馆",
+      "desc": "由大田市运营的大型公共图书馆。有资料室和阅览室，适合旅途中歇歇脚。"
+     },
+     {
+      "name": "宝文山公园",
+      "desc": "位于大田市中心南边、高457.6m的山。有复原百济山城的宝文山城和观景台，在观景台上能看到大田市区和夜景。"
+     }
+    ],
+    "tips": [
+     "韩巴图书馆正门前的车站停靠311、317、618路公交车。",
+     "坐802路可到宝文山公园站，坐108·119·313·618·619·620路可到宝文五岔路口站。",
+     "韩巴图书馆周一休息。除周日外的公休日只开放阅览室，时间为09:00~18:00。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "yongmun": {
+  "stationId": "yongmun",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5e807448-11d7-4970-8038-59127e75f4d1"
+  ],
+  "text": {
+   "ko": {
+    "title": "막창 골목 한민시장",
+    "theme": "전통시장",
+    "intro": "용문역 가까이에 있는 동네 전통시장 한민시장을 구경해요. 채소, 생선부터 옷과 생활용품까지 팔고, 시장 안 막창 골목이 유명해요.",
+    "stops": [
+     {
+      "name": "용문역",
+      "desc": "2번 출구로 나가서 한민시장 쪽으로 걸어요."
+     },
+     {
+      "name": "한민시장",
+      "desc": "1981년에 문을 연 서구 괴정동의 전통시장이에요. 240여 개 가게가 먹거리, 채소, 생선, 고기, 옷, 생활용품을 팔고, 시장 안 막창 골목이 명물이에요."
+     }
+    ],
+    "tips": [
+     "지하철 용문역에서 가까워서 짧게 다녀오기 좋아요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Hanmin Market and Its Makchang Alley",
+    "theme": "Traditional Market",
+    "intro": "Explore Hanmin Market, a neighborhood traditional market near Yongmun Station. It sells everything from vegetables and fish to clothes and household goods, and its makchang (grilled pork intestine) alley is famous.",
+    "stops": [
+     {
+      "name": "Yongmun Station",
+      "desc": "Take Exit 2 and walk toward Hanmin Market."
+     },
+     {
+      "name": "Hanmin Market",
+      "desc": "A traditional market in Goejeong-dong, Seo-gu, opened in 1981. About 240 shops sell food, vegetables, fish, meat, clothes and household goods, and the makchang alley inside is the star."
+     }
+    ],
+    "tips": [
+     "It's close to Yongmun subway station, so it's great for a short trip."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "マクチャン横丁のハンミン市場",
+    "theme": "伝統市場",
+    "intro": "ヨンムン駅のすぐ近くにある町の伝統市場、ハンミン市場を見て回るよ。野菜や魚から服や日用品まで売っていて、市場の中のマクチャン（ホルモン焼き）横丁が有名なんだ。",
+    "stops": [
+     {
+      "name": "ヨンムン駅",
+      "desc": "2番出口を出て、ハンミン市場のほうへ歩いてね。"
+     },
+     {
+      "name": "ハンミン市場",
+      "desc": "1981年に開いた、西区クェジョン洞の伝統市場だよ。240軒ほどのお店が食べ物、野菜、魚、肉、服、日用品を売っていて、市場の中のマクチャン横丁が名物だよ。"
+     }
+    ],
+    "tips": [
+     "地下鉄ヨンムン駅から近いから、さくっと行ってくるのにぴったりだよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "烤肠胡同韩民市场",
+    "theme": "传统市场",
+    "intro": "逛逛龙门站附近的社区传统市场——韩民市场。从蔬菜、鱼到衣服和生活用品都有卖，市场里的烤猪大肠胡同很有名。",
+    "stops": [
+     {
+      "name": "龙门站",
+      "desc": "从2号出口出去，往韩民市场方向走。"
+     },
+     {
+      "name": "韩民市场",
+      "desc": "1981年开业、位于西区槐亭洞的传统市场。240多家店铺卖小吃、蔬菜、鱼、肉、衣服和生活用品，市场里的烤猪大肠胡同是招牌。"
+     }
+    ],
+    "tips": [
+     "离地铁龙门站很近，适合短时间逛逛。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "cityhall": {
+  "stationId": "cityhall",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=1847",
+   "https://www.seogu.go.kr/prog/tursm/tour/sub02_06/03/view.do?tursmNo=28",
+   "https://daejeontour.co.kr/shop_djt/2"
+  ],
+  "text": {
+   "ko": {
+    "title": "시청 앞 보라매 산책",
+    "theme": "신도심·공원",
+    "intro": "1990년대에 새로 만든 도심 둔산을 걸어요. 대전시청 광장에서 시작해 옛 공군 부지에 만든 길쭉한 보라매공원을 따라 걷고, 백화점이 있는 거리를 지나 역으로 돌아와요.",
+    "stops": [
+     {
+      "name": "시청역",
+      "desc": "2번 출구로 나가 대전시청 쪽으로 걸어요."
+     },
+     {
+      "name": "대전시청",
+      "desc": "2000년에 문을 연 둔산 신청사예요. 울타리가 없어서 시청광장과 잔디광장을 언제든 지나갈 수 있어요."
+     },
+     {
+      "name": "보라매공원",
+      "desc": "서구청 앞에서 시청을 지나 탄방역까지 길게 이어진 도심 공원이에요. 예전 공군 시설 자리라서 한쪽에 모형 전투기가 남아 있고, '대전 걷고 싶은 길 12선'에 뽑혔어요."
+     },
+     {
+      "name": "둔산 거리(타임월드 일대)",
+      "desc": "갤러리아 타임월드 백화점을 중심으로 가게가 모인 둔산의 번화가예요. 구경을 마치면 시청역으로 돌아가요."
+     }
+    ],
+    "tips": [
+     "보라매공원에서는 서구힐링 아트페스티벌과 보라매 크리스마스트리 축제가 열려요. 일정은 서구청에서 확인하세요.",
+     "시청 광장에서는 행사가 열리는 날이 있어요. 행사 중에는 안내에 따라 지나가 주세요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Boramae Walk by City Hall",
+    "theme": "New Downtown & Park",
+    "intro": "Walk around Dunsan, the new downtown built in the 1990s. Start at Daejeon City Hall Plaza, follow the long Boramae Park built on a former air force site, pass the department store street and head back to the station.",
+    "stops": [
+     {
+      "name": "City Hall Station",
+      "desc": "Take Exit 2 and walk toward Daejeon City Hall."
+     },
+     {
+      "name": "Daejeon City Hall",
+      "desc": "The new Dunsan city hall, opened in 2000. There's no fence, so you can walk through City Hall Plaza and the lawn plaza anytime."
+     },
+     {
+      "name": "Boramae Park",
+      "desc": "A long city park running from Seo-gu Office past City Hall to Tanbang Station. It's on a former air force site, so a model fighter jet still sits on one side, and it was picked as one of 'Daejeon's 12 Best Walking Trails'."
+     },
+     {
+      "name": "Dunsan Street (Timeworld Area)",
+      "desc": "Dunsan's busy shopping area, centered on Galleria Timeworld department store. When you're done looking around, head back to City Hall Station."
+     }
+    ],
+    "tips": [
+     "Boramae Park hosts the Seo-gu Healing Art Festival and the Boramae Christmas Tree Festival. Check dates with Seo-gu Office.",
+     "Some days there are events in City Hall Plaza. During events, please follow the guidance when passing through."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "市庁前ポラメ公園さんぽ",
+    "theme": "新都心・公園",
+    "intro": "1990年代に新しく作られた都心、トゥンサンを歩くよ。大田市庁の広場から出発して、旧空軍の敷地に作られた細長いポラメ公園に沿って歩き、デパートのある通りを抜けて駅に戻るよ。",
+    "stops": [
+     {
+      "name": "市庁駅",
+      "desc": "2番出口を出て、大田市庁のほうへ歩いてね。"
+     },
+     {
+      "name": "大田市庁",
+      "desc": "2000年にオープンしたトゥンサンの新庁舎だよ。塀がないから、市庁広場と芝生広場をいつでも通り抜けられるよ。"
+     },
+     {
+      "name": "ポラメ公園",
+      "desc": "西区庁の前から市庁を通ってタンバン駅まで長く続く都心の公園だよ。昔の空軍施設の跡地だから片すみに模型の戦闘機が残っていて、「大田の歩きたい道12選」にも選ばれたんだ。"
+     },
+     {
+      "name": "トゥンサン通り（タイムワールド周辺）",
+      "desc": "ギャラリア・タイムワールド百貨店を中心にお店が集まる、トゥンサンの繁華街だよ。見て回ったら市庁駅に戻ろうね。"
+     }
+    ],
+    "tips": [
+     "ポラメ公園では、西区ヒーリング・アートフェスティバルとポラメ・クリスマスツリー祭りが開かれるよ。日程は西区庁で確認してね。",
+     "市庁広場ではイベントがある日もあるよ。イベント中は案内に従って通ってね。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "市厅前波拉梅公园散步",
+    "theme": "新市中心·公园",
+    "intro": "漫步1990年代新建的市中心屯山。从大田市厅广场出发，沿着建在原空军用地上的狭长波拉梅公园走，穿过有百货商店的街道回到车站。",
+    "stops": [
+     {
+      "name": "市厅站",
+      "desc": "从2号出口出去，往大田市厅方向走。"
+     },
+     {
+      "name": "大田市厅",
+      "desc": "2000年启用的屯山新厅舍。没有围墙，市厅广场和草坪广场随时都可以穿行。"
+     },
+     {
+      "name": "波拉梅公园",
+      "desc": "从西区厅前经过市厅一直延伸到炭坊站的狭长城市公园。这里原是空军设施用地，所以一侧还留着模型战斗机，并入选“大田最想走的12条路”。"
+     },
+     {
+      "name": "屯山街（时代世界一带）",
+      "desc": "以格乐利雅时代世界百货为中心、商店聚集的屯山繁华街。逛完后回到市厅站。"
+     }
+    ],
+    "tips": [
+     "波拉梅公园会举办西区疗愈艺术节和波拉梅圣诞树节，日程请向西区厅确认。",
+     "市厅广场有时会举办活动，活动期间请按照指引通行。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "govcomplex": {
+  "stationId": "govcomplex",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8024",
+   "https://www.daejeon.go.kr/gar/contentsHtmlView.do?menuSeq=8026",
+   "https://www.daejeon.go.kr/dma/dmaContentsHtmlView.do?menuSeq=6079",
+   "https://daejeontour.co.kr/subway_djt/10"
+  ],
+  "text": {
+   "ko": {
+    "title": "수목원 지나 미술관까지",
+    "theme": "정원·미술관",
+    "intro": "정부청사역에서 걸어서 도심 속 큰 수목원인 한밭수목원으로 가요. 숲과 정원을 천천히 걷고, 바로 옆 대전시립미술관에서 전시를 보며 마무리해요.",
+    "stops": [
+     {
+      "name": "정부청사역",
+      "desc": "3번 출구로 나가 둔산경찰서 쪽으로 간 뒤 오른쪽으로 꺾어 15~20분쯤 걸어요. 정부청사 북문 맞은편이 수목원이에요."
+     },
+     {
+      "name": "한밭수목원",
+      "desc": "동원, 서원, 열대식물원으로 나뉜 도심 속 수목원이에요. 입장료 없이 계절마다 다른 숲과 꽃을 볼 수 있어요."
+     },
+     {
+      "name": "대전시립미술관",
+      "desc": "한밭수목원 바로 옆, 정부청사 북문 맞은편에 있는 시립미술관이에요. 국내외 작품 전시가 열려요."
+     }
+    ],
+    "tips": [
+     "월요일에는 수목원 동원과 미술관이 쉬어요. 화요일에는 수목원 서원이 쉬어요.",
+     "수목원에는 자전거, 킥보드, 인라인을 타거나 가지고 들어갈 수 없어요. 꽃과 열매를 따지 말고 정해진 길로만 다녀 주세요.",
+     "미술관은 매월 마지막 수요일에 늦게까지 열고(3~10월 21:00, 11~2월 20:00), '문화가 있는 날'에는 무료예요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Through the Arboretum to the Art Museum",
+    "theme": "Gardens & Art Museum",
+    "intro": "Walk from Government Complex Station to Hanbat Arboretum, a big arboretum in the middle of the city. Stroll slowly through the forests and gardens, then finish with an exhibition at Daejeon Museum of Art right next door.",
+    "stops": [
+     {
+      "name": "Government Complex Station",
+      "desc": "Take Exit 3, head toward Dunsan Police Station, then turn right and walk about 15~20 minutes. The arboretum is across from the north gate of the Government Complex."
+     },
+     {
+      "name": "Hanbat Arboretum",
+      "desc": "A city arboretum split into the East Garden, West Garden and Tropical Plant Garden. It's free, and you can see different forests and flowers each season."
+     },
+     {
+      "name": "Daejeon Museum of Art",
+      "desc": "The city art museum right next to Hanbat Arboretum, across from the north gate of the Government Complex. It hosts exhibitions of Korean and international works."
+     }
+    ],
+    "tips": [
+     "On Mondays, the arboretum's East Garden and the museum are closed. On Tuesdays, the West Garden is closed.",
+     "You can't ride or bring bikes, kick scooters or inline skates into the arboretum. Please don't pick flowers or fruit, and stay on the paths.",
+     "The museum stays open late on the last Wednesday of every month (March~October until 21:00, November~February until 20:00), and it's free on 'Culture Day'."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "樹木園を抜けて美術館へ",
+    "theme": "庭園・美術館",
+    "intro": "政府庁舎駅から歩いて、街なかの大きな樹木園、ハンバッ樹木園へ行くよ。森と庭園をゆっくり歩いて、すぐ隣の大田市立美術館で展示を見てしめくくろうね。",
+    "stops": [
+     {
+      "name": "政府庁舎駅",
+      "desc": "3番出口を出てトゥンサン警察署のほうへ進み、右に曲がって15~20分くらい歩いてね。政府庁舎の北門の向かいが樹木園だよ。"
+     },
+     {
+      "name": "ハンバッ樹木園",
+      "desc": "東園、西園、熱帯植物園に分かれた街なかの樹木園だよ。入場無料で、季節ごとに違う森と花が楽しめるよ。"
+     },
+     {
+      "name": "大田市立美術館",
+      "desc": "ハンバッ樹木園のすぐ隣、政府庁舎北門の向かいにある市立美術館だよ。国内外の作品の展示が開かれるよ。"
+     }
+    ],
+    "tips": [
+     "月曜日は樹木園の東園と美術館がお休み、火曜日は樹木園の西園がお休みだよ。",
+     "樹木園には自転車、キックボード、インラインスケートで入ったり、持ち込んだりできないよ。花や実をとらずに、決められた道だけを歩いてね。",
+     "美術館は毎月最終水曜日に遅くまで開いていて（3~10月は21:00、11~2月は20:00まで）、「文化のある日」は無料だよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "穿过树木园去美术馆",
+    "theme": "园林·美术馆",
+    "intro": "从政府厅舍站步行到市中心的大型树木园——韩巴树木园。在森林和花园里慢慢散步，最后到旁边的大田市立美术馆看展览。",
+    "stops": [
+     {
+      "name": "政府厅舍站",
+      "desc": "从3号出口出去往屯山警察署方向走，然后右转步行15~20分钟左右。政府厅舍北门对面就是树木园。"
+     },
+     {
+      "name": "韩巴树木园",
+      "desc": "分为东园、西园和热带植物园的城市树木园。免费入场，每个季节都能看到不同的森林和花。"
+     },
+     {
+      "name": "大田市立美术馆",
+      "desc": "就在韩巴树木园旁边、政府厅舍北门对面的市立美术馆，会举办国内外作品展览。"
+     }
+    ],
+    "tips": [
+     "周一树木园东园和美术馆休息，周二树木园西园休息。",
+     "树木园内不能骑行或带入自行车、滑板车和直排轮。请不要摘花和果实，只走规定的路。",
+     "美术馆每月最后一个周三延长开放（3~10月到21:00，11~2月到20:00），“文化日”免费。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "galma": {
+  "stationId": "galma",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.seogu.go.kr/kor/sub05_05_14_01.do",
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4796"
+  ],
+  "text": {
+   "ko": {
+    "title": "목마른 말의 동네, 갈마동",
+    "theme": "동네 골목·생활 상권",
+    "intro": "갈마역 1번 출구로 나와 갈마동 골목을 천천히 한 바퀴 돌아보는 짧은 코스예요. 갈마동은 '목마른 말이 물을 마시는 모양'의 명당이 있었다는 이야기에서 이름이 붙은 동네예요. 오래된 주택가와 새 건물이 섞인 골목에서 동네 가게를 구경해 보세요.",
+    "stops": [
+     {
+      "name": "갈마역",
+      "desc": "1번 출구로 나와요."
+     },
+     {
+      "name": "갈마동 골목",
+      "desc": "서구청은 갈마동 이름이 '갈마음수형(渴馬飮水形)', 곧 목마른 말이 물을 마시는 모양의 명당자리에서 왔다고 소개해요. 단독주택과 아파트·빌라가 함께 있는 주거 동네라 골목마다 작은 가게들이 자리해요."
+     }
+    ],
+    "tips": [
+     "갈마역 1번 출구 쪽에 올림픽기념 국민생활관(수영장·체육관, 서구 신갈마로230번길 77)이 있어요. 길을 찾을 때 기준점으로 삼기 좋아요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Galma-dong, Home of the Thirsty Horse",
+    "theme": "Neighborhood Alleys & Local Shops",
+    "intro": "A short course where you leave Galma Station by Exit 1 and slowly loop around the alleys of Galma-dong. The neighborhood got its name from a story about an auspicious spot shaped like 'a thirsty horse drinking water'. Check out local shops in alleys where old houses mix with new buildings.",
+    "stops": [
+     {
+      "name": "Galma Station",
+      "desc": "Leave by Exit 1."
+     },
+     {
+      "name": "Galma-dong Alleys",
+      "desc": "Seo-gu Office explains that the name Galma comes from 'Galma-eumsu-hyeong (渴馬飮水形)', an auspicious spot shaped like a thirsty horse drinking water. Houses, apartments and villas sit side by side here, so small shops are tucked into every alley."
+     }
+    ],
+    "tips": [
+     "Near Galma Station Exit 1 is the Olympic Memorial Sports Center (pool and gym, 77 Singalma-ro 230beon-gil, Seo-gu). It's a handy landmark for finding your way."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "のどの渇いた馬の町、カルマ洞",
+    "theme": "町の路地・生活商店街",
+    "intro": "カルマ駅1番出口を出て、カルマ洞の路地をのんびりひと回りする短いコースだよ。カルマ洞は「のどの渇いた馬が水を飲む形」の名所があったという話から名前がついた町なんだ。古い住宅と新しい建物がまじった路地で、町のお店をのぞいてみてね。",
+    "stops": [
+     {
+      "name": "カルマ駅",
+      "desc": "1番出口から出てね。"
+     },
+     {
+      "name": "カルマ洞の路地",
+      "desc": "西区庁は、カルマ洞の名前が「渇馬飲水形」、つまりのどの渇いた馬が水を飲む形の名所から来たと紹介しているよ。一戸建てとマンション・ヴィラが一緒にある住宅街だから、路地ごとに小さなお店があるよ。"
+     }
+    ],
+    "tips": [
+     "カルマ駅1番出口のほうに、オリンピック記念国民生活館（プール・体育館、西区シンガルマ路230番ギル77）があるよ。道を探すときの目印にぴったりだよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "口渴之马的街区——葛马洞",
+    "theme": "社区小巷·生活商圈",
+    "intro": "从葛马站1号出口出来，在葛马洞的小巷里慢慢绕一圈的短路线。葛马洞的名字来自一个说法：这里曾有一块形似“口渴的马在喝水”的风水宝地。在老住宅和新建筑交错的小巷里逛逛社区小店吧。",
+    "stops": [
+     {
+      "name": "葛马站",
+      "desc": "从1号出口出来。"
+     },
+     {
+      "name": "葛马洞小巷",
+      "desc": "西区厅介绍说，葛马洞的名字来自“渴马饮水形”，也就是形似口渴的马在喝水的风水宝地。这里独栋住宅与公寓、别墅混在一起，每条小巷都有小店。"
+     }
+    ],
+    "tips": [
+     "葛马站1号出口附近有奥林匹克纪念国民生活馆（游泳池·体育馆，西区新葛马路230番街77），适合作为找路的参照点。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "wolpyeong": {
+  "stationId": "wolpyeong",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/work_djt/29",
+   "https://daejeon.go.kr/its/ItsdjNormalboardView.do?menuSeq=5931&boardSeq=3757&boardGubun=itsdj01&pageIndex=1"
+  ],
+  "text": {
+   "ko": {
+    "title": "도솔산 숲과 갑천 습지길",
+    "theme": "습지·생태 산책",
+    "intro": "월평역에서 버스로 월평공원 습지길 들머리까지 간 뒤, 숲길을 지나 갑천 물가로 내려가는 코스예요. 월평공원은 갑천과 도솔산 사이에 있어 숲과 물가 생태계를 함께 만날 수 있어요. 2023년 국가습지보호지역으로 지정된 갑천습지 구간도 지나요.",
+    "stops": [
+     {
+      "name": "월평역",
+      "desc": "역 앞 버스 정류장에서 버스를 타요."
+     },
+     {
+      "name": "월평공원 습지길",
+      "desc": "도솔체육관에서 시작해 내원사를 지나 갑천 오른쪽 물가로 이어지는 산책길이에요. 대전시는 이 길을 '걷고 싶은 길 12선'으로 꼽았어요."
+     },
+     {
+      "name": "갑천 생태 구간",
+      "desc": "월평공원 일대 갑천은 하천 퇴적층이 잘 발달해 자연 그대로의 모습이 남아 있고, 멸종위기종을 포함한 여러 생물이 살아요."
+     }
+    ],
+    "tips": [
+     "습지길은 도솔체육관(서구 배재로197번길 41)에서 출발해요. 버스에서 내린 뒤 이곳을 목표로 걸어가세요.",
+     "숲길과 물가길이 이어지는 4km 길이라 편한 신발을 신고 오세요."
+    ],
+    "recommended": "월평공원 습지길(도솔체육관 → 내원사 → 갑천 우안 → 입의부락 입구) 4.0km, 약 1시간 20분"
+   },
+   "en": {
+    "title": "Dosolsan Forest and Gapcheon Wetland Trail",
+    "theme": "Wetland & Nature Walk",
+    "intro": "Take a bus from Wolpyeong Station to the start of the Wolpyeong Park Wetland Trail, then walk through the forest down to the Gapcheon riverside. Wolpyeong Park sits between Gapcheon Stream and Dosolsan Mountain, so you can enjoy forest and riverside nature together. You'll also pass the Gapcheon Wetland section, named a National Wetland Protected Area in 2023.",
+    "stops": [
+     {
+      "name": "Wolpyeong Station",
+      "desc": "Catch a bus at the stop in front of the station."
+     },
+     {
+      "name": "Wolpyeong Park Wetland Trail",
+      "desc": "A walking path that starts at Dosol Gym, passes Naewonsa Temple and continues along the right bank of Gapcheon Stream. Daejeon picked it as one of its '12 Best Walking Trails'."
+     },
+     {
+      "name": "Gapcheon Nature Section",
+      "desc": "Around Wolpyeong Park, Gapcheon Stream has well-developed river sediment and still looks natural. Many creatures live here, including endangered species."
+     }
+    ],
+    "tips": [
+     "The wetland trail starts at Dosol Gym (41 Baejae-ro 197beon-gil, Seo-gu). After getting off the bus, walk toward it.",
+     "It's a 4km path linking forest and riverside trails, so wear comfortable shoes."
+    ],
+    "recommended": "Wolpyeong Park Wetland Trail (Dosol Gym → Naewonsa Temple → right bank of Gapcheon → Ibui Village entrance): 4.0km, about 1 hour 20 minutes"
+   },
+   "ja": {
+    "title": "トソル山の森とカプチョン湿地の道",
+    "theme": "湿地・自然散策",
+    "intro": "ウォルピョン駅からバスでウォルピョン公園湿地の道の入口まで行って、森の道を抜けてカプチョンの水辺へ下りるコースだよ。ウォルピョン公園はカプチョンとトソル山の間にあるから、森と水辺の自然をいっしょに楽しめるよ。2023年に国家湿地保護地域に指定されたカプチョン湿地の区間も通るよ。",
+    "stops": [
+     {
+      "name": "ウォルピョン駅",
+      "desc": "駅前のバス停でバスに乗ってね。"
+     },
+     {
+      "name": "ウォルピョン公園湿地の道",
+      "desc": "トソル体育館から始まって、ネウォン寺を通り、カプチョン右岸の水辺へ続く散歩道だよ。大田市はこの道を「歩きたい道12選」に選んだんだ。"
+     },
+     {
+      "name": "カプチョン生態区間",
+      "desc": "ウォルピョン公園一帯のカプチョンは川の堆積層がよく発達していて、自然そのままの姿が残っているよ。絶滅危惧種を含むいろんな生き物が暮らしているんだ。"
+     }
+    ],
+    "tips": [
+     "湿地の道はトソル体育館（西区ペジェ路197番ギル41）からスタートするよ。バスを降りたら、ここを目指して歩いてね。",
+     "森の道と水辺の道が続く4kmの道だから、歩きやすい靴で来てね。"
+    ],
+    "recommended": "ウォルピョン公園湿地の道（トソル体育館 → ネウォン寺 → カプチョン右岸 → イブイ集落入口）4.0km、約1時間20分"
+   },
+   "zh": {
+    "title": "兜率山森林与甲川湿地路",
+    "theme": "湿地·生态散步",
+    "intro": "从月坪站坐公交车到月坪公园湿地路的起点，再穿过林间小路走到甲川水边。月坪公园位于甲川和兜率山之间，可以同时感受森林和水边的生态。途中还会经过2023年被指定为国家湿地保护区的甲川湿地路段。",
+    "stops": [
+     {
+      "name": "月坪站",
+      "desc": "在站前公交车站坐车。"
+     },
+     {
+      "name": "月坪公园湿地路",
+      "desc": "从兜率体育馆出发，经过内院寺，延伸到甲川右岸水边的散步道。大田市把这条路选为“最想走的12条路”之一。"
+     },
+     {
+      "name": "甲川生态路段",
+      "desc": "月坪公园一带的甲川河流沉积层发育良好，保留着原生态的样貌，栖息着包括濒危物种在内的多种生物。"
+     }
+    ],
+    "tips": [
+     "湿地路从兜率体育馆（西区培材路197番街41）出发。下公交车后朝这里走。",
+     "这是一条森林路和水边路相连的4km路线，请穿舒适的鞋子。"
+    ],
+    "recommended": "月坪公园湿地路（兜率体育馆 → 内院寺 → 甲川右岸 → 立义村入口）4.0km，约1小时20分钟"
+   }
+  }
+ },
+ "gapcheon": {
+  "stationId": "gapcheon",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/11",
+   "https://daejeontour.co.kr/sights_djt/63",
+   "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+  ],
+  "text": {
+   "ko": {
+    "title": "갑천 물길 따라 유림공원",
+    "theme": "하천 산책·도심 정원",
+    "intro": "갑천역에서 나와 갑천변 공원을 따라 걷다가 유림공원에 들르는 코스예요. 유림공원은 한반도 모양 호수와 사계절 꽃길이 있는 유성의 대표 공원이에요. 해 질 무렵 물가를 걸으며 쉬어 가기 좋아요.",
+    "stops": [
+     {
+      "name": "갑천역",
+      "desc": "3번 출구로 나와요."
+     },
+     {
+      "name": "갑천근린공원",
+      "desc": "갑천변을 따라 이어지는 공원이에요. 유림공원·유성천 자전거길과 이어져 있어 함께 걷기 좋아요."
+     },
+     {
+      "name": "유림공원",
+      "desc": "계룡건설 창업주가 조성해 기증한 공원으로, 한반도 모양 인공호수 '반도지'와 물레방아, 정자, 잔디광장이 있어요. 가을에는 유성국화축제가 열려요."
+     }
+    ],
+    "tips": [
+     "유성구는 갑천역을 유림공원으로 가는 지하철역으로 안내해요.",
+     "가을에는 유림공원에서 유성국화축제가 열려 공원이 꽃으로 가득해요. 축제 기간엔 사람이 많아요.",
+     "유림공원 산책로는 흙길이라 맨발로 걷거나 자전거를 타는 사람도 있어요. 서로 비켜 가며 걸어요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Along Gapcheon to Yurim Park",
+    "theme": "Riverside Walk & City Garden",
+    "intro": "Leave Gapcheon Station, walk along the riverside park by Gapcheon Stream, and stop by Yurim Park. Yurim Park is Yuseong's signature park, with a lake shaped like the Korean Peninsula and flower paths in every season. It's a lovely place to rest by the water around sunset.",
+    "stops": [
+     {
+      "name": "Gapcheon Station",
+      "desc": "Leave by Exit 3."
+     },
+     {
+      "name": "Gapcheon Neighborhood Park",
+      "desc": "A park running along the Gapcheon riverside. It connects to Yurim Park and the Yuseongcheon bike path, so it's great to walk them together."
+     },
+     {
+      "name": "Yurim Park",
+      "desc": "A park built and donated by the founder of Kyeryong Construction. It has 'Bandoji', an artificial lake shaped like the Korean Peninsula, plus a water mill, pavilions and a lawn. The Yuseong Chrysanthemum Festival is held here in autumn."
+     }
+    ],
+    "tips": [
+     "Yuseong-gu recommends Gapcheon Station as the subway stop for Yurim Park.",
+     "In autumn, the Yuseong Chrysanthemum Festival fills Yurim Park with flowers. It gets crowded during the festival.",
+     "Yurim Park's walking paths are dirt paths, so some people walk barefoot or ride bikes. Make room for each other as you walk."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "カプチョンの流れに沿ってユリム公園へ",
+    "theme": "川辺の散歩・街なかの庭園",
+    "intro": "カプチョン駅を出て、カプチョン沿いの公園を歩きながらユリム公園に立ち寄るコースだよ。ユリム公園は、朝鮮半島の形をした湖と四季の花の道がある儒城の代表的な公園なんだ。夕暮れどきに水辺を歩いてひと休みするのにぴったりだよ。",
+    "stops": [
+     {
+      "name": "カプチョン駅",
+      "desc": "3番出口から出てね。"
+     },
+     {
+      "name": "カプチョン近隣公園",
+      "desc": "カプチョン沿いに続く公園だよ。ユリム公園や儒城川の自転車道とつながっているから、いっしょに歩くのがおすすめ。"
+     },
+     {
+      "name": "ユリム公園",
+      "desc": "鶏龍建設の創業者が造って寄贈した公園で、朝鮮半島の形をした人工湖「パンド池」、水車、あずまや、芝生広場があるよ。秋には儒城菊祭りが開かれるよ。"
+     }
+    ],
+    "tips": [
+     "儒城区は、カプチョン駅をユリム公園へ行く地下鉄駅として案内しているよ。",
+     "秋にはユリム公園で儒城菊祭りが開かれて、公園が花でいっぱいになるよ。祭りの期間は人が多いよ。",
+     "ユリム公園の散歩道は土の道だから、裸足で歩く人や自転車に乗る人もいるよ。おたがいに道をゆずりながら歩こうね。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "沿着甲川水路去儒林公园",
+    "theme": "河边散步·城市花园",
+    "intro": "从甲川站出来，沿着甲川边的公园散步，顺路去儒林公园。儒林公园是儒城的代表性公园，有朝鲜半岛形状的湖泊和四季花路。傍晚在水边走走、歇歇脚很惬意。",
+    "stops": [
+     {
+      "name": "甲川站",
+      "desc": "从3号出口出来。"
+     },
+     {
+      "name": "甲川近邻公园",
+      "desc": "沿着甲川河岸延伸的公园，和儒林公园、儒城川自行车道相连，适合一起走。"
+     },
+     {
+      "name": "儒林公园",
+      "desc": "由鸡龙建设创始人建造并捐赠的公园，有朝鲜半岛形状的人工湖“半岛池”、水车、凉亭和草坪广场。秋天会举办儒城菊花节。"
+     }
+    ],
+    "tips": [
+     "儒城区把甲川站介绍为前往儒林公园的地铁站。",
+     "秋天儒林公园举办儒城菊花节，公园里开满鲜花。节日期间人很多。",
+     "儒林公园的散步道是土路，有人光脚走，也有人骑自行车，大家互相让一让。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "yuseongspa": {
+  "stationId": "yuseongspa",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/11",
+   "https://daejeontour.co.kr/sights_djt/72",
+   "https://www.yuseong.go.kr/tour/sub01_02.do",
+   "https://www.yuseong.go.kr/tour/sub01_03.do",
+   "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=15"
+  ],
+  "text": {
+   "ko": {
+    "title": "유성온천 족욕 산책",
+    "theme": "온천·족욕",
+    "intro": "유성온천역 7번 출구에서 몇 분만 걸으면 온천문화공원이 나와요. 공원 안 노천 족욕장에서 천연 온천수에 무료로 발을 담글 수 있어요. 학이 상처를 씻었다는 전설이 내려오는 오래된 온천 마을을 가볍게 돌아봐요.",
+    "stops": [
+     {
+      "name": "유성온천역",
+      "desc": "7번 출구로 나와요."
+     },
+     {
+      "name": "온천문화공원",
+      "desc": "온천로를 따라 길게 이어진 공원으로, 족욕장·쉼터·산책로가 모여 있어요. 유성온천은 국내 온천지구 가운데 가장 오래된 곳으로 소개돼요."
+     },
+     {
+      "name": "유성온천 족욕장",
+      "desc": "공원 한가운데 있는 노천 족욕체험장이에요. 땅속 200m에서 끌어올린 천연 온천수를 누구나 무료로 쓸 수 있고, 걸어서 3분 거리에 사상체질별 탕이 있는 한방족욕장도 있어요."
+     }
+    ],
+    "tips": [
+     "족욕 전에 세족장에서 발을 먼저 씻고 들어가요.",
+     "족욕체험장은 07~22시, 한방족욕장은 08~22시에 열어요. 늦은 저녁에도 이용할 수 있어요.",
+     "유성구는 족욕체험장이 유성온천역 7·8번 출구에서 약 600m 거리라고 안내해요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Yuseong Hot Springs Foot Bath Walk",
+    "theme": "Hot Springs & Foot Bath",
+    "intro": "Just a few minutes' walk from Exit 7 of Yuseong Spa Station is the Hot Spring Culture Park. At the open-air foot bath in the park, you can soak your feet in natural hot spring water for free. Take an easy stroll around this old hot spring town, where legend says a crane once washed its wounds.",
+    "stops": [
+     {
+      "name": "Yuseong Spa Station",
+      "desc": "Leave by Exit 7."
+     },
+     {
+      "name": "Hot Spring Culture Park",
+      "desc": "A long park along Oncheon-ro with a foot bath, rest areas and walking paths. Yuseong Hot Springs is introduced as the oldest hot spring district in Korea."
+     },
+     {
+      "name": "Yuseong Hot Springs Foot Bath",
+      "desc": "An open-air foot bath in the middle of the park. Anyone can use the natural hot spring water, pumped from 200m underground, for free. A 3-minute walk away, there's also an herbal foot bath with baths for each Sasang constitution type."
+     }
+    ],
+    "tips": [
+     "Before the foot bath, wash your feet at the foot-washing station first.",
+     "The foot bath is open from 07:00 to 22:00, and the herbal foot bath from 08:00 to 22:00. You can use them late in the evening too.",
+     "Yuseong-gu says the foot bath is about 600m from Exits 7 and 8 of Yuseong Spa Station."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "儒城温泉 足湯さんぽ",
+    "theme": "温泉・足湯",
+    "intro": "儒城温泉駅の7番出口から数分歩くと、温泉文化公園があるよ。公園の中の露天足湯で、天然温泉のお湯に無料で足をひたせるんだ。鶴が傷を洗ったという伝説が残る、古い温泉街を気軽に歩いてみよう。",
+    "stops": [
+     {
+      "name": "儒城温泉駅",
+      "desc": "7番出口から出てね。"
+     },
+     {
+      "name": "温泉文化公園",
+      "desc": "温泉路に沿って長く続く公園で、足湯・休憩所・散歩道が集まっているよ。儒城温泉は、国内の温泉地区の中でいちばん古いところとして紹介されているんだ。"
+     },
+     {
+      "name": "儒城温泉 足湯",
+      "desc": "公園の真ん中にある露天の足湯体験場だよ。地下200mからくみ上げた天然温泉のお湯を誰でも無料で使えて、歩いて3分のところには四象体質ごとのお湯がある韓方足湯もあるよ。"
+     }
+    ],
+    "tips": [
+     "足湯の前に、洗足場で先に足を洗ってから入ってね。",
+     "足湯体験場は07~22時、韓方足湯は08~22時に開いているよ。夜遅めでも使えるよ。",
+     "儒城区によると、足湯体験場は儒城温泉駅の7・8番出口から約600mだよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "儒城温泉泡脚散步",
+    "theme": "温泉·泡脚",
+    "intro": "从儒城温泉站7号出口步行几分钟就到温泉文化公园。在公园里的露天足浴池，可以免费用天然温泉水泡脚。到这个流传着仙鹤在此清洗伤口传说的古老温泉小镇轻松走走吧。",
+    "stops": [
+     {
+      "name": "儒城温泉站",
+      "desc": "从7号出口出来。"
+     },
+     {
+      "name": "温泉文化公园",
+      "desc": "沿温泉路延伸的长条形公园，足浴池、休息区和散步道都集中在这里。儒城温泉被介绍为韩国历史最悠久的温泉区。"
+     },
+     {
+      "name": "儒城温泉足浴池",
+      "desc": "位于公园正中央的露天足浴体验场。从地下200m抽上来的天然温泉水任何人都能免费使用，步行3分钟处还有按四象体质分池的韩方足浴池。"
+     }
+    ],
+    "tips": [
+     "泡脚前请先在洗脚处把脚洗干净再进去。",
+     "足浴体验场07~22点开放，韩方足浴池08~22点开放，晚上也能去。",
+     "据儒城区介绍，足浴体验场距儒城温泉站7·8号出口约600m。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "guam": {
+  "stationId": "guam",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardSeq=2735&boardGubun=itsdj01",
+   "https://www.yuseong.go.kr/prog/trrsrt/TRSE_01/tour/sub02_01/view.do?trrsrtNo=13",
+   "https://www.yuseong.go.kr/tour/sub03_02_01.do"
+  ],
+  "text": {
+   "ko": {
+    "title": "백 년 장터 유성 오일장",
+    "theme": "오일장·전통시장",
+    "intro": "구암역 1번 출구에서 걸어서 유성시장에 가는 코스예요. 4와 9로 끝나는 날에는 백 년 넘은 유성 오일장이 열려 활기가 넘쳐요. 장 구경 뒤에는 유성천 물가를 따라 걸어 돌아와요.",
+    "stops": [
+     {
+      "name": "구암역",
+      "desc": "1번 출구로 나와요."
+     },
+     {
+      "name": "유성시장",
+      "desc": "장대동 일대에 서는 유성 오일장은 1916년 정기시장으로 개설된 기록이 있는 오래된 장이에요. 장날에는 채소·어류·옷·그릇과 먹거리가 길게 펼쳐지고, 1919년 3·1 만세운동이 벌어진 곳이기도 해요."
+     },
+     {
+      "name": "유성천",
+      "desc": "유성 시내를 흐르는 하천이에요. 둑길이 유성 족욕체험장길의 한 구간으로 이어져 산책하기 좋아요."
+     }
+    ],
+    "tips": [
+     "장이 서는 날(4·9로 끝나는 날)에 맞춰 가면 가장 활기찬 모습을 볼 수 있어요.",
+     "장터 입구에는 가축, 안쪽으로 들어가며 어류·채소·옷·그릇 좌판이 차례로 펼쳐져요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Yuseong's Century-Old Five-Day Market",
+    "theme": "Five-Day Market & Traditional Market",
+    "intro": "Walk from Exit 1 of Guam Station to Yuseong Market. On days ending in 4 and 9, the over-a-century-old Yuseong five-day market opens and the place buzzes with energy. After browsing, walk back along Yuseongcheon Stream.",
+    "stops": [
+     {
+      "name": "Guam Station",
+      "desc": "Leave by Exit 1."
+     },
+     {
+      "name": "Yuseong Market",
+      "desc": "The Yuseong five-day market in Jangdae-dong is an old market, with records of opening as a regular market in 1916. On market days, vegetables, fish, clothes, bowls and street food stretch out in long rows, and it's also where the March 1st Movement took place in 1919."
+     },
+     {
+      "name": "Yuseongcheon Stream",
+      "desc": "A stream flowing through Yuseong. Its embankment path is part of the Yuseong Foot Bath Trail, so it's great for a walk."
+     }
+    ],
+    "tips": [
+     "Go on a market day (days ending in 4 or 9) to see it at its liveliest.",
+     "Livestock are at the market entrance, and as you go further in, stalls of fish, vegetables, clothes and bowls spread out one after another."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "百年続く儒城の五日市",
+    "theme": "五日市・伝統市場",
+    "intro": "クアム駅1番出口から歩いて儒城市場へ行くコースだよ。4と9のつく日には、100年以上続く儒城五日市が開かれてとってもにぎやか。市場を見たあとは、儒城川の水辺を歩いて戻ろうね。",
+    "stops": [
+     {
+      "name": "クアム駅",
+      "desc": "1番出口から出てね。"
+     },
+     {
+      "name": "儒城市場",
+      "desc": "チャンデ洞一帯に立つ儒城五日市は、1916年に定期市場として開設された記録がある古い市だよ。市の日には野菜・魚・服・器や食べ物がずらりと並んで、1919年の3・1独立運動が起きた場所でもあるんだ。"
+     },
+     {
+      "name": "儒城川",
+      "desc": "儒城の街なかを流れる川だよ。土手道が儒城足湯体験場の道の一部になっていて、散歩にぴったり。"
+     }
+    ],
+    "tips": [
+     "市が立つ日（4・9のつく日）に合わせて行くと、いちばんにぎやかな様子が見られるよ。",
+     "市場の入口には家畜、奥へ進むと魚・野菜・服・器の露店が順番に並んでいるよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "百年集市儒城五日集",
+    "theme": "五日集·传统市场",
+    "intro": "从九岩站1号出口步行去儒城市场。逢4和9结尾的日子，有百年以上历史的儒城五日集开市，热闹非凡。逛完集市后，沿着儒城川水边走回来。",
+    "stops": [
+     {
+      "name": "九岩站",
+      "desc": "从1号出口出来。"
+     },
+     {
+      "name": "儒城市场",
+      "desc": "在长垈洞一带开市的儒城五日集历史悠久，有1916年作为定期市场开设的记录。集市日里蔬菜、鱼、衣服、碗碟和小吃摆成长长一排，这里也是1919年“3·1独立运动”发生的地方。"
+     },
+     {
+      "name": "儒城川",
+      "desc": "流经儒城市区的河流。河堤路是儒城足浴体验场路线的一段，很适合散步。"
+     }
+    ],
+    "tips": [
+     "赶在集市日（逢4·9结尾的日子）去，能看到最热闹的景象。",
+     "集市入口是家畜，往里走依次是鱼、蔬菜、衣服和碗碟的摊位。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "cemetery": {
+  "stationId": "cemetery",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://www.dnc.go.kr/web/portal/vehicle/list",
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/118",
+   "https://daejeontour.co.kr/work_djt/33"
+  ],
+  "text": {
+   "ko": {
+    "title": "현충원 가는 고요한 길",
+    "theme": "추모·예절",
+    "intro": "현충원역 2번 출구에서 무료 셔틀 '보훈모시미'를 타고 국립대전현충원에 가요. 나라를 위해 희생한 분들이 잠든 곳이라 조용히 예를 갖춰 돌아봐요. 현충탑 앞 연못과 숲길도 차분하게 걷기 좋아요.",
+    "stops": [
+     {
+      "name": "현충원역",
+      "desc": "2번 출구 앞 21번 승강장에서 무료 셔틀(보훈모시미)을 타요."
+     },
+     {
+      "name": "국립대전현충원 현충탑",
+      "desc": "국립대전현충원은 서울에 이어 두 번째로 만들어진 국립묘지예요. 현충탑과 호국분수탑, 현충지 연못이 있고, 둘레 숲길도 잘 가꿔져 있어요."
+     }
+    ],
+    "tips": [
+     "셔틀은 원내 1~20번 승강장을 돌아요. 내린 승강장에서 다시 타면 돼요.",
+     "현충일에는 셔틀이 07:00~14:00 월드컵경기장역 7번 출구, 14:00~17:00 현충원역 2번 출구에서 다녀요."
+    ],
+    "recommended": "현충원 산책길(정문 → 홍살문 → 호국분수탑 → 현충탑 → 보훈산책로 → 정문) 3.5km, 약 1시간 10분"
+   },
+   "en": {
+    "title": "A Quiet Path to the National Cemetery",
+    "theme": "Remembrance & Etiquette",
+    "intro": "From Exit 2 of Hyeonchungwon Station, take the free shuttle 'Bohun Mosimi' to Daejeon National Cemetery. It's the resting place of people who gave their lives for the country, so please look around quietly and respectfully. The pond in front of the Memorial Tower and the forest paths are nice for a calm walk, too.",
+    "stops": [
+     {
+      "name": "Hyeonchungwon Station",
+      "desc": "Take the free shuttle (Bohun Mosimi) from Platform 21 in front of Exit 2."
+     },
+     {
+      "name": "Daejeon National Cemetery Memorial Tower",
+      "desc": "Daejeon National Cemetery is Korea's second national cemetery, after Seoul's. It has the Memorial Tower, the Hoguk Fountain Tower and Hyeonchungji Pond, and the forest paths around it are well kept."
+     }
+    ],
+    "tips": [
+     "The shuttle loops around stops 1~20 inside the cemetery. Just get back on at the stop where you got off.",
+     "On Memorial Day, the shuttle runs from Exit 7 of World Cup Stadium Station 07:00~14:00 and from Exit 2 of Hyeonchungwon Station 14:00~17:00."
+    ],
+    "recommended": "National Cemetery walking path (Main Gate → Hongsalmun Gate → Hoguk Fountain Tower → Memorial Tower → Bohun Trail → Main Gate): 3.5km, about 1 hour 10 minutes"
+   },
+   "ja": {
+    "title": "顕忠院へ向かう静かな道",
+    "theme": "追悼・礼儀",
+    "intro": "顕忠院駅2番出口から無料シャトル「ポフンモシミ」に乗って、国立大田顕忠院へ行くよ。国のために命をささげた方々が眠る場所だから、静かに礼儀を守って見て回ろうね。顕忠塔の前の池や森の道も、落ち着いて歩くのにぴったりだよ。",
+    "stops": [
+     {
+      "name": "顕忠院駅",
+      "desc": "2番出口前の21番乗り場から、無料シャトル（ポフンモシミ）に乗ってね。"
+     },
+     {
+      "name": "国立大田顕忠院 顕忠塔",
+      "desc": "国立大田顕忠院は、ソウルに続いて2番目に作られた国立墓地だよ。顕忠塔と護国噴水塔、顕忠池があって、まわりの森の道もきれいに整えられているよ。"
+     }
+    ],
+    "tips": [
+     "シャトルは院内の1~20番乗り場を回るよ。降りた乗り場からまた乗ればOKだよ。",
+     "顕忠日には、シャトルが07:00~14:00はワールドカップ競技場駅7番出口から、14:00~17:00は顕忠院駅2番出口から出るよ。"
+    ],
+    "recommended": "顕忠院散策路（正門 → 紅箭門 → 護国噴水塔 → 顕忠塔 → 報勲散策路 → 正門）3.5km、約1時間10分"
+   },
+   "zh": {
+    "title": "通往显忠院的宁静之路",
+    "theme": "悼念·礼仪",
+    "intro": "从显忠院站2号出口坐免费班车“报勋接送车”去国立大田显忠院。这里安息着为国牺牲的人们，请安静、有礼地参观。显忠塔前的池塘和林间小路也很适合静静散步。",
+    "stops": [
+     {
+      "name": "显忠院站",
+      "desc": "在2号出口前的21号站台坐免费班车（报勋接送车）。"
+     },
+     {
+      "name": "国立大田显忠院显忠塔",
+      "desc": "国立大田显忠院是继首尔之后建成的第二座国立墓地，有显忠塔、护国喷泉塔和显忠池，周边的林间小路也打理得很好。"
+     }
+    ],
+    "tips": [
+     "班车在院内1~20号站台之间循环，在下车的站台再上车就行。",
+     "显忠日当天，班车07:00~14:00从世界杯体育场站7号出口发车，14:00~17:00从显忠院站2号出口发车。"
+    ],
+    "recommended": "显忠院散步路（正门 → 红箭门 → 护国喷泉塔 → 显忠塔 → 报勋散步路 → 正门）3.5km，约1小时10分钟"
+   }
+  }
+ },
+ "worldcup": {
+  "stationId": "worldcup",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/sights_djt/105",
+   "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2504",
+   "https://www.djkids.or.kr/content.do?key=m2009104011511",
+   "https://www.djkids.or.kr/index.do"
+  ],
+  "text": {
+   "ko": {
+    "title": "월드컵경기장과 어린이회관",
+    "theme": "축구·어린이 체험",
+    "intro": "2002 월드컵 경기가 열렸던 대전월드컵경기장을 둘러보고, 경기장 안 어린이회관에서 놀다 오는 코스예요. 어린이회관은 13세 이하 아이들을 위한 체험 공간이라 가족 나들이에 좋아요. 경기가 있는 날은 사람이 많으니 일정을 먼저 확인하세요.",
+    "stops": [
+     {
+      "name": "월드컵경기장역",
+      "desc": "7번 출구로 나와요."
+     },
+     {
+      "name": "대전월드컵경기장",
+      "desc": "2002년 FIFA 월드컵 16강 대한민국-이탈리아 경기가 열린 축구 전용 경기장이에요. 지금은 대전하나시티즌의 홈구장이에요."
+     },
+     {
+      "name": "대전어린이회관",
+      "desc": "월드컵경기장 동관 1층에 있는 어린이 복합문화시설이에요. 체험숲, 사계절상상놀이터, 어린이 뮤지컬 등을 운영해요."
+     }
+    ],
+    "tips": [
+     "어린이회관 체험은 회차별 예약제예요. 누리집에서 미리 예약하세요.",
+     "실내 체험시설은 아이를 동반해야 들어갈 수 있고, 체험숲·놀이터는 보호자가 함께 들어가야 해요.",
+     "어린이회관은 월요일에 쉬어요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "World Cup Stadium and Children's Hall",
+    "theme": "Soccer & Kids' Activities",
+    "intro": "Look around Daejeon World Cup Stadium, where 2002 World Cup matches were played, then have fun at the Children's Hall inside the stadium. The Children's Hall is an activity space for kids aged 13 and under, so it's great for family outings. It gets crowded on match days, so check the schedule first.",
+    "stops": [
+     {
+      "name": "World Cup Stadium Station",
+      "desc": "Leave by Exit 7."
+     },
+     {
+      "name": "Daejeon World Cup Stadium",
+      "desc": "A soccer-only stadium that hosted the Korea vs. Italy Round of 16 match at the 2002 FIFA World Cup. Today it's the home ground of Daejeon Hana Citizen."
+     },
+     {
+      "name": "Daejeon Children's Hall",
+      "desc": "A children's culture complex on the 1st floor of the stadium's East Wing. It runs an Experience Forest, a Four Seasons Imagination Playground, children's musicals and more."
+     }
+    ],
+    "tips": [
+     "Children's Hall activities need a reservation for each session. Book ahead on the website.",
+     "Indoor activity areas are only open to visitors with children, and adults must go in together with kids at the Experience Forest and playground.",
+     "The Children's Hall is closed on Mondays."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "ワールドカップ競技場とこども会館",
+    "theme": "サッカー・こども体験",
+    "intro": "2002年ワールドカップの試合が行われた大田ワールドカップ競技場を見て回って、競技場の中のこども会館で遊んでくるコースだよ。こども会館は13歳以下の子どものための体験スペースだから、家族のおでかけにぴったり。試合がある日は混むから、先に日程をチェックしてね。",
+    "stops": [
+     {
+      "name": "ワールドカップ競技場駅",
+      "desc": "7番出口から出てね。"
+     },
+     {
+      "name": "大田ワールドカップ競技場",
+      "desc": "2002年FIFAワールドカップのベスト16、韓国対イタリア戦が行われたサッカー専用スタジアムだよ。今は大田ハナシチズンのホームスタジアムなんだ。"
+     },
+     {
+      "name": "大田こども会館",
+      "desc": "ワールドカップ競技場東館1階にある、子どものための複合文化施設だよ。体験の森、四季の想像遊び場、こどもミュージカルなどをやっているよ。"
+     }
+    ],
+    "tips": [
+     "こども会館の体験は回ごとの予約制だよ。ホームページで事前に予約してね。",
+     "屋内体験施設は子ども連れでないと入れないよ。体験の森と遊び場は、保護者もいっしょに入ってね。",
+     "こども会館は月曜日がお休みだよ。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "世界杯体育场与儿童会馆",
+    "theme": "足球·儿童体验",
+    "intro": "参观举办过2002年世界杯比赛的大田世界杯体育场，再到体育场里的儿童会馆玩一玩。儿童会馆是为13岁以下孩子打造的体验空间，很适合全家出游。有比赛的日子人很多，请先确认赛程。",
+    "stops": [
+     {
+      "name": "世界杯体育场站",
+      "desc": "从7号出口出来。"
+     },
+     {
+      "name": "大田世界杯体育场",
+      "desc": "2002年FIFA世界杯16强韩国对意大利比赛的举办地，是一座足球专用体育场。现在是大田韩亚市民足球俱乐部的主场。"
+     },
+     {
+      "name": "大田儿童会馆",
+      "desc": "位于世界杯体育场东馆1楼的儿童综合文化设施，运营体验森林、四季想象游乐场、儿童音乐剧等。"
+     }
+    ],
+    "tips": [
+     "儿童会馆的体验项目按场次预约，请提前在官网预约。",
+     "室内体验设施须有儿童同行才能进入，体验森林和游乐场需监护人陪同进入。",
+     "儿童会馆周一休息。"
+    ],
+    "recommended": null
+   }
+  }
+ },
+ "noeun": {
+  "stationId": "noeun",
+  "checked": "2026-12-11",
+  "sources": [
+   "https://daejeontour.co.kr/subway_djt/12",
+   "https://daejeontour.co.kr/sights_djt/36"
+  ],
+  "text": {
+   "ko": {
+    "title": "노은 선사 유적 산책",
+    "theme": "선사 유적·공원",
+    "intro": "노은역 4번 출구에서 걸어서 은구비공원과 대전선사박물관을 돌아보는 코스예요. 이 일대는 택지를 개발할 때 구석기부터 원삼국시대까지의 유적이 나온 곳이에요. 넓은 잔디밭과 움집 체험장이 있어 아이와 함께 걷기 좋아요.",
+    "stops": [
+     {
+      "name": "노은역",
+      "desc": "4번 출구로 나와요."
+     },
+     {
+      "name": "은구비공원",
+      "desc": "아파트 단지 사이의 넓은 잔디 공원이에요. 산책로에 선사시대 움집·집터와 발굴 체험장이 있어요."
+     },
+     {
+      "name": "대전선사박물관",
+      "desc": "1997년 발굴된 노은동 유적지 안에 있는 박물관이에요. 구석기부터 철기시대까지 대전의 선사 문화를 5개 전시실과 야외 체험장에서 보여줘요."
+     }
+    ],
+    "tips": [
+     "대전선사박물관은 월요일에 쉬어요. 공원은 언제나 무료로 이용할 수 있어요.",
+     "겨울철(동절기)엔 박물관이 18시에 닫아요. 오후 늦게 가면 공원보다 박물관을 먼저 들러요."
+    ],
+    "recommended": null
+   },
+   "en": {
+    "title": "Noeun Prehistoric Site Walk",
+    "theme": "Prehistoric Site & Park",
+    "intro": "Walk from Exit 4 of Noeun Station to Eungubi Park and Daejeon Prehistory Museum. Remains from the Paleolithic to the Proto-Three Kingdoms period were found here when the area was developed for housing. With wide lawns and a pit-house activity area, it's great for walking with kids.",
+    "stops": [
+     {
+      "name": "Noeun Station",
+      "desc": "Leave by Exit 4."
+     },
+     {
+      "name": "Eungubi Park",
+      "desc": "A wide lawn park between apartment complexes. Along the trail there are prehistoric pit houses, house sites and an excavation activity area."
+     },
+     {
+      "name": "Daejeon Prehistory Museum",
+      "desc": "A museum inside the Noeun-dong site excavated in 1997. It shows Daejeon's prehistoric culture, from the Paleolithic to the Iron Age, in 5 exhibition rooms and an outdoor activity area."
+     }
+    ],
+    "tips": [
+     "Daejeon Prehistory Museum is closed on Mondays. The park is always free to use.",
+     "In winter, the museum closes at 18:00. If you go late in the afternoon, visit the museum before the park."
+    ],
+    "recommended": null
+   },
+   "ja": {
+    "title": "ノウン先史遺跡さんぽ",
+    "theme": "先史遺跡・公園",
+    "intro": "ノウン駅4番出口から歩いて、ウングビ公園と大田先史博物館を回るコースだよ。このあたりは宅地を開発するときに、旧石器時代から原三国時代までの遺跡が見つかった場所なんだ。広い芝生と竪穴住居の体験場があって、子どもと歩くのにぴったりだよ。",
+    "stops": [
+     {
+      "name": "ノウン駅",
+      "desc": "4番出口から出てね。"
+     },
+     {
+      "name": "ウングビ公園",
+      "desc": "マンション団地の間にある広い芝生の公園だよ。散歩道には先史時代の竪穴住居・住居跡と発掘体験場があるよ。"
+     },
+     {
+      "name": "大田先史博物館",
+      "desc": "1997年に発掘されたノウン洞遺跡の中にある博物館だよ。旧石器から鉄器時代までの大田の先史文化を、5つの展示室と屋外体験場で見せてくれるよ。"
+     }
+    ],
+    "tips": [
+     "大田先史博物館は月曜日がお休みだよ。公園はいつでも無料で使えるよ。",
+     "冬（冬期）は博物館が18時に閉まるよ。午後遅くに行くなら、公園より先に博物館に寄ってね。"
+    ],
+    "recommended": null
+   },
+   "zh": {
+    "title": "老隐史前遗址散步",
+    "theme": "史前遗址·公园",
+    "intro": "从老隐站4号出口步行游览恩久比公园和大田史前博物馆。这一带在开发住宅用地时，出土了从旧石器时代到原三国时代的遗迹。有宽阔的草坪和半地穴房屋体验场，适合带孩子一起散步。",
+    "stops": [
+     {
+      "name": "老隐站",
+      "desc": "从4号出口出来。"
+     },
+     {
+      "name": "恩久比公园",
+      "desc": "位于公寓小区之间的宽阔草坪公园。散步道上有史前时代的半地穴房屋、房址和发掘体验场。"
+     },
+     {
+      "name": "大田史前博物馆",
+      "desc": "位于1997年发掘的老隐洞遗址内的博物馆。通过5个展厅和户外体验场，展示从旧石器到铁器时代的大田史前文化。"
+     }
+    ],
+    "tips": [
+     "大田史前博物馆周一休息，公园随时免费开放。",
+     "冬季博物馆18点闭馆。下午晚些去的话，先去博物馆再逛公园。"
+    ],
+    "recommended": null
+   }
+  }
+ }
+}

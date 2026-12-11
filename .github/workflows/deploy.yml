@@ -33,6 +33,7 @@ jobs:
           cache-dependency-path: |
             app/package-lock.json
             chat/package-lock.json
+            chat-v2/package-lock.json
 
       - name: Install
         run: npm ci
@@ -56,6 +57,22 @@ jobs:
           rm -rf app/dist/chat
           cp -r chat/dist app/dist/chat
           test -f app/dist/chat/index.html
+
+      # 지하철 노선 버전(chat-v2/prd.md): /edulleo/chat-v2/
+      - name: Install chat-v2
+        working-directory: chat-v2
+        run: npm ci
+
+      - name: Build chat-v2 (base /edulleo/chat-v2/)
+        working-directory: chat-v2
+        run: npm run build
+
+      - name: Put chat-v2 into app/dist/chat-v2
+        working-directory: .
+        run: |
+          rm -rf app/dist/chat-v2
+          cp -r chat-v2/dist app/dist/chat-v2
+          test -f app/dist/chat-v2/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

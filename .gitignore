@@ -13,6 +13,7 @@
 !/video/
 !/deck/
 !/chat/
+!/chat-v2/
 
 # 허용 경로 안에서도 빌드 산출물·비밀값은 제외
 **/node_modules/
@@ -22,6 +23,9 @@
 **/playwright-report/
 **/.sw-site/
 **/.env*
+**/.impeccable/
+chat/mockup/
+chat-v2/mockup/
 
 # video/ 는 소스 코드만 공개 (task.md T2.7, 사용자 결정 U-2)
 video/out/
