@@ -4,8 +4,21 @@
  * 그라데이션 id는 `useId`로 핀냥마다 다르게(한 화면에 둘 이상 그려도 겹치지 않음).
  * 꾸밈 그림이라 `aria-hidden` — 핀냥이 하는 말은 늘 자막 글로 전달합니다.
  * 행동·효과(`act`·`fx`)는 data 속성으로만 받고, 움직임은 pinyang.css가 맡습니다(CH1.2).
+ *
+ * 3D (task CV3.2): `Pinyang`은 먼저 2D SVG를 그리고, 3D 조각(three)을 따로 불러 첫 3D 그림이 준비되면
+ * 같은 상자에서 3D 캔버스로 바꿉니다. 효과(반짝·?·하트·땀·소리)는 2D SVG의 효과 층을 캔버스 위에 겹쳐 보입니다.
+ * WebGL 없음·초기화/첫 그리기 실패·연결 끊김·시험 환경(jsdom)·저사양이면 2D 그대로(three/host.ts).
  */
-import { createElement, useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import {
+  createElement,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { FACES, type Face, type Mouth } from './faces';
 import {
   BROW_SHAPES,
@@ -23,6 +36,9 @@ import {
   type Shape,
 } from './parts';
 import './pinyang.css';
+import { acquire, can3D, isOwner, loadView, markBroken, release } from './three/host';
+import { ACT_3D } from './three/mapping';
+import type { View, ViewState } from './three/scene';
 import { useReducedMotion } from './usePinyang';
 
 export type PinyangProps = {
@@ -44,7 +60,8 @@ export type PinyangProps = {
 /** useId 값(':r0:'·'«r0»' 등)을 url(#…)에 안전한 글자로 */
 const safeId = (raw: string) => 'py' + raw.replace(/[^A-Za-z0-9_-]/g, '');
 
-export function Pinyang({
+/** 2D SVG 핀냥 (3D를 못 쓰면 이것만, 3D일 때는 효과 겹침용으로 함께 그림) */
+export function PinyangSvg({
   face = 'idle',
   mouth,
   act = 'none',
@@ -286,5 +303,97 @@ export function Pinyang({
         </g>
       </g>
     </svg>
+  );
+}
+
+type Mode = '2d' | 'wait' | '3d';
+
+/** 핀냥. 3D를 쓸 수 있으면 3D로 바꾸고, 아니면 2D SVG (props는 같음) */
+export function Pinyang(props: PinyangProps) {
+  const [mode, setMode] = useState<Mode>(() => (can3D() ? 'wait' : '2d'));
+  if (mode === '2d') return <PinyangSvg {...props} />;
+  return (
+    <Pinyang3D
+      {...props}
+      ready={mode === '3d'}
+      onReady={() => setMode('3d')}
+      onFail={() => setMode('2d')}
+    />
+  );
+}
+
+function Pinyang3D({
+  ready,
+  onReady,
+  onFail,
+  ...props
+}: PinyangProps & { ready: boolean; onReady(): void; onFail(): void }) {
+  const { face = 'idle', mouth, act = 'none', actKey = 0, reduce, paused = false } = props;
+  const mediaReduce = useReducedMotion();
+  const state: ViewState = {
+    face,
+    mouth,
+    // 알려지지 않은 act 이름은 2D처럼 가만히로
+    act: Object.hasOwn(ACT_3D, act) ? (act as ViewState['act']) : 'none',
+    actKey,
+    reduce: reduce ?? mediaReduce,
+    paused,
+  };
+  const host = useRef<HTMLDivElement>(null);
+  const view = useRef<View | null>(null);
+  const latest = useRef(state);
+  useLayoutEffect(() => {
+    latest.current = state;
+    view.current?.update(state);
+  });
+  const ok = useEffectEvent(() => onReady());
+  const fail = useEffectEvent(() => onFail());
+  useEffect(() => {
+    const lease = acquire();
+    if (!lease) {
+      fail();
+      return;
+    }
+    let alive = true;
+    const lost = () => {
+      if (!alive) return;
+      markBroken();
+      fail();
+    };
+    loadView()
+      .then((v) => {
+        const el = host.current;
+        if (!alive || !el || !isOwner(lease)) return;
+        view.current = v;
+        const first = v.attach(el, lost);
+        v.update(latest.current);
+        return first.then(() => {
+          if (alive) ok();
+        });
+      })
+      .catch((e: unknown) => {
+        if (!alive) return;
+        console.warn('3D 핀냥을 쓸 수 없어 2D로 보여 줍니다:', e);
+        markBroken();
+        fail();
+      });
+    return () => {
+      alive = false;
+      view.current?.detach();
+      view.current = null;
+      release(lease);
+    };
+  }, []);
+  const { className, style, ...svgProps } = props;
+  return (
+    <div
+      className={className ? `py-box ${className}` : 'py-box'}
+      style={style}
+      data-mode={ready ? '3d' : 'wait'}
+      aria-hidden="true"
+    >
+      <div ref={host} className="py-gl" />
+      <PinyangSvg {...svgProps} />
+    </div>
   );
 }

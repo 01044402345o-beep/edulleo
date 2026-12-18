@@ -56,13 +56,22 @@ E2E 파일:
 - `e2e/a11y.spec.ts` + `e2e/a11y-audit.ts`: 접근성 자동 측정(누르는 영역, 대비, 이름, `lang`, 200%, 소리 끄기 완주). 결과 정리는 `reviews/CH4.2_a11y.md`
 - `e2e-sw/sw.spec.ts`: 여정 ⑭(서비스 워커)
 
+## 3D 핀냥 (CV3)
+
+- 핀냥은 먼저 2D SVG로 그리고, 3D 조각(`three` 0.170.0, `src/pinyang/three/`)을 동적 import로 따로 불러 첫 3D 그림이 준비되면 같은 상자에서 3D로 바꿉니다. props(표정·입·행동·효과·actKey·reduce·paused)는 그대로이고, 효과(반짝·?·하트·땀·소리)는 2D SVG의 효과 층을 캔버스 위에 겹쳐 보입니다.
+- 2D 그대로(대체): WebGL 없음, 3D 초기화·첫 그리기 실패, WebGL 연결 끊김(이후 이번 방문 동안 계속 2D), 시험 환경(jsdom), 저사양(`hardwareConcurrency ≤ 2` 또는 `deviceMemory ≤ 2`). 판단·관리는 `src/pinyang/three/host.ts`.
+- 셰이더 연결 실패(`renderer.debug.onShaderError`)와 화면에서 떼어 둔 동안의 연결 끊김도 실패로 보고 2D로 고정합니다. 만드는 중에 화면이 바뀌어도 그리기는 하나만 만듭니다.
+- 그리기(WebGLRenderer)는 앱에 하나만: 화면이 바뀌면 떼었다가 2.5초 안에 다음 화면이 다시 붙여 씀(셰이더를 다시 만들지 않음), 아무도 안 쓰면 해제. 화면 숨김·paused면 멈추고, 움직임 줄이기면 바뀐 것이 있을 때만 그림. 픽셀 비율 최대 2, 220px 미만이면 실시간 그림자 끔.
+- 크기(`npm run build`, 2026-12-18, 검토 r1 반영 후): 3D 조각 `scene-*.js` 530.08 kB (gzip 137.00 kB) — 3D를 쓸 때만 받음. 첫 화면 JS 758.78 → 763.07 kB (gzip 241.98 → 243.68 kB, +1.70 kB), CSS 45.43 → 45.91 kB (gzip 12.95 → 13.04 kB).
+- 스크린샷(390×844·360×640): `game/pinyang3d/shots/cv3_*.png`.
+
 ## 폴더
 
 | 폴더 | 내용 |
 |---|---|
 | `src/screens/` | 화면(C0~C8, 직원 화면) |
 | `src/ui/` | 대화 틀(`Stage`), 마이크 버튼, ⋯ 메뉴 |
-| `src/pinyang/` | 핀냥 SVG·표정·행동·입모양 |
+| `src/pinyang/` | 핀냥 SVG·표정·행동·입모양, `three/` = 3D 핀냥(별도 조각) |
 | `src/flow/` | 대화 진행(`useTalk`)·음성 연결 |
 | `src/voice/` | 음성 읽기·듣기, 말 맞추기 |
 | `src/domain/` | 위치(권한·측정·가까운 코스), 돌아옴·도착 판단 |

@@ -368,3 +368,44 @@
 .py-slot[data-reduce='true'][data-moving] {
   animation: py-fade 0.2s ease-out;
 }
+
+/* ───────── CV3.2: 3D 핀냥 상자 ─────────
+ * 상자는 2D 그림과 같은 비율(180×206). 3D 캔버스(.py-gl)는 위로 12% 더 올라가 점프 때 귀가 잘리지 않음(scene.ts TOP_EXTRA).
+ * 3D가 준비되기 전에는 2D SVG가 그대로 보이고, 준비되면 2D는 효과 층(.fx)만 남아 캔버스 위에 겹침. */
+.py-box {
+  position: relative;
+  aspect-ratio: 180 / 206;
+}
+.py-slot > .py-box {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+.py-box > .pinyang {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.py-box > .py-gl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: -12%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.py-box > .py-gl > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.py-box[data-mode='3d'] > .py-gl {
+  visibility: visible;
+}
+.py-box[data-mode='3d'] > .pinyang .whole,
+.py-box[data-mode='3d'] > .pinyang .shadow {
+  display: none;
+}
